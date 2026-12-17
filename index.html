@@ -26,6 +26,12 @@
     font-size:15px; line-height:1.55; -webkit-text-size-adjust:100%;
     overflow-x:clip;
   }
+  /* 페이지 전체 폭으로 깔리는 은은한 상단 광원 (히어로 뒤) */
+  body::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:520px; z-index:-1;
+    background:radial-gradient(70% 100% at 50% 0%, #eaf0ff 0%, rgba(255,255,255,0) 72%);
+    pointer-events:none;
+  }
   a{color:inherit}
   b,strong{font-weight:700}
 
@@ -39,10 +45,18 @@
     max-width:620px; margin:0 auto; padding:10px 18px;
     display:flex; align-items:center; gap:8px;
   }
-  .topbar-in img{width:26px; height:auto; display:block}
+  .mark{
+    display:inline-grid; place-items:center; flex:none;
+    width:26px; height:26px; border-radius:8px;
+    background:linear-gradient(155deg,#26398c 0%,#101a4f 100%);
+    box-shadow:0 2px 6px -3px rgba(16,26,79,.6);
+  }
+  .mark img{width:18px; height:auto; display:block; margin:0 auto}
+  .mark.lg{width:60px; height:60px; border-radius:18px; box-shadow:0 14px 28px -18px rgba(16,26,79,.85)}
+  .mark.lg img{width:41px}
   .brand-name{font-weight:800; letter-spacing:.02em; font-size:14.5px; color:var(--navy)}
   .brand-sep{color:#c3c8d8; font-size:12px}
-  .brand-sub{font-size:12px; color:var(--muted); letter-spacing:-.01em;
+  .brand-sub{font-size:12px; color:var(--muted); letter-spacing:-.01em; min-width:0;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .topbar-sp{flex:1}
   .topbar-link{
@@ -53,13 +67,8 @@
 
   /* ---------- 레이아웃 ---------- */
   .wrap{max-width:620px; margin:0 auto; padding:0 18px}
-  .hero{
-    position:relative; padding:34px 0 26px; text-align:center;
-    background:
-      radial-gradient(110% 70% at 50% -10%, #eef1fe 0%, rgba(255,255,255,0) 62%),
-      var(--white);
-  }
-  .hero-mark{width:54px; height:auto; display:block; margin:0 auto 14px; opacity:.95}
+  .hero{position:relative; padding:34px 0 26px; text-align:center}
+  .hero .mark.lg{margin:0 auto 16px}
   .kicker{
     display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em;
     text-transform:uppercase; color:var(--blue); background:var(--blue-soft);
@@ -174,7 +183,7 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <img src="assets/diycs-mark.png" alt="">
+    <span class="mark"><img src="assets/diycs-mark.png" alt=""></span>
     <span class="brand-name">DIYCS</span>
     <span class="brand-sep" aria-hidden="true">·</span>
     <span class="brand-sub">유학생·국제학교 코딩 전문</span>
@@ -186,7 +195,7 @@
 <main class="wrap">
 
   <section class="hero">
-    <img class="hero-mark" src="assets/diycs-lockup.png" alt="DIYCS">
+    <span class="mark lg"><img src="assets/diycs-mark.png" alt="DIYCS"></span>
     <span class="kicker">Free · AP CSA FRQ</span>
     <h1>AP CSA FRQ 채점 트레이너
       <span class="thin">Bluebook처럼 풀고, 루브릭처럼 채점받으세요</span>
