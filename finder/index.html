@@ -84,9 +84,7 @@ main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:14px 16p
 .cdd-item{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;background:#fff;border-radius:10px;padding:10px 12px;font-size:15.5px;font-weight:700;text-align:left;color:var(--ink)}
 .cdd-item + .cdd-item{margin-top:2px}
 .cdd-item .cdd-main{flex:none}
-.cdd-item .cdd-sub{font-size:12px;font-weight:600;color:var(--muted);margin-left:auto;white-space:nowrap;letter-spacing:-.01em}
 .cdd-item .cdd-tick{flex:none;margin-left:auto;color:var(--blue);font-weight:900;font-size:14px}
-.cdd-item .cdd-sub + .cdd-tick{margin-left:4px}
 .cdd-item[aria-selected="true"]{background:var(--sky);color:var(--navy)}
 .cdd-item:active{background:var(--sky)}
 .cdd-direct{color:var(--blue);background:var(--sky);font-weight:800}
@@ -270,86 +268,86 @@ const NEED = { P: { none: 6, some: 4, can: 3 }, A: { none: 9, some: 7, can: 4 },
 /* ── 지금 살고 있는 나라 (목록 선택 + 검색형 드롭다운) ── */
 const COUNTRIES = [
   /* 동아시아 */
-  { v: '한국', s: '서울 · 부산', k: '대한민국 Korea South Korea Seoul Busan' },
-  { v: '일본', s: '도쿄 · 오사카', k: 'Japan Tokyo Osaka Kyoto Yokohama' },
-  { v: '중국', s: '베이징 · 상하이', k: 'China Beijing Shanghai Shenzhen Guangzhou' },
-  { v: '홍콩', s: '홍콩', k: 'Hong Kong HK' },
-  { v: '대만', s: '타이베이 · 가오슝', k: 'Taiwan Taipei Kaohsiung' },
-  { v: '몽골', s: '울란바토르', k: 'Mongolia Ulaanbaatar' },
+  { v: '한국', k: '대한민국 Korea South Korea Seoul Busan 서울 · 부산' },
+  { v: '일본', k: 'Japan Tokyo Osaka Kyoto Yokohama 도쿄 · 오사카' },
+  { v: '중국', k: 'China Beijing Shanghai Shenzhen Guangzhou 베이징 · 상하이' },
+  { v: '홍콩', k: 'Hong Kong HK 홍콩' },
+  { v: '대만', k: 'Taiwan Taipei Kaohsiung 타이베이 · 가오슝' },
+  { v: '몽골', k: 'Mongolia Ulaanbaatar 울란바토르' },
   /* 동남아 */
-  { v: '싱가포르', s: '싱가포르', k: 'Singapore SG' },
-  { v: '말레이시아', s: '쿠알라룸푸르', k: 'Malaysia Kuala Lumpur KL' },
-  { v: '인도네시아', s: '자카르타 · 발리', k: 'Indonesia Jakarta Bali Surabaya' },
-  { v: '필리핀', s: '마닐라 · 세부', k: 'Philippines Manila Cebu' },
-  { v: '베트남', s: '하노이 · 호치민', k: 'Vietnam Hanoi Ho Chi Minh Saigon' },
-  { v: '태국', s: '방콕 · 치앙마이', k: 'Thailand Bangkok Chiang Mai Phuket' },
-  { v: '캄보디아', s: '프놈펜', k: 'Cambodia Phnom Penh' },
-  { v: '라오스', s: '비엔티안', k: 'Laos Vientiane' },
-  { v: '미얀마', s: '양곤', k: 'Myanmar Burma Yangon' },
+  { v: '싱가포르', k: 'Singapore SG 싱가포르' },
+  { v: '말레이시아', k: 'Malaysia Kuala Lumpur KL 쿠알라룸푸르' },
+  { v: '인도네시아', k: 'Indonesia Jakarta Bali Surabaya 자카르타 · 발리' },
+  { v: '필리핀', k: 'Philippines Manila Cebu 마닐라 · 세부' },
+  { v: '베트남', k: 'Vietnam Hanoi Ho Chi Minh Saigon 하노이 · 호치민' },
+  { v: '태국', k: 'Thailand Bangkok Chiang Mai Phuket 방콕 · 치앙마이' },
+  { v: '캄보디아', k: 'Cambodia Phnom Penh 프놈펜' },
+  { v: '라오스', k: 'Laos Vientiane 비엔티안' },
+  { v: '미얀마', k: 'Myanmar Burma Yangon 양곤' },
   /* 남아시아 */
-  { v: '인도', s: '뭄바이 · 델리', k: 'India Mumbai Delhi Bangalore Bengaluru' },
-  { v: '방글라데시', s: '다카', k: 'Bangladesh Dhaka' },
-  { v: '스리랑카', s: '콜롬보', k: 'Sri Lanka Colombo' },
-  { v: '파키스탄', s: '카라치 · 이슬라마바드', k: 'Pakistan Karachi Islamabad' },
+  { v: '인도', k: 'India Mumbai Delhi Bangalore Bengaluru 뭄바이 · 델리' },
+  { v: '방글라데시', k: 'Bangladesh Dhaka 다카' },
+  { v: '스리랑카', k: 'Sri Lanka Colombo 콜롬보' },
+  { v: '파키스탄', k: 'Pakistan Karachi Islamabad 카라치 · 이슬라마바드' },
   /* 중앙아시아 */
-  { v: '카자흐스탄', s: '알마티 · 아스타나', k: 'Kazakhstan Almaty Astana' },
-  { v: '우즈베키스탄', s: '타슈켄트', k: 'Uzbekistan Tashkent' },
+  { v: '카자흐스탄', k: 'Kazakhstan Almaty Astana 알마티 · 아스타나' },
+  { v: '우즈베키스탄', k: 'Uzbekistan Tashkent 타슈켄트' },
   /* 중동 · 아프리카 */
-  { v: '아랍에미리트', s: '아부다비 · 두바이', k: 'UAE 아부다비 두바이 Abu Dhabi Dubai Emirates Sharjah' },
-  { v: '카타르', s: '도하', k: 'Qatar Doha' },
-  { v: '사우디아라비아', s: '리야드 · 제다', k: 'Saudi Arabia Riyadh Jeddah' },
-  { v: '튀르키예', s: '이스탄불 · 앙카라', k: 'Turkey Türkiye Istanbul Ankara' },
-  { v: '이스라엘', s: '텔아비브', k: 'Israel Tel Aviv' },
-  { v: '요르단', s: '암만', k: 'Jordan Amman' },
-  { v: '이집트', s: '카이로', k: 'Egypt Cairo' },
-  { v: '모로코', s: '카사블랑카', k: 'Morocco Casablanca Rabat' },
-  { v: '남아프리카공화국', s: '요하네스버그 · 케이프타운', k: 'South Africa 남아공 RSA Johannesburg Cape Town' },
-  { v: '케냐', s: '나이로비', k: 'Kenya Nairobi' },
-  { v: '나이지리아', s: '라고스', k: 'Nigeria Lagos Abuja' },
+  { v: '아랍에미리트', k: 'UAE 아부다비 두바이 Abu Dhabi Dubai Emirates Sharjah 아부다비 · 두바이' },
+  { v: '카타르', k: 'Qatar Doha 도하' },
+  { v: '사우디아라비아', k: 'Saudi Arabia Riyadh Jeddah 리야드 · 제다' },
+  { v: '튀르키예', k: 'Turkey Türkiye Istanbul Ankara 이스탄불 · 앙카라' },
+  { v: '이스라엘', k: 'Israel Tel Aviv 텔아비브' },
+  { v: '요르단', k: 'Jordan Amman 암만' },
+  { v: '이집트', k: 'Egypt Cairo 카이로' },
+  { v: '모로코', k: 'Morocco Casablanca Rabat 카사블랑카' },
+  { v: '남아프리카공화국', k: 'South Africa 남아공 RSA Johannesburg Cape Town 요하네스버그 · 케이프타운' },
+  { v: '케냐', k: 'Kenya Nairobi 나이로비' },
+  { v: '나이지리아', k: 'Nigeria Lagos Abuja 라고스' },
   /* 오세아니아 */
-  { v: '호주', s: '시드니 · 멜버른', k: 'Australia Sydney Melbourne Brisbane Perth' },
-  { v: '뉴질랜드', s: '오클랜드', k: 'New Zealand NZ Auckland Wellington' },
+  { v: '호주', k: 'Australia Sydney Melbourne Brisbane Perth 시드니 · 멜버른' },
+  { v: '뉴질랜드', k: 'New Zealand NZ Auckland Wellington 오클랜드' },
   /* 북미 · 중남미 */
-  { v: '미국', s: '뉴욕 · LA · 보스턴', k: 'USA US America United States New York LA Los Angeles San Francisco Boston Chicago Seattle Houston Dallas Atlanta Hawaii' },
-  { v: '캐나다', s: '토론토 · 밴쿠버', k: 'Canada Toronto Vancouver Montreal Calgary' },
-  { v: '멕시코', s: '멕시코시티', k: 'Mexico Mexico City CDMX Guadalajara' },
-  { v: '브라질', s: '상파울루 · 리우', k: 'Brazil São Paulo Sao Paulo Rio de Janeiro Brasilia' },
-  { v: '아르헨티나', s: '부에노스아이레스', k: 'Argentina Buenos Aires' },
-  { v: '칠레', s: '산티아고', k: 'Chile Santiago' },
-  { v: '콜롬비아', s: '보고타', k: 'Colombia Bogota Bogotá Medellin' },
-  { v: '페루', s: '리마', k: 'Peru Lima' },
-  { v: '파나마', s: '파나마시티', k: 'Panama Panama City' },
-  { v: '에콰도르', s: '키토 · 과야킬', k: 'Ecuador Quito Guayaquil' },
-  { v: '코스타리카', s: '산호세', k: 'Costa Rica San Jose' },
-  { v: '우루과이', s: '몬테비데오', k: 'Uruguay Montevideo' },
-  { v: '과테말라', s: '과테말라시티', k: 'Guatemala Guatemala City' },
-  { v: '도미니카공화국', s: '산토도밍고', k: 'Dominican Republic Santo Domingo' },
+  { v: '미국', k: 'USA US America United States New York LA Los Angeles San Francisco Boston Chicago Seattle Houston Dallas Atlanta Hawaii 뉴욕 · LA · 보스턴' },
+  { v: '캐나다', k: 'Canada Toronto Vancouver Montreal Calgary 토론토 · 밴쿠버' },
+  { v: '멕시코', k: 'Mexico Mexico City CDMX Guadalajara 멕시코시티' },
+  { v: '브라질', k: 'Brazil São Paulo Sao Paulo Rio de Janeiro Brasilia 상파울루 · 리우' },
+  { v: '아르헨티나', k: 'Argentina Buenos Aires 부에노스아이레스' },
+  { v: '칠레', k: 'Chile Santiago 산티아고' },
+  { v: '콜롬비아', k: 'Colombia Bogota Bogotá Medellin 보고타' },
+  { v: '페루', k: 'Peru Lima 리마' },
+  { v: '파나마', k: 'Panama Panama City 파나마시티' },
+  { v: '에콰도르', k: 'Ecuador Quito Guayaquil 키토 · 과야킬' },
+  { v: '코스타리카', k: 'Costa Rica San Jose 산호세' },
+  { v: '우루과이', k: 'Uruguay Montevideo 몬테비데오' },
+  { v: '과테말라', k: 'Guatemala Guatemala City 과테말라시티' },
+  { v: '도미니카공화국', k: 'Dominican Republic Santo Domingo 산토도밍고' },
   /* 유럽 */
-  { v: '영국', s: '런던 · 맨체스터', k: 'UK United Kingdom Britain England London Manchester Oxford Cambridge' },
-  { v: '아일랜드', s: '더블린', k: 'Ireland Dublin' },
-  { v: '프랑스', s: '파리 · 리옹', k: 'France Paris Lyon Nice' },
-  { v: '독일', s: '베를린 · 뮌헨', k: 'Germany Berlin Munich Frankfurt Hamburg' },
-  { v: '스위스', s: '취리히 · 제네바', k: 'Switzerland Zurich Geneva Basel Lausanne' },
-  { v: '네덜란드', s: '암스테르담', k: 'Netherlands Holland Amsterdam Rotterdam Hague' },
-  { v: '벨기에', s: '브뤼셀', k: 'Belgium Brussels' },
-  { v: '오스트리아', s: '비엔나', k: 'Austria Vienna' },
-  { v: '스페인', s: '마드리드 · 바르셀로나', k: 'Spain Madrid Barcelona' },
-  { v: '포르투갈', s: '리스본', k: 'Portugal Lisbon Porto' },
-  { v: '이탈리아', s: '밀라노 · 로마', k: 'Italy Milan Rome' },
-  { v: '폴란드', s: '바르샤바', k: 'Poland Warsaw' },
-  { v: '체코', s: '프라하', k: 'Czech Republic Czechia Prague' },
-  { v: '헝가리', s: '부다페스트', k: 'Hungary Budapest' },
-  { v: '스웨덴', s: '스톡홀름', k: 'Sweden Stockholm' },
-  { v: '노르웨이', s: '오슬로', k: 'Norway Oslo' },
-  { v: '덴마크', s: '코펜하겐', k: 'Denmark Copenhagen' },
-  { v: '핀란드', s: '헬싱키', k: 'Finland Helsinki' },
-  { v: '크로아티아', s: '자그레브', k: 'Croatia Zagreb' },
-  { v: '슬로바키아', s: '브라티슬라바', k: 'Slovakia Bratislava' },
-  { v: '루마니아', s: '부쿠레슈티', k: 'Romania Bucharest' },
-  { v: '그리스', s: '아테네', k: 'Greece Athens' },
-  { v: '러시아', s: '모스크바', k: 'Russia Moscow' }
+  { v: '영국', k: 'UK United Kingdom Britain England London Manchester Oxford Cambridge 런던 · 맨체스터' },
+  { v: '아일랜드', k: 'Ireland Dublin 더블린' },
+  { v: '프랑스', k: 'France Paris Lyon Nice 파리 · 리옹' },
+  { v: '독일', k: 'Germany Berlin Munich Frankfurt Hamburg 베를린 · 뮌헨' },
+  { v: '스위스', k: 'Switzerland Zurich Geneva Basel Lausanne 취리히 · 제네바' },
+  { v: '네덜란드', k: 'Netherlands Holland Amsterdam Rotterdam Hague 암스테르담' },
+  { v: '벨기에', k: 'Belgium Brussels 브뤼셀' },
+  { v: '오스트리아', k: 'Austria Vienna 비엔나' },
+  { v: '스페인', k: 'Spain Madrid Barcelona 마드리드 · 바르셀로나' },
+  { v: '포르투갈', k: 'Portugal Lisbon Porto 리스본' },
+  { v: '이탈리아', k: 'Italy Milan Rome 밀라노 · 로마' },
+  { v: '폴란드', k: 'Poland Warsaw 바르샤바' },
+  { v: '체코', k: 'Czech Republic Czechia Prague 프라하' },
+  { v: '헝가리', k: 'Hungary Budapest 부다페스트' },
+  { v: '스웨덴', k: 'Sweden Stockholm 스톡홀름' },
+  { v: '노르웨이', k: 'Norway Oslo 오슬로' },
+  { v: '덴마크', k: 'Denmark Copenhagen 코펜하겐' },
+  { v: '핀란드', k: 'Finland Helsinki 헬싱키' },
+  { v: '크로아티아', k: 'Croatia Zagreb 자그레브' },
+  { v: '슬로바키아', k: 'Slovakia Bratislava 브라티슬라바' },
+  { v: '루마니아', k: 'Romania Bucharest 부쿠레슈티' },
+  { v: '그리스', k: 'Greece Athens 아테네' },
+  { v: '러시아', k: 'Russia Moscow 모스크바' }
 ];
-const countryHay = c => (c.v + ' ' + (c.s || '') + ' ' + (c.k || '')).toLowerCase();
+const countryHay = c => (c.v + ' ' + (c.k || '')).toLowerCase();
 const countryMatches = query => {
   const ql = String(query || '').trim().toLowerCase();
   if (!ql) return COUNTRIES.slice();
@@ -374,18 +372,18 @@ function countryListHtml(query) {
   let h = items.map(c => {
     const on = S.b.country === c.v;
     return '<button type="button" class="cdd-item" role="option" data-v="' + esc(c.v) + '" aria-selected="' + on + '">' +
-      '<span class="cdd-main">' + esc(c.v) + '</span>' + (c.s ? '<span class="cdd-sub">' + esc(c.s) + '</span>' : '') +
+      '<span class="cdd-main">' + esc(c.v) + '</span>' +
       (on ? '<span class="cdd-tick" aria-hidden="true">✓</span>' : '') + '</button>';
   }).join('');
   if (q && !COUNTRIES.some(c => c.v === q)) {
     h += '<button type="button" class="cdd-item cdd-direct" role="option" data-v="' + esc(q) + '" aria-selected="' + (S.b.country === q) + '" data-direct="1">‘' + esc(q) + '’(으)로 직접 입력</button>';
   }
-  return h || '<div class="cdd-empty">찾는 나라나 도시가 없어요.</div>';
+  return h || '<div class="cdd-empty">찾는 나라가 없어요.</div>';
 }
 function countryBoxHtml() {
   const cur = S.b.country || '';
   return '<div class="cdd" id="countryDD"><div class="cdd-field">' +
-    '<input class="cdd-in" id="countryIn" type="text" inputmode="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="목록에서 고르거나 입력 (예: 아부다비)" aria-label="지금 살고 있는 나라" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" value="' + esc(cur) + '">' +
+    '<input class="cdd-in" id="countryIn" type="text" inputmode="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="목록에서 고르거나 나라 입력 (예: 한국, 브라질)" aria-label="지금 살고 있는 나라" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" value="' + esc(cur) + '">' +
     '<button type="button" class="cdd-x" id="countryClear" aria-label="나라 지우기"' + (cur ? '' : ' hidden') + '>×</button>' +
     '<button type="button" class="cdd-arrow" id="countryArrow" aria-label="나라 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
     '</div><div class="cdd-list" id="countryList" role="listbox" aria-label="나라 목록" hidden></div></div>';
@@ -444,7 +442,7 @@ function bindCountry() {
 
 /* ── 1단계: 기본 정보 (하나씩 고르기) ── */
 const BASIC = [
-  { k: 'country', t: '지금 살고 있는 나라', s: '목록 선택 · 검색 모두 가능', search: true, o: [], row: 1 },
+  { k: 'country', t: '지금 살고 있는 나라', s: '목록 선택 · 나라 검색 모두 가능', search: true, o: [], row: 1 },
   { k: 'stype', t: '다니는 학교', o: [['국제학교', '국제학교'], ['해외 현지 학교', '해외 현지 학교'], ['한국 일반 학교', '한국 일반 학교'], ['홈스쿨·온라인', '홈스쿨·온라인 학교']], row: 1 },
   { k: 'grade', t: '자녀 학년', s: '2026-27 학년도 기준', o: [[7, 'G7'], [8, 'G8'], [9, 'G9'], [10, 'G10'], [11, 'G11'], [12, 'G12']], row: 1 },
   { k: 'track', t: '계열', o: [['hum', '문과 쪽이에요'], ['sci', '이과 쪽이에요'], ['art', '예체능 쪽이에요'], ['none', '아직 몰라요']], row: 1 },
