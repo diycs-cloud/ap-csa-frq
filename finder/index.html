@@ -258,8 +258,9 @@ footer{position:relative;z-index:10;max-width:1120px;margin:28px auto 0;padding:
 #screen.scr-in-back{animation:scrInBack 320ms cubic-bezier(0.2,0.8,0.2,1) both}
 
 /* 3번 · 숫자 카운트업 */
-.pct-n{font-variant-numeric:tabular-nums}
-.fr .lv .pct-n{color:var(--navy);font-weight:800}
+.fbar-row{display:flex;align-items:center;gap:8px;margin:8px 0 6px}
+.fbar-row .fbar{flex:1;min-width:0;margin:0}
+.pct{flex:none;min-width:36px;text-align:right;font-size:12.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
 
 /* 4·12번 · 나라 드롭다운 패널 열기/닫기 */
 .cdd-list{transform-origin:50% 0;opacity:0;transform:translateY(-6px) scale(0.97);transition:opacity .16s ease,transform .22s cubic-bezier(0.2,0.8,0.2,1)}
@@ -780,9 +781,9 @@ function renderResult(sc) {
     if (k === 'P') note = b.track === 'hum' ? '지문 읽기와 서술형 비중이 커서 문과 학생의 독해·글쓰기 강점이 그대로 살아요.' : '컴퓨터 과학 전반을 넓게 다루는 입문 과목이에요. 직접 만드는 Create 과제가 점수에 들어가요.';
     if (k === 'A') note = (b.track === 'hum' && isRec >= 0 ? '문과 성향이어도 체크하신 강점을 보면 CSA가 충분히 맞아요. ' : '') + 'Java로 직접 코드를 짜는 과목이라 컴공·공대 진학에 가장 직접적으로 이어져요.';
     return '<div class="fr' + (isRec === 0 ? ' top' : '') + (showNo ? ' no' : '') + '"><button type="button" class="hd fr-hd" aria-expanded="true" aria-controls="frb-' + k + '"><span class="nm">' + CN[k] + '</span>' +
-      (showNo ? '<span class="lab no">지금은 비추천</span>' : isRec === 0 ? '<span class="lab">추천</span>' : isRec === 1 ? '<span class="lab with">함께</span>' : '') + '<span class="lv"><b class="pct-n" data-count="' + pct + '">' + pct + '</b>% · ' + (showNo ? '맞지 않아요' : LV(s)) + '</span></button>' +
+      (showNo ? '<span class="lab no">지금은 비추천</span>' : isRec === 0 ? '<span class="lab">추천</span>' : isRec === 1 ? '<span class="lab with">함께</span>' : '') + '<span class="lv">' + (showNo ? '맞지 않아요' : LV(s)) + '</span></button>' +
       '<div class="fr-bd" id="frb-' + k + '"><div>' +
-      '<div class="fbar"><i data-w="' + barW + '" style="width:' + barW + '%"></i></div>' +
+      '<div class="fbar-row"><div class="fbar"><i data-w="' + barW + '" style="width:' + barW + '%"></i></div><span class="pct"><b class="pct-n" data-count="' + pct + '">' + pct + '</b>%</span></div>' +
       (chips ? '<div class="why">' + chips + '</div>' : (showNo ? '' : '<div class="note">체크한 항목 중 이 과목과 이어지는 게 적었어요.</div>')) +
       (showNo ? '<div class="note warn"><b>' + esc(bad.t) + '</b> ' + esc(bad.d) + '</div>' : note ? '<div class="note">' + esc(note) + '</div>' : '') +
       (bad && !showNo ? '<div class="note caution">다만 ' + esc(bad.t) + '. 시작 전에 기초를 짚고 가는 걸 권해요.</div>' : '') + '</div></div></div>';
