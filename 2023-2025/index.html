@@ -4884,6 +4884,11 @@ function isWideResult() {
   catch (e) { return false; }
 }
 let scoreCountArmed = false;
+let scoreAnim = null;   /* 진행 중인 카운트업 { t0, dur, key } — 접수번호가 도착해 다시 그려도 끊기지 않고 이어서 올라갑니다 */
+function animNow() {
+  try { return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now(); }
+  catch (e) { return Date.now(); }
+}
 function countUpScores(root) {
   if (!canMotion() || !root || !root.querySelectorAll) return;
   const boxes = root.querySelectorAll("[data-count]");
@@ -4894,19 +4899,31 @@ function countUpScores(root) {
     if (!b) continue;
     els.push(b);
     targets.push(parseInt(boxes[i].getAttribute("data-count"), 10) || 0);
-    b.textContent = "0";
   }
   if (!els.length) return;
   const DUR = 550, ease = (t) => 1 - Math.pow(1 - t, 3);
-  let t0 = null;
-  function step(ts) {
-    if (t0 === null) t0 = ts;
-    const p = Math.min(1, (ts - t0) / DUR), e = ease(p);
+  const now = animNow(), key = targets.join(",");
+  let t0 = now;
+  if (scoreAnim && scoreAnim.key === key && now - scoreAnim.t0 < scoreAnim.dur) t0 = scoreAnim.t0;
+  const me = { t0: t0, dur: DUR, key: key };
+  scoreAnim = me;
+  const paint = (ts) => {
+    const p = Math.min(1, Math.max(0, (ts - t0) / DUR)), e = ease(p);
     for (let i = 0; i < els.length; i++) els[i].textContent = String(Math.round(targets[i] * e));
-    if (p < 1) { requestAnimationFrame(step); return; }
-    for (let i = 0; i < els.length; i++) els[i].textContent = String(targets[i]);
+    return p;
+  };
+  if (paint(now) >= 1) { if (scoreAnim === me) scoreAnim = null; return; }
+  function step(ts) {
+    if (scoreAnim !== me) return;      /* 그 사이 새 렌더가 이어받았으면 옛 루프는 멈춤 */
+    if (paint(ts) >= 1) { if (scoreAnim === me) scoreAnim = null; return; }
+    requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+}
+function scoreAnimRunning() {
+  if (!scoreAnim) return false;
+  if (animNow() - scoreAnim.t0 >= scoreAnim.dur) { scoreAnim = null; return false; }
+  return true;
 }
 function tabIndSnapshot(row) {
   if (!row || !row.querySelector) return null;
@@ -5666,6 +5683,7 @@ function renderResult() {
   box.innerHTML = resultHTML("rb");
   tuneMarquees();
   if (scoreCountArmed && isWideResult()) { scoreCountArmed = false; countUpScores(box); }
+  else if (scoreAnimRunning()) countUpScores(box);
 }
 
 function renderSheetBody() {
@@ -5674,6 +5692,7 @@ function renderSheetBody() {
   box.innerHTML = resultHTML("sh");
   tuneMarquees();
   if (scoreCountArmed) { scoreCountArmed = false; countUpScores(box); }
+  else if (scoreAnimRunning()) countUpScores(box);
 }
 
 function openSheet() {
