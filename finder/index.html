@@ -237,6 +237,48 @@ footer{position:relative;z-index:10;max-width:1120px;margin:28px auto 0;padding:
 }
 @media (hover:hover) and (pointer:fine){.opt:hover,.ck:hover{border-color:var(--blue)}.cdd-item:hover{background:var(--sky)}.btn:hover,.cta-main:hover{filter:brightness(1.06)}}
 </style>
+<style>
+/* ── 마이크로 인터랙션: 버튼 눌림(1) · 화면 넘김(9) · 숫자 카운트(3) · 카드 펼침(4·12) ── */
+.opt,.ck,.cdd-item,.cdd-x,.cdd-arrow,.btn,.cta-main,.nv-back,.nv-next,.yrs button,.none,.again button,.fr-hd{
+  transition:transform 140ms cubic-bezier(0.2,0.8,0.2,1),background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,filter .18s ease;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+.opt:active{transform:scale(0.96)}
+.ck:active,.cdd-item:active,.fr-hd:active{transform:scale(0.985)}
+.btn:active,.nv-back:active,.yrs button:active,.none:active,.again button:active{transform:scale(0.97)}
+.cta-main:active,.nv-next:active{transform:scale(0.96)}
+.cdd-x:active,.cdd-arrow:active{transform:translateY(-50%) scale(0.9)}
+.ck .bx{transition:background-color .16s ease,border-color .16s ease}
+.ck .bx svg{transition:opacity .14s ease,transform .16s cubic-bezier(0.2,0.8,0.2,1);transform:scale(0.6)}
+.ck[aria-pressed="true"] .bx svg{transform:scale(1)}
+
+/* 9번 · 화면 넘김 방향 (다음: 오른쪽에서 / 이전: 왼쪽에서) */
+@keyframes scrInFwd{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scrInBack{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+#screen.scr-in-fwd{animation:scrInFwd 320ms cubic-bezier(0.2,0.8,0.2,1) both}
+#screen.scr-in-back{animation:scrInBack 320ms cubic-bezier(0.2,0.8,0.2,1) both}
+
+/* 3번 · 숫자 카운트업 */
+.pct-n{font-variant-numeric:tabular-nums}
+.fr .lv .pct-n{color:var(--navy);font-weight:800}
+
+/* 4·12번 · 나라 드롭다운 패널 열기/닫기 */
+.cdd-list{transform-origin:50% 0;opacity:0;transform:translateY(-6px) scale(0.97);transition:opacity .16s ease,transform .22s cubic-bezier(0.2,0.8,0.2,1)}
+.cdd-list.is-open{opacity:1;transform:none}
+
+/* 4·12번 · 결과 과목 카드 접기/펼치기 */
+.fr-hd{width:100%;border:0;background:none;padding:0;text-align:left;-webkit-appearance:none;appearance:none}
+.fr-hd::after{content:"";flex:none;width:7px;height:7px;margin:-2px 3px 0 1px;border-right:2px solid #9a9eab;border-bottom:2px solid #9a9eab;transform:rotate(45deg);transition:transform .24s cubic-bezier(0.2,0.8,0.2,1)}
+.fr.is-closed .fr-hd::after{transform:rotate(-45deg)}
+.fr-bd{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(0.2,0.8,0.2,1),opacity .22s ease}
+.fr-bd>div{overflow:hidden;min-height:0}
+.fr.is-closed .fr-bd{grid-template-rows:0fr;opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  .opt:active,.ck:active,.cdd-item:active,.btn:active,.cta-main:active,.nv-back:active,.nv-next:active,.yrs button:active,.none:active,.again button:active,.fr-hd:active{transform:none!important}
+  .cdd-x:active,.cdd-arrow:active{transform:translateY(-50%)!important}
+  .ck .bx svg{transform:none}
+}
+</style>
 <footer>DIYCS · 사업자번호 102-23-09719 · 서울 강남구 강남대로156길 · 0507-1368-9700 · __EMAIL__</footer>
 <nav class="bottombar" id="bottombar" aria-label="하단"></nav>
 
@@ -388,26 +430,49 @@ function countryBoxHtml() {
     '<button type="button" class="cdd-arrow" id="countryArrow" aria-label="나라 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
     '</div><div class="cdd-list" id="countryList" role="listbox" aria-label="나라 목록" hidden></div></div>';
 }
+let cddOpen = false, cddHideTimer = null;
+function countrySetOpen(on, immediate) {
+  const list = $('countryList'), ci = $('countryIn'), arrow = $('countryArrow'), dd = $('countryDD');
+  if (!list) return;
+  if (ci && ci.setAttribute) ci.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (arrow && arrow.setAttribute) arrow.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (dd && dd.classList) dd.classList.toggle('open', !!on);
+  if (!canMotion() || immediate) {
+    cddOpen = !!on;
+    clearTimeout(cddHideTimer); cddHideTimer = null;
+    list.hidden = !on;
+    if (list.classList) list.classList.toggle('is-open', !!on);
+    return;
+  }
+  if (on) {
+    clearTimeout(cddHideTimer); cddHideTimer = null;
+    if (cddOpen) return;
+    cddOpen = true;
+    if (list.classList) list.classList.remove('is-open');
+    list.hidden = false;
+    void list.offsetWidth;
+    if (list.classList) list.classList.add('is-open');
+  } else {
+    if (!cddOpen) return;
+    cddOpen = false;
+    if (list.classList) list.classList.remove('is-open');
+    clearTimeout(cddHideTimer);
+    cddHideTimer = setTimeout(function () { if (!cddOpen) list.hidden = true; }, 260);
+  }
+}
 function countryCommit(v) {
   const val = String(v == null ? '' : v).trim();
   if (!val) return false;
   S.b.country = val; S.b.countryEtc = ''; S.year = null; save();
   const ci = $('countryIn'); if (ci) ci.value = val;
   const clr = $('countryClear'); if (clr) clr.hidden = false;
-  const list = $('countryList'); if (list) list.hidden = true;
-  const arrow = $('countryArrow'); if (arrow) arrow.setAttribute('aria-expanded', 'false');
-  const dd = $('countryDD'); if (dd && dd.classList) dd.classList.remove('open');
+  countrySetOpen(false, true);
   return true;
 }
 function bindCountry() {
   const ci = $('countryIn'), list = $('countryList'), arrow = $('countryArrow'), clr = $('countryClear'), dd = $('countryDD');
   if (!ci || !list || !arrow) return;
-  const expanded = on => {
-    list.hidden = !on;
-    ci.setAttribute('aria-expanded', on ? 'true' : 'false');
-    arrow.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (dd && dd.classList) dd.classList.toggle('open', !!on);
-  };
+  const expanded = on => countrySetOpen(!!on);
   const bindItems = () => {
     if (!list.querySelectorAll) return;
     const btns = list.querySelectorAll('.cdd-item');
@@ -416,20 +481,20 @@ function bindCountry() {
   const pick = v => { if (!countryCommit(v)) return; expanded(false); if (ci.blur) ci.blur(); };
   const open = q => { list.innerHTML = countryListHtml(q); expanded(true); bindItems(); };
   const openAll = () => open('');
-  ci.onfocus = () => { if (list.hidden) openAll(); };
-  ci.onclick = () => { if (list.hidden) openAll(); };
+  ci.onfocus = () => { if (!cddOpen) openAll(); };
+  ci.onclick = () => { if (!cddOpen) openAll(); };
   ci.oninput = () => {
     if (clr) clr.hidden = !ci.value;
     if (S.b.country && ci.value !== S.b.country) { S.b.country = null; S.b.countryEtc = ''; S.year = null; save(); }
     open(ci.value);
   };
   ci.onkeydown = e => {
-    if (e.key === 'Enter') { e.preventDefault(); if (!list.hidden && list.querySelector) { const first = list.querySelector('.cdd-item'); if (first) first.click(); } }
+    if (e.key === 'Enter') { e.preventDefault(); if (cddOpen && list.querySelector) { const first = list.querySelector('.cdd-item'); if (first) first.click(); } }
     else if (e.key === 'Escape') expanded(false);
   };
   arrow.onclick = e => {
     if (e && e.stopPropagation) e.stopPropagation();
-    if (list.hidden) openAll(); else expanded(false);
+    if (cddOpen) expanded(false); else openAll();
   };
   if (clr) clr.onclick = () => {
     S.b.country = null; S.b.countryEtc = ''; S.year = null; save();
@@ -437,7 +502,7 @@ function bindCountry() {
     openAll();
     if (ci.focus) ci.focus();
   };
-  expanded(false);
+  countrySetOpen(false, true);
 }
 
 /* ── 1단계: 기본 정보 (하나씩 고르기) ── */
@@ -536,7 +601,7 @@ function bottom(mode) {
   if (mode === 'nav') {
     const last = S.step === TOTAL;
     bb.innerHTML = '<div class="navbar"><button type="button" class="nv-back" id="bBack">이전</button><button type="button" class="nv-next" id="bNext">' + (last ? '결과 보기' : '다음') + '</button></div>';
-    $('bBack').onclick = () => { S.step--; save(); render(); };
+    $('bBack').onclick = () => { ENTER_DIR = 'back'; S.step--; save(); render(); };
     $('bNext').onclick = next;
   } else {
     bb.innerHTML = '<div class="bb-txt"><b>우리 아이 맞춤 로드맵</b> · 상담에서 주차별 계획까지 짜 드려요</div><div class="bb-btns">' +
@@ -549,6 +614,18 @@ function progress() {
   const left = Math.max(1, Math.round((TOTAL - S.step + 1) * 15 / 60 * 10) / 10);
   return '<div class="prog"><span class="pill">' + S.step + ' / ' + TOTAL + '</span><div class="bar"><i style="width:' + (S.step / TOTAL * 100) + '%"></i></div><span>약 ' + (left < 1 ? '1' : Math.ceil(left)) + '분 남음</span></div>';
 }
+let ENTER_DIR = null;
+const reduceMotion = () => { try { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const canMotion = () => typeof requestAnimationFrame === 'function' && !reduceMotion();
+function playEnter(sc) {
+  const dir = ENTER_DIR; ENTER_DIR = null;
+  if (!dir || !canMotion() || !sc || !sc.classList) return;
+  sc.classList.remove('scr-in-fwd', 'scr-in-back');
+  void sc.offsetWidth;
+  const cls = dir === 'back' ? 'scr-in-back' : 'scr-in-fwd';
+  sc.classList.add(cls);
+  setTimeout(function () { if (sc.classList) sc.classList.remove(cls); }, 360);
+}
 function render() {
   const sc = $('screen');
   if (S.step === 0) {
@@ -557,12 +634,12 @@ function render() {
       '<p>평소 아이 모습을 체크하면 <b>AP CSP · CSA · Cybersecurity</b> 중 맞는 과목을 바로 추천해 드려요. 한 과목이 아니라 잘 맞는 과목을 모두 보여 드리고, 지금 맞지 않는 과목은 솔직하게 짚어 드려요.</p>' +
       '<div class="steps-mini"><div><b>7단계</b>체크만 하면 돼요</div><div><b>약 40개</b>해당하는 것만</div><div><b>결과</b>맞는 과목 추천</div></div>' +
       '<button type="button" class="cta-main" id="bStart">시작하기</button><p class="privacy">답변은 상담 준비를 위해 DIYCS로 전달돼요. 이름·연락처는 받지 않아요.</p></div>';
-    $('bStart').onclick = () => { S.step = 1; save(); render(); scrollTo(0, 0); };
-    bottom('cta'); return;
+    $('bStart').onclick = () => { ENTER_DIR = 'fwd'; S.step = 1; save(); render(); scrollTo(0, 0); };
+    bottom('cta'); playEnter(sc); return;
   }
-  if (S.step === 1) { renderBasic(sc); bottom('nav'); return; }
-  if (S.step <= TOTAL) { renderGroup(sc, GROUPS[S.step - 2]); bottom('nav'); return; }
-  renderResult(sc); bottom('cta');
+  if (S.step === 1) { renderBasic(sc); bottom('nav'); playEnter(sc); return; }
+  if (S.step <= TOTAL) { renderGroup(sc, GROUPS[S.step - 2]); bottom('nav'); playEnter(sc); return; }
+  renderResult(sc); bottom('cta'); playEnter(sc);
 }
 function renderBasic(sc) {
   let h = progress() + '<div class="step"><h1>먼저 기본 정보를 알려 주세요</h1><p class="lead">각 질문에서 하나씩 골라 주세요. 학교에 열린 과목만 여러 개 고를 수 있어요.</p>';
@@ -615,7 +692,7 @@ function next() {
     });
     if (miss.length) { const e = $('err'); e.hidden = false; e.textContent = '"' + miss[0].t + '"을(를) 골라 주세요.'; $('q_' + miss[0].k).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   }
-  S.step++; save(); render(); scrollTo(0, 0);
+  ENTER_DIR = 'fwd'; S.step++; save(); render(); scrollTo(0, 0);
 }
 
 /* ── 계산 ── */
@@ -695,17 +772,20 @@ function renderResult(sc) {
 
   h += '<div class="box"><h3>과목별로 얼마나 잘 맞을까요</h3><div class="fit">' + R.order.map(k => {
     const s = A.sc[k], isRec = R.rec.indexOf(k), bad = noReason(k, A.sc, A.sc[R.order[0]]), showNo = !!bad && isRec < 0;
+    const pct = Math.max(0, Math.min(100, Math.round(Math.max(0, s) / scoreMax * 100)));
+    const barW = Math.max(8, pct);
     const chips = A.why[k].slice(0, 3).map(x => '<span class="chip">' + esc(x[1]) + '</span>').join('');
     let note = '';
     if (k === 'C') note = '대학 학점에 더해 기업이 인정하는 자격도 받을 수 있는 과목이에요. 전공과 상관없이 사회에 나가서도 쓰이는 디지털 보안 감각을 길러요. 올해 새로 생겨서 개설한 학교가 아직 적어요.';
     if (k === 'P') note = b.track === 'hum' ? '지문 읽기와 서술형 비중이 커서 문과 학생의 독해·글쓰기 강점이 그대로 살아요.' : '컴퓨터 과학 전반을 넓게 다루는 입문 과목이에요. 직접 만드는 Create 과제가 점수에 들어가요.';
     if (k === 'A') note = (b.track === 'hum' && isRec >= 0 ? '문과 성향이어도 체크하신 강점을 보면 CSA가 충분히 맞아요. ' : '') + 'Java로 직접 코드를 짜는 과목이라 컴공·공대 진학에 가장 직접적으로 이어져요.';
-    return '<div class="fr' + (isRec === 0 ? ' top' : '') + (showNo ? ' no' : '') + '"><div class="hd"><span class="nm">' + CN[k] + '</span>' +
-      (showNo ? '<span class="lab no">지금은 비추천</span>' : isRec === 0 ? '<span class="lab">추천</span>' : isRec === 1 ? '<span class="lab with">함께</span>' : '') + '<span class="lv">' + (showNo ? '맞지 않아요' : LV(s)) + '</span></div>' +
-      '<div class="fbar"><i style="width:' + Math.max(8, Math.min(100, Math.round(Math.max(0, s) / scoreMax * 100))) + '%"></i></div>' +
+    return '<div class="fr' + (isRec === 0 ? ' top' : '') + (showNo ? ' no' : '') + '"><button type="button" class="hd fr-hd" aria-expanded="true" aria-controls="frb-' + k + '"><span class="nm">' + CN[k] + '</span>' +
+      (showNo ? '<span class="lab no">지금은 비추천</span>' : isRec === 0 ? '<span class="lab">추천</span>' : isRec === 1 ? '<span class="lab with">함께</span>' : '') + '<span class="lv"><b class="pct-n" data-count="' + pct + '">' + pct + '</b>% · ' + (showNo ? '맞지 않아요' : LV(s)) + '</span></button>' +
+      '<div class="fr-bd" id="frb-' + k + '"><div>' +
+      '<div class="fbar"><i data-w="' + barW + '" style="width:' + barW + '%"></i></div>' +
       (chips ? '<div class="why">' + chips + '</div>' : (showNo ? '' : '<div class="note">체크한 항목 중 이 과목과 이어지는 게 적었어요.</div>')) +
       (showNo ? '<div class="note warn"><b>' + esc(bad.t) + '</b> ' + esc(bad.d) + '</div>' : note ? '<div class="note">' + esc(note) + '</div>' : '') +
-      (bad && !showNo ? '<div class="note caution">다만 ' + esc(bad.t) + '. 시작 전에 기초를 짚고 가는 걸 권해요.</div>' : '') + '</div>';
+      (bad && !showNo ? '<div class="note caution">다만 ' + esc(bad.t) + '. 시작 전에 기초를 짚고 가는 걸 권해요.</div>' : '') + '</div></div></div>';
   }).join('') + '</div></div>';
 
   if (F.care.length) h += '<div class="box"><h3>관리가 필요한 부분</h3><ul class="lst care">' + F.care.map(x => { const p = x.split('|'); return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul></div>';
@@ -717,6 +797,8 @@ function renderResult(sc) {
   paintRcpt();
   send(A, R);
   hook();
+  bindFitCards(sc);
+  countUpFit(sc);
 }
 function notNow(kind, A) {
   const b = S.b;
@@ -843,21 +925,50 @@ function deliver(url, payload, sig, seq, attempt, hadConfirmed) {
   } catch (e) { fail(); }
 }
 function hook() {
-  $('bEdit').onclick = () => { S.step = 1; save(); render(); scrollTo(0, 0); };
-  $('bReset').onclick = () => { S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' }; save(); render(); scrollTo(0, 0); };
+  $('bEdit').onclick = () => { ENTER_DIR = 'back'; S.step = 1; save(); render(); scrollTo(0, 0); };
+  $('bReset').onclick = () => { ENTER_DIR = 'back'; S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' }; save(); render(); scrollTo(0, 0); };
 }
-if (document.addEventListener) document.addEventListener('click', e => {
-  const dd = $('countryDD');
-  if (!dd || !e.target || (dd.contains && dd.contains(e.target))) return;
-  const list = $('countryList');
-  if (list && !list.hidden) {
-    list.hidden = true;
-    const ci = $('countryIn'), arrow = $('countryArrow');
-    if (ci) ci.setAttribute('aria-expanded', 'false');
-    if (arrow) arrow.setAttribute('aria-expanded', 'false');
-    if (dd.classList) dd.classList.remove('open');
+function bindFitCards(sc) {
+  if (!sc || !sc.querySelectorAll) return;
+  const hs = sc.querySelectorAll('.fr-hd');
+  for (let i = 0; i < hs.length; i++) hs[i].onclick = function () {
+    const card = this.parentNode;
+    if (!card || !card.classList) return;
+    const closed = card.classList.toggle('is-closed');
+    this.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    const bd = this.nextElementSibling;
+    if (bd && bd.setAttribute) bd.setAttribute('aria-hidden', closed ? 'true' : 'false');
+  };
+}
+function countUpFit(sc) {
+  if (!canMotion() || !sc || !sc.querySelectorAll) return;
+  const nums = sc.querySelectorAll('.pct-n[data-count]');
+  const bars = sc.querySelectorAll('.fbar i[data-w]');
+  if (!nums.length) return;
+  const DUR = 550, ease = t => 1 - Math.pow(1 - t, 3);
+  const toN = [], toW = [];
+  for (let i = 0; i < nums.length; i++) { toN.push(parseInt(nums[i].getAttribute('data-count'), 10) || 0); nums[i].textContent = '0'; }
+  for (let i = 0; i < bars.length; i++) { toW.push(parseFloat(bars[i].getAttribute('data-w')) || 0); bars[i].style.width = '0%'; }
+  let t0 = null;
+  function step(ts) {
+    if (t0 === null) t0 = ts;
+    const p = Math.min(1, (ts - t0) / DUR), e = ease(p);
+    for (let i = 0; i < nums.length; i++) nums[i].textContent = String(Math.round(toN[i] * e));
+    for (let i = 0; i < bars.length; i++) bars[i].style.width = (toW[i] * e).toFixed(2) + '%';
+    if (p < 1) { requestAnimationFrame(step); return; }
+    for (let i = 0; i < nums.length; i++) nums[i].textContent = String(toN[i]);
+    for (let i = 0; i < bars.length; i++) bars[i].style.width = toW[i] + '%';
   }
-});
+  requestAnimationFrame(step);
+}
+if (document.addEventListener) {
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  document.addEventListener('click', e => {
+    const dd = $('countryDD');
+    if (!dd || !e.target || (dd.contains && dd.contains(e.target))) return;
+    if (cddOpen) countrySetOpen(false);
+  });
+}
 render();
 }
 </script>
