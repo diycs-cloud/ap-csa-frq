@@ -92,6 +92,7 @@ main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:14px 16p
 .privacy{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 .code{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;letter-spacing:.04em}
 .rcpt-note{font-size:12.5px;font-weight:600;color:#ffd55c;margin-top:7px}
+.rcpt-guide{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(255,213,92,.13);border:1px solid rgba(255,213,92,.34);color:#fff6d6;font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:-.005em}
 .none{margin-top:10px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
 .err{color:var(--warn);font-size:13px;font-weight:700;margin:6px 0 0}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:6px}
@@ -189,6 +190,7 @@ main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:14px 16p
 .lockbox{background:linear-gradient(160deg,var(--navy),#1b2a7a);color:#fff;border-radius:20px;padding:20px 18px}
 .lockbox h3{margin:0 0 4px;font-size:19px;color:#fff}
 .lockbox>p{margin:0 0 14px;color:#c9d0f2;font-size:14.5px}
+.rcpt-badge{display:inline-block;margin:4px 0 10px;padding:4px 11px;border-radius:999px;background:rgba(255,213,92,.16);border:1px solid rgba(255,213,92,.4);color:#ffe68a;font-size:12.5px;font-weight:800;letter-spacing:.02em}
 .locks{display:grid;gap:8px;margin-bottom:16px}
 .lk{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 12px}
 .lk svg{flex:none;width:18px;height:18px}
@@ -761,6 +763,7 @@ function decide(A) {
 }
 
 /* ── 결과 ── */
+const RCPT_GUIDE = '<div class="rcpt-guide">📸 접수번호를 기억하거나 캡처해 두시면, 남겨주신 답변에 따라 더 빠르고 디테일하게 상담받으실 수 있어요.</div>';
 const LV = s => s >= 10 ? '잘 맞아요' : s >= 5 ? '맞아요' : '보통';
 function renderResult(sc) {
   const A = analyze(), R = decide(A), F = A.F, b = S.b;
@@ -769,7 +772,7 @@ function renderResult(sc) {
   let h = '<div class="res">';
   const recTxt = R.rec.map(k => CN[k]).join(' + ');
   const sub = R.rec.length > 1 ? '두 과목 모두 잘 맞아요. 어느 과목을 먼저 할지는 아이마다 달라서, 상담에서 경험과 영어 수준에 맞춰 짚어 드려요.' : CN[R.rec[0]] + '가 가장 잘 맞아요. 과목별로 왜 맞는지 아래에서 확인해 보세요.';
-  h += '<div class="hero-r"><div class="k">우리 아이에게 맞는 과목</div><h1><em>' + esc(recTxt) + '</em></h1><p>' + esc(sub) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div></div>';
+  h += '<div class="hero-r"><div class="k">우리 아이에게 맞는 과목</div><h1><em>' + esc(recTxt) + '</em></h1><p>' + esc(sub) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div>' + RCPT_GUIDE + '</div>';
 
   h += '<div class="box"><h3>과목별로 얼마나 잘 맞을까요</h3><div class="fit">' + R.order.map(k => {
     const s = A.sc[k], isRec = R.rec.indexOf(k), bad = noReason(k, A.sc, A.sc[R.order[0]]), showNo = !!bad && isRec < 0;
@@ -810,7 +813,7 @@ function notNow(kind, A) {
     habit: ['지금은 AP보다 공부 습관이 먼저예요', '관리가 필요한 부분이 여러 개예요. 습관을 먼저 잡으면 어떤 과목이든 훨씬 수월해져요.', A.F.care.map(x => x.split('|')[0]).slice(0, 3)]
   }[kind];
   if (kind === 'interest') { const negs = Object.keys(S.c).filter(id => ALL[id] && ALL[id][3] && ALL[id][3].neg).map(id => ALL[id][1]); if (negs.length) M[2] = negs; }
-  return '<div class="res"><div class="hero-r"><div class="k">결과</div><h1>' + esc(M[0]) + '</h1><p>' + esc(M[1]) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div></div>' +
+  return '<div class="res"><div class="hero-r"><div class="k">결과</div><h1>' + esc(M[0]) + '</h1><p>' + esc(M[1]) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div>' + RCPT_GUIDE + '</div>' +
     '<div class="notnow"><h3>이렇게 판단했어요</h3><div class="why" style="display:flex;flex-wrap:wrap;gap:6px">' + M[2].map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div></div>' +
     (A.F.care.length ? '<div class="box"><h3>관리가 필요한 부분</h3><ul class="lst care">' + A.F.care.map(x => { const p = x.split('|'); return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul></div>' : '') + selfBox() + '</div>';
 }
@@ -821,7 +824,7 @@ function tail(ok, A, F) {
     L = [['어느 과목을 먼저 할지', '아이마다 순서가 달라요 — 코딩 경험과 영어 수준에 맞춘 순서'], ['언제부터 시작하면 좋을지', '학년·학교 상황에 맞춘 시작 시점'], ['주차별 맞춤 커리큘럼', '추천 과목을 매주 어떻게 준비할지'], ['체크한 강점, 실제 실력으로 확인', '무료 진단으로 지금 수준 확인']];
     if (F.care.length) L.push(['관리 포인트 해결 방법', F.care[0].split('|')[0] + ' — 구체적인 관리 방법']);
   }
-  return '<div class="res" style="margin-top:14px"><div class="lockbox"><h3>여기서부터는 아이마다 달라요</h3><p>접수번호만 알려주시거나 이 화면을 캡처해 보내주시면 입력하신 정보를 보고 바로 맞춤 상담해 드려요.</p>' +
+  return '<div class="res" style="margin-top:14px"><div class="lockbox"><h3>여기서부터는 아이마다 달라요</h3><span class="rcpt-badge" id="rcptTag2">접수번호 발급 중…</span><p>접수번호만 알려주시거나 이 화면을 캡처해 보내주시면 입력하신 정보를 보고 바로 맞춤 상담해 드려요.</p>' +
     '<div class="locks">' + L.map(x => '<div class="lk">' + IC.lock + '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div></div>').join('') + '</div>' +
     '<div class="cta"><a class="btn b-kk" href="' + LINKS.kk + '" target="_blank" rel="noopener">' + IC.kk + '카카오톡 상담</a><a class="btn b-tl" href="' + LINKS.tl + '">' + IC.tl + '전화 상담</a>' +
     '<a class="btn b-ig" href="' + LINKS.ig + '" target="_blank" rel="noopener">' + IC.ig + '인스타 DM으로 문의하기</a></div>' +
@@ -845,8 +848,9 @@ function tempRcpt() {
 }
 function paintRcpt() {
   const r = S.rcpt, n = digits(r && r.no);
-  const tag = $('rcptTag'), note = $('rcptNote');
+  const tag = $('rcptTag'), tag2 = $('rcptTag2'), note = $('rcptNote');
   if (tag) tag.textContent = n ? ('접수번호 #' + n + (r.temp ? ' (임시)' : '')) : '접수번호 발급 중…';
+  if (tag2) tag2.textContent = n ? ('내 접수번호 #' + n + (r.temp ? ' (임시)' : '')) : '접수번호 발급 중…';
   if (note) {
     let m = '';
     if (r && r.state === 'retry') m = r.temp ? '지금은 시트에 연결되지 않아 임시 번호예요. 잠시 뒤 자동으로 다시 보내요.' : '최신 답변은 아직 저장하지 못했어요. 잠시 뒤 자동으로 다시 보내요.';
