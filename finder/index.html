@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 AP 컴퓨터 과학 과목 찾기 | DIYCS 학부모용</title>
+<meta name="description" content="아이 모습을 체크하면 AP CSP·CSA·Cybersecurity 중 맞는 과목을 추천해 드리는 학부모용 체크리스트 · DIYCS">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2268.22%20166.68%2091.03%2091.03%22%3E%3Cpath%20fill%3D%22%23203e9a%22%20d%3D%22M%20138.203125%20201.695312%20L%20131.441406%20232.332031%20L%2097.25%20232.332031%20L%2097.25%20219.4375%20L%2090.851562%20212.511719%20L%2097.25%20206.566406%20L%2097.25%20194.058594%20L%20130.835938%20194.058594%20L%20130.835938%20182.941406%20L%2095.027344%20182.941406%20C%2090.121094%20182.941406%2086.128906%20186.929688%2086.128906%20191.835938%20L%2086.128906%20201.722656%20L%2075.160156%20211.914062%20L%2086.128906%20223.789062%20L%2086.128906%20234.554688%20C%2086.128906%20239.460938%2090.121094%20243.449219%2095.027344%20243.449219%20L%20140.378906%20243.449219%20L%20149.589844%20201.695312%20Z%20M%20138.203125%20201.695312%22/%3E%3Cpath%20fill%3D%22%23203e9a%22%20d%3D%22M%20152.320312%20188.496094%20C%20152.320312%20192.664062%20148.941406%20196.042969%20144.769531%20196.042969%20C%20140.601562%20196.042969%20137.222656%20192.664062%20137.222656%20188.496094%20C%20137.222656%20184.324219%20140.601562%20180.945312%20144.769531%20180.945312%20C%20148.941406%20180.945312%20152.320312%20184.324219%20152.320312%20188.496094%22/%3E%3C/svg%3E">
+<script>
+/* ▼ 상담용 정보를 받을 Google Apps Script 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으세요. 비워 두면 전송하지 않아요. */
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzz9ll0k_wwfHb5S4KpC_xIcYZGbZ2D61bC19QuGVxgW3Vfw8dnZGv8nZuoI9vcMejl/exec';
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--card:#f7f7f7;--ink:#1e1e1e;--blue:#213ec2;--sky:#eef1fe;--navy:#101a4f;--muted:#6b6f7b;--line:#e7e7ea;
+  --ok:#1d7a4f;--okbg:#eaf7f0;--warn:#b4471f;--warnbg:#fff4ee;--amber:#9a6200;--amberbg:#fff6dc;--top:60px;--bottom:96px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font:16px/1.55 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;
+  padding-top:calc(var(--top) + env(safe-area-inset-top) + 4px);padding-bottom:calc(var(--bottom) + env(safe-area-inset-bottom) + 8px)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wm{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);width:min(58vw,340px);opacity:.06;pointer-events:none;z-index:15;mix-blend-mode:multiply}
+.wm svg{display:block;width:100%;height:auto}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:30;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:#fff;background-image:repeating-linear-gradient(90deg,#1e1e1e 0 14px,transparent 14px 20px,#213ec2 20px 34px,transparent 34px 40px,#8a8f99 40px 54px,transparent 54px 60px,#e2b33c 60px 74px,transparent 74px 80px)}
+.brand{display:flex;align-items:center;gap:8px;flex:1;text-decoration:none}
+.badge-ico{width:30px;height:30px;flex:none;border-radius:8px;background:var(--blue);display:grid;place-items:center;box-shadow:0 2px 6px rgba(33,62,194,.28)}
+.badge-ico svg{width:19px;height:auto;display:block}
+.brand-name{font-weight:900;font-size:16px;letter-spacing:.14em;flex:none}
+.brand-pill{background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.for-parent{flex:none;font-size:12px;font-weight:800;color:var(--navy);background:var(--sky);border-radius:999px;padding:6px 10px}
+main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:14px 16px 0}
+</style>
+</head>
+<body>
+<div class="wm" id="wm" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="DIYCS"><span class="badge-ico" id="brandIco"></span><b class="brand-name">DIYCS</b><span class="brand-pill">유학생·국제학교 코딩 전문</span></a>
+  <span class="for-parent">학부모용</span>
+</header>
+
+<style>
+.prog{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:13px;color:var(--muted)}
+.prog .pill{background:#1e1e1e;color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.prog .bar{flex:1;height:6px;background:var(--card);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
+.step h1{font-size:clamp(22px,6vw,30px);line-height:1.22;margin:4px 0 6px;color:var(--navy);letter-spacing:-.02em}
+.step .lead{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.q{margin:0 0 18px}
+.q h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
+.q h2 small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:4px}
+.ch{display:flex;flex-wrap:wrap;gap:7px}
+.ch.col{flex-direction:column}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;font-size:15px;font-weight:700;text-align:left;min-height:46px}
+.opt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:1px}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--sky);color:var(--navy);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt:focus-visible,.ck:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cks{display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font-size:15.5px;font-weight:600;min-height:54px}
+.ck .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #c3c7d3;display:grid;place-items:center;background:#fff}
+.ck .bx svg{width:14px;height:14px;opacity:0}
+.ck[aria-pressed="true"]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.ck[aria-pressed="true"] .bx{background:var(--blue);border-color:var(--blue)}
+.ck[aria-pressed="true"] .bx svg{opacity:1}
+.multi{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.etc{margin-top:8px;width:100%;max-width:320px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:16px}
+.etc:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+/* ── 나라 검색형 드롭다운 ── */
+.cdd{position:relative}
+.cdd-field{position:relative;display:flex;align-items:center}
+.cdd-in{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:0 86px 0 15px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);-webkit-appearance:none;appearance:none}
+.cdd-in::placeholder{color:#8e93a1;font-size:14.5px;opacity:1}
+.cdd-in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,62,194,.14)}
+.cdd.open .cdd-in{border-color:var(--blue)}
+.cdd-x{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:#eceef4;color:#4a4e5c;font-size:19px;line-height:1;display:grid;place-items:center;padding:0;font-weight:600}
+.cdd-arrow{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--navy);display:grid;place-items:center;padding:0}
+.cdd-arrow svg{width:20px;height:20px;display:block;transition:transform .18s}
+.cdd-arrow[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cdd-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:25;margin:0;padding:6px;background:#fff;border:1.5px solid #d7dbe8;border-radius:16px;box-shadow:0 14px 30px rgba(16,26,79,.17);max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cdd-item{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;background:#fff;border-radius:10px;padding:10px 12px;font-size:15.5px;font-weight:700;text-align:left;color:var(--ink)}
+.cdd-item + .cdd-item{margin-top:2px}
+.cdd-item .cdd-main{flex:none}
+.cdd-item .cdd-sub{font-size:12px;font-weight:600;color:var(--muted);margin-left:auto;white-space:nowrap;letter-spacing:-.01em}
+.cdd-item .cdd-tick{flex:none;margin-left:auto;color:var(--blue);font-weight:900;font-size:14px}
+.cdd-item .cdd-sub + .cdd-tick{margin-left:4px}
+.cdd-item[aria-selected="true"]{background:var(--sky);color:var(--navy)}
+.cdd-item:active{background:var(--sky)}
+.cdd-direct{color:var(--blue);background:var(--sky);font-weight:800}
+.cdd-empty{padding:12px;color:var(--muted);font-size:14px}
+.privacy{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.code{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;letter-spacing:.04em}
+.rcpt-note{font-size:12.5px;font-weight:600;color:#ffd55c;margin-top:7px}
+.none{margin-top:10px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.err{color:var(--warn);font-size:13px;font-weight:700;margin:6px 0 0}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:6px}
+.intro h1{font-size:clamp(25px,7vw,38px);line-height:1.18;margin:10px 0 10px;color:var(--navy);letter-spacing:-.02em}
+.intro p{margin:0 0 16px;color:#3d4150}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--sky);border-radius:999px;padding:5px 10px}
+.steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.steps-mini div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--muted)}
+.steps-mini b{display:block;color:var(--navy);font-size:15px}
+.cta-main{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;min-height:54px}
+</style>
+<main>
+  <section id="screen" aria-live="polite"></section>
+</main>
+
+<style>
+.res{display:grid;gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h3{font-size:16.5px;margin:0 0 12px;color:var(--navy)}
+.hero-r{background:var(--navy);color:#fff;border-radius:22px;padding:20px 18px}
+.hero-r .k{font-size:12.5px;font-weight:700;color:#aeb8ee}
+.hero-r h1{font-size:clamp(22px,6vw,30px);line-height:1.25;margin:6px 0 8px;letter-spacing:-.01em}
+.hero-r h1 em{font-style:normal;color:#ffd55c}
+.hero-r p{margin:0;color:#d6dbf5;font-size:14.5px}
+.fit{display:grid;gap:12px}
+.fr{border:1.5px solid var(--line);border-radius:14px;padding:12px 13px}
+.fr.top{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.fr .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fr .nm{font-weight:800;font-size:16px}
+.fr .lv{margin-left:auto;font-size:13px;font-weight:800;color:var(--muted)}
+.lab{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px;color:#fff;background:var(--blue)}
+.lab.with{background:#4a5bd0}
+.lab.no{background:var(--warnbg);color:var(--warn);border:1px solid #f0cbb6}
+.fbar{height:9px;background:var(--card);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.fbar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.fr .why{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12.5px;font-weight:600;background:var(--sky);color:#1a2d8f;border-radius:7px;padding:3px 8px}
+.fr .note{font-size:13px;color:var(--muted);margin-top:6px}
+.fr.no{background:#fffaf7;border-color:#f2d3c2}
+.fr.no .fbar i{background:var(--warn)}
+.fr .note.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-weight:600;margin-top:8px}
+.fr .note.warn b{font-weight:800}
+.fr .note.caution{color:var(--amber);font-weight:600}
+.selfbox{background:linear-gradient(160deg,#eef1fe,#f8f9ff);border:1.5px solid #c9d2f7;border-radius:20px;padding:18px}
+.selfbox .tagline{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.selfbox h3{font-size:18px;margin:6px 0 8px;color:var(--navy);line-height:1.3}
+.selfbox p{margin:0 0 10px;font-size:14.5px;color:#3d4150}
+.selfbox p:last-child{margin:0}
+.selfbox .acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.selfbox .acts .btn{min-height:44px;font-size:14px;padding:0 14px}
+.selfbox .b-kk{background:#fee500;color:#191919}
+.selfbox .b-tl{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.path{display:grid;gap:8px}
+.pstep{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px}
+.pstep .y{flex:none;width:62px;text-align:center;font-weight:800;color:#fff;background:var(--blue);border-radius:10px;padding:8px 0;font-size:13px;line-height:1.2}
+.pstep .y small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.pstep b{display:block;font-size:15.5px}
+.pstep span{font-size:13px;color:var(--muted)}
+.yrs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;font-size:13px;color:var(--muted)}
+.yrs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.yrs button[aria-pressed="true"]{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+.status{display:inline-flex;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px}
+.st-ok{background:var(--okbg);color:var(--ok)} .st-fit{background:var(--sky);color:var(--blue)} .st-tight{background:var(--amberbg);color:var(--amber)} .st-hard{background:var(--warnbg);color:var(--warn)}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.when div{background:var(--card);border-radius:12px;padding:10px}
+.when b{display:block;font-size:17px;color:var(--navy);line-height:1.25}
+.when span{font-size:12px;color:var(--muted);font-weight:600}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lst li{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.lst li b{display:block;font-size:14.5px}
+.lst li span{display:block;font-size:13px;color:var(--muted)}
+.lst.care li{background:var(--amberbg)}
+.lst.care li b{color:var(--amber)}
+.lst.wish li{background:var(--sky)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 14px 28px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:1px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li.exam::before{background:var(--blue)}
+.tl li.warn::before{border-color:var(--warn)}
+.tl li.past{opacity:.45}
+.tl .d{font-size:13px;font-weight:800;color:var(--blue)}
+.tl li.warn .d{color:var(--warn)}
+.tl .t{font-weight:700;font-size:15px}
+.tl .s{font-size:13px;color:var(--muted)}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.chk li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:5px;border:2px solid var(--blue);background:#fff}
+.chk li.urgent{background:var(--warnbg)} .chk li.urgent::before{border-color:var(--warn)}
+.fee{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fee b{font-size:30px;color:var(--navy)}
+.fee span{color:var(--muted);font-size:14px}
+.small{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.lockbox{background:linear-gradient(160deg,var(--navy),#1b2a7a);color:#fff;border-radius:20px;padding:20px 18px}
+.lockbox h3{margin:0 0 4px;font-size:19px;color:#fff}
+.lockbox>p{margin:0 0 14px;color:#c9d0f2;font-size:14.5px}
+.locks{display:grid;gap:8px;margin-bottom:16px}
+.lk{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 12px}
+.lk svg{flex:none;width:18px;height:18px}
+.lk b{display:block;font-size:15px}
+.lk span{display:block;font-size:12.5px;color:#c9d0f2}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;min-height:48px;padding:0 12px;font-weight:800;font-size:15px;text-decoration:none;border:0}
+.btn svg{width:19px;height:19px}
+.b-kk{background:#fee500;color:#191919}
+.b-tl{background:#fff;color:var(--navy)}
+.b-ig{grid-column:1/-1;background:linear-gradient(100deg,#f58529,#dd2a7b 50%,#8134af);color:#fff}
+.free{margin-top:12px;font-size:13.5px;color:#c9d0f2}
+.free a{color:#fff;font-weight:700}
+.again{display:flex;gap:8px}
+.again button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:46px;font-weight:800;color:var(--navy)}
+.src{font-size:12px;color:var(--muted);line-height:1.6;margin:0 4px}
+.src a{color:var(--blue)}
+.notnow{background:var(--card);border:1.5px dashed #c3c7d3;border-radius:20px;padding:18px}
+.notnow h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+</style>
+
+<style>
+footer{position:relative;z-index:10;max-width:1120px;margin:28px auto 0;padding:14px 16px 10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+.bottombar{position:fixed;inset:auto 0 0 0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:7px 12px calc(9px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;box-shadow:0 -6px 18px rgba(16,26,79,.06)}
+.bb-txt{text-align:center;font-size:12px;color:var(--navy);font-weight:600}
+.bb-txt b{font-weight:800}
+.bb-btns{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px}
+.bb-btns .btn{min-height:46px;font-size:14px;padding:0 8px;white-space:nowrap}
+.bb-btns .b-tl{background:var(--navy);color:#fff}
+.bb-btns .b-ig{grid-column:auto}
+.navbar{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.navbar button{border:0;border-radius:12px;min-height:50px;font-weight:800;font-size:16px}
+.nv-back{background:var(--card);color:var(--navy)}
+.nv-next{background:var(--blue);color:#fff}
+@media (min-width:900px){
+  :root{--top:64px;--bottom:72px}
+  .topbar,.bottombar{padding-left:max(24px,calc((100vw - 1120px)/2));padding-right:max(24px,calc((100vw - 1120px)/2))}
+  .bottombar{flex-direction:row;align-items:center;justify-content:space-between}
+  .bb-txt{text-align:left;font-size:14px}
+  .bb-btns{display:flex}.bb-btns .btn{padding:0 18px}
+  .navbar{width:420px;margin-left:auto}
+  .brand-name{font-size:18px}.badge-ico{width:34px;height:34px}.badge-ico svg{width:22px}.brand-pill{font-size:12.5px;padding:5px 10px}
+  main{padding-top:28px}
+  .cks{grid-template-columns:1fr 1fr}
+  .wm{width:min(36vw,480px)}
+}
+@media (hover:hover) and (pointer:fine){.opt:hover,.ck:hover{border-color:var(--blue)}.cdd-item:hover{background:var(--sky)}.btn:hover,.cta-main:hover{filter:brightness(1.06)}}
+</style>
+<footer>DIYCS · 사업자번호 102-23-09719 · 서울 강남구 강남대로156길 · 0507-1368-9700 · __EMAIL__</footer>
+<nav class="bottombar" id="bottombar" aria-label="하단"></nav>
+
+<script>
+{
+const LOGO = {"h": {"vb": [73.88, 179.72, 277.04, 65.36], "paths": [["B", "M 138.203125 201.695312 L 131.441406 232.332031 L 97.25 232.332031 L 97.25 219.4375 L 90.851562 212.511719 L 97.25 206.566406 L 97.25 194.058594 L 130.835938 194.058594 L 130.835938 182.941406 L 95.027344 182.941406 C 90.121094 182.941406 86.128906 186.929688 86.128906 191.835938 L 86.128906 201.722656 L 75.160156 211.914062 L 86.128906 223.789062 L 86.128906 234.554688 C 86.128906 239.460938 90.121094 243.449219 95.027344 243.449219 L 140.378906 243.449219 L 149.589844 201.695312 Z M 138.203125 201.695312"], ["B", "M 152.320312 188.496094 C 152.320312 192.664062 148.941406 196.042969 144.769531 196.042969 C 140.601562 196.042969 137.222656 192.664062 137.222656 188.496094 C 137.222656 184.324219 140.601562 180.945312 144.769531 180.945312 C 148.941406 180.945312 152.320312 184.324219 152.320312 188.496094"], ["K", "M 182.683594 232.472656 L 162.863281 232.472656 L 162.863281 208.085938 L 172.066406 208.085938 L 172.066406 222.414062 L 182.683594 222.414062 C 187.773438 222.414062 191.445312 218.671875 191.445312 213.054688 C 191.445312 207.558594 187.640625 203.523438 182.683594 203.523438 L 162.863281 203.523438 L 168.703125 193.347656 L 182.683594 193.347656 C 193.039062 193.347656 200.515625 201.242188 200.515625 212.53125 C 200.515625 223.878906 192.949219 232.472656 182.683594 232.472656"], ["K", "M 215.78125 232.472656 L 206.621094 232.472656 L 206.621094 193.347656 L 215.78125 193.347656 Z M 215.78125 232.472656"], ["K", "M 266.691406 193.347656 L 249.128906 219.546875 L 249.128906 232.472656 L 239.921875 232.472656 L 239.921875 219.488281 L 221.871094 193.347656 L 233.640625 193.347656 L 240.722656 204.226562 C 241.648438 205.628906 244.128906 209.195312 244.746094 210.367188 C 245.320312 209.253906 246.339844 207.558594 248.464844 204.164062 L 255.1875 193.347656 Z M 266.691406 193.347656"], ["B", "M 306.476562 222.601562 L 300.59375 232.660156 L 285.726562 232.660156 C 275.460938 232.660156 267.894531 224.0625 267.894531 212.71875 C 267.894531 201.253906 275.460938 193.535156 285.726562 193.535156 L 306.476562 193.535156 L 300.59375 203.710938 L 285.726562 203.710938 C 280.769531 203.710938 277.054688 207.628906 277.054688 213.242188 C 277.054688 218.800781 280.726562 222.601562 285.726562 222.601562 Z M 306.476562 222.601562"], ["B", "M 338.128906 209.148438 C 345.339844 209.148438 349.234375 212.71875 349.234375 219.851562 C 349.234375 227.867188 345.558594 232.660156 336.535156 232.660156 L 308.96875 232.660156 L 314.855469 222.601562 L 337.242188 222.601562 C 339.410156 222.601562 340.382812 221.78125 340.382812 219.734375 C 340.382812 217.746094 339.410156 216.929688 337.242188 216.929688 L 321.136719 216.929688 C 313.527344 216.929688 310.03125 212.425781 310.03125 205.699219 C 310.03125 198.328125 313.75 193.535156 322.730469 193.535156 L 348.4375 193.535156 L 342.554688 203.710938 L 322.023438 203.710938 C 319.898438 203.710938 318.882812 204.410156 318.882812 206.398438 C 318.882812 208.386719 319.898438 209.148438 322.023438 209.148438 Z M 338.128906 209.148438"]]}, "v": {"vb": [118.52, 146.6, 188.48, 131.6], "paths": [["B", "M 237.886719 171.148438 L 230.339844 205.363281 L 192.152344 205.363281 L 192.152344 190.960938 L 185.007812 183.226562 L 192.152344 176.589844 L 192.152344 162.621094 L 229.664062 162.621094 L 229.664062 150.203125 L 189.667969 150.203125 C 184.191406 150.203125 179.734375 154.660156 179.734375 160.136719 L 179.734375 171.175781 L 167.484375 182.558594 L 179.734375 195.820312 L 179.734375 207.84375 C 179.734375 213.324219 184.191406 217.78125 189.667969 217.78125 L 240.316406 217.78125 L 250.605469 171.148438 Z M 237.886719 171.148438"], ["B", "M 253.65625 156.40625 C 253.65625 161.0625 249.882812 164.835938 245.226562 164.835938 C 240.570312 164.835938 236.792969 161.0625 236.792969 156.40625 C 236.792969 151.75 240.570312 147.972656 245.226562 147.972656 C 249.882812 147.972656 253.65625 151.75 253.65625 156.40625"], ["K", "M 139.242188 276.234375 L 119.53125 276.234375 L 119.53125 251.984375 L 128.683594 251.984375 L 128.683594 266.234375 L 139.242188 266.234375 C 144.304688 266.234375 147.957031 262.511719 147.957031 256.925781 C 147.957031 251.460938 144.171875 247.445312 139.242188 247.445312 L 119.53125 247.445312 L 125.339844 237.328125 L 139.242188 237.328125 C 149.539062 237.328125 156.972656 245.179688 156.972656 256.402344 C 156.972656 267.6875 149.453125 276.234375 139.242188 276.234375"], ["K", "M 172.15625 276.234375 L 163.046875 276.234375 L 163.046875 237.328125 L 172.15625 237.328125 Z M 172.15625 276.234375"], ["K", "M 222.78125 237.328125 L 205.316406 263.382812 L 205.316406 276.238281 L 196.164062 276.238281 L 196.164062 263.324219 L 178.210938 237.328125 L 189.917969 237.328125 L 196.957031 248.144531 C 197.878906 249.539062 200.34375 253.089844 200.960938 254.25 C 201.53125 253.144531 202.542969 251.460938 204.65625 248.085938 L 211.34375 237.328125 Z M 222.78125 237.328125"], ["B", "M 262.34375 266.417969 L 256.492188 276.421875 L 241.710938 276.421875 C 231.503906 276.421875 223.976562 267.871094 223.976562 256.589844 C 223.976562 245.191406 231.503906 237.511719 241.710938 237.511719 L 262.34375 237.511719 L 256.492188 247.632812 L 241.710938 247.632812 C 236.78125 247.632812 233.085938 251.53125 233.085938 257.113281 C 233.085938 262.636719 236.738281 266.417969 241.710938 266.417969 Z M 262.34375 266.417969"], ["B", "M 293.816406 253.042969 C 300.988281 253.042969 304.863281 256.589844 304.863281 263.683594 C 304.863281 271.652344 301.210938 276.421875 292.234375 276.421875 L 264.824219 276.421875 L 270.675781 266.417969 L 292.9375 266.417969 C 295.09375 266.417969 296.0625 265.605469 296.0625 263.570312 C 296.0625 261.589844 295.09375 260.777344 292.9375 260.777344 L 276.921875 260.777344 C 269.355469 260.777344 265.878906 256.296875 265.878906 249.609375 C 265.878906 242.28125 269.574219 237.511719 278.507812 237.511719 L 304.070312 237.511719 L 298.21875 247.632812 L 277.804688 247.632812 C 275.691406 247.632812 274.679688 248.332031 274.679688 250.308594 C 274.679688 252.285156 275.691406 253.042969 277.804688 253.042969 Z M 293.816406 253.042969"]]}, "m": {"vb": [74.16, 179.95, 79.16, 64.5], "paths": [["B", "M 138.203125 201.695312 L 131.441406 232.332031 L 97.25 232.332031 L 97.25 219.4375 L 90.851562 212.511719 L 97.25 206.566406 L 97.25 194.058594 L 130.835938 194.058594 L 130.835938 182.941406 L 95.027344 182.941406 C 90.121094 182.941406 86.128906 186.929688 86.128906 191.835938 L 86.128906 201.722656 L 75.160156 211.914062 L 86.128906 223.789062 L 86.128906 234.554688 C 86.128906 239.460938 90.121094 243.449219 95.027344 243.449219 L 140.378906 243.449219 L 149.589844 201.695312 Z M 138.203125 201.695312"], ["B", "M 152.320312 188.496094 C 152.320312 192.664062 148.941406 196.042969 144.769531 196.042969 C 140.601562 196.042969 137.222656 192.664062 137.222656 188.496094 C 137.222656 184.324219 140.601562 180.945312 144.769531 180.945312 C 148.941406 180.945312 152.320312 184.324219 152.320312 188.496094"]]}};
+const logo = (k, b, c) => { const L = LOGO[k]; return '<svg viewBox="' + L.vb.join(' ') + '" aria-hidden="true">' + L.paths.map(p => '<path fill="' + (p[0] === 'B' ? b : c) + '" d="' + p[1] + '"/>').join('') + '</svg>'; };
+document.getElementById('wm').innerHTML = logo('v', '#101a4f', '#101a4f');
+document.getElementById('brandIco').innerHTML = logo('m', '#fff', '#fff');
+const IC = {
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  kk: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.5.1 1 .1 1.4.1 5.1 0 9-3.2 9-7.1S17.1 4 12 4z"/></svg>',
+  tl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const LINKS = { kk: 'https://pf.kakao.com/_xoSMkxj', tl: 'tel:050713689700', ig: 'https://www.instagram.com/diy.codingschool/' };
+
+/* ── 과목 · 공식 일정 (College Board 2026-27 공지, 2026-12 확인) ── */
+const CN = { P: 'AP CSP', A: 'AP CSA', C: 'AP Cybersecurity' };
+const CFULL = { P: 'Computer Science Principles', A: 'Computer Science A', C: 'Cybersecurity' };
+const D = (y, m, d) => new Date(y, m - 1, d);
+const EX2027 = { C: [D(2027, 5, 5), '2027년 5월 5일(수) 오전 세션'], A: [D(2027, 5, 12), '2027년 5월 12일(수) 오후 세션'], P: [D(2027, 5, 14), '2027년 5월 14일(금) 오전 세션'] };
+const examOf = (y, c) => y === 2027 ? { d: EX2027[c][0], t: EX2027[c][1], ex: true } : { d: D(y, 5, 10), t: y + '년 5월 초~중순 (예정)', ex: false };
+const orderOf = y => y === 2027 ? { d: D(2026, 11, 13), late: D(2027, 3, 12), ex: true } : { d: D(y - 1, 11, 13), late: D(y, 3, 12), ex: false };
+const FEE = 129, LATE = 40;
+const NEED = { P: { none: 6, some: 4, can: 3 }, A: { none: 9, some: 7, can: 4 }, C: { none: 5, some: 4, can: 3 } };
+
+/* ── 지금 살고 있는 나라 (목록 선택 + 검색형 드롭다운) ── */
+const COUNTRIES = [
+  /* 동아시아 */
+  { v: '한국', s: '서울 · 부산', k: '대한민국 Korea South Korea Seoul Busan' },
+  { v: '일본', s: '도쿄 · 오사카', k: 'Japan Tokyo Osaka Kyoto Yokohama' },
+  { v: '중국', s: '베이징 · 상하이', k: 'China Beijing Shanghai Shenzhen Guangzhou' },
+  { v: '홍콩', s: '홍콩', k: 'Hong Kong HK' },
+  { v: '대만', s: '타이베이 · 가오슝', k: 'Taiwan Taipei Kaohsiung' },
+  { v: '몽골', s: '울란바토르', k: 'Mongolia Ulaanbaatar' },
+  /* 동남아 */
+  { v: '싱가포르', s: '싱가포르', k: 'Singapore SG' },
+  { v: '말레이시아', s: '쿠알라룸푸르', k: 'Malaysia Kuala Lumpur KL' },
+  { v: '인도네시아', s: '자카르타 · 발리', k: 'Indonesia Jakarta Bali Surabaya' },
+  { v: '필리핀', s: '마닐라 · 세부', k: 'Philippines Manila Cebu' },
+  { v: '베트남', s: '하노이 · 호치민', k: 'Vietnam Hanoi Ho Chi Minh Saigon' },
+  { v: '태국', s: '방콕 · 치앙마이', k: 'Thailand Bangkok Chiang Mai Phuket' },
+  { v: '캄보디아', s: '프놈펜', k: 'Cambodia Phnom Penh' },
+  { v: '라오스', s: '비엔티안', k: 'Laos Vientiane' },
+  { v: '미얀마', s: '양곤', k: 'Myanmar Burma Yangon' },
+  /* 남아시아 */
+  { v: '인도', s: '뭄바이 · 델리', k: 'India Mumbai Delhi Bangalore Bengaluru' },
+  { v: '방글라데시', s: '다카', k: 'Bangladesh Dhaka' },
+  { v: '스리랑카', s: '콜롬보', k: 'Sri Lanka Colombo' },
+  { v: '파키스탄', s: '카라치 · 이슬라마바드', k: 'Pakistan Karachi Islamabad' },
+  /* 중앙아시아 */
+  { v: '카자흐스탄', s: '알마티 · 아스타나', k: 'Kazakhstan Almaty Astana' },
+  { v: '우즈베키스탄', s: '타슈켄트', k: 'Uzbekistan Tashkent' },
+  /* 중동 · 아프리카 */
+  { v: '아랍에미리트', s: '아부다비 · 두바이', k: 'UAE 아부다비 두바이 Abu Dhabi Dubai Emirates Sharjah' },
+  { v: '카타르', s: '도하', k: 'Qatar Doha' },
+  { v: '사우디아라비아', s: '리야드 · 제다', k: 'Saudi Arabia Riyadh Jeddah' },
+  { v: '튀르키예', s: '이스탄불 · 앙카라', k: 'Turkey Türkiye Istanbul Ankara' },
+  { v: '이스라엘', s: '텔아비브', k: 'Israel Tel Aviv' },
+  { v: '요르단', s: '암만', k: 'Jordan Amman' },
+  { v: '이집트', s: '카이로', k: 'Egypt Cairo' },
+  { v: '모로코', s: '카사블랑카', k: 'Morocco Casablanca Rabat' },
+  { v: '남아프리카공화국', s: '요하네스버그 · 케이프타운', k: 'South Africa 남아공 RSA Johannesburg Cape Town' },
+  { v: '케냐', s: '나이로비', k: 'Kenya Nairobi' },
+  { v: '나이지리아', s: '라고스', k: 'Nigeria Lagos Abuja' },
+  /* 오세아니아 */
+  { v: '호주', s: '시드니 · 멜버른', k: 'Australia Sydney Melbourne Brisbane Perth' },
+  { v: '뉴질랜드', s: '오클랜드', k: 'New Zealand NZ Auckland Wellington' },
+  /* 북미 · 중남미 */
+  { v: '미국', s: '뉴욕 · LA · 보스턴', k: 'USA US America United States New York LA Los Angeles San Francisco Boston Chicago Seattle Houston Dallas Atlanta Hawaii' },
+  { v: '캐나다', s: '토론토 · 밴쿠버', k: 'Canada Toronto Vancouver Montreal Calgary' },
+  { v: '멕시코', s: '멕시코시티', k: 'Mexico Mexico City CDMX Guadalajara' },
+  { v: '브라질', s: '상파울루 · 리우', k: 'Brazil São Paulo Sao Paulo Rio de Janeiro Brasilia' },
+  { v: '아르헨티나', s: '부에노스아이레스', k: 'Argentina Buenos Aires' },
+  { v: '칠레', s: '산티아고', k: 'Chile Santiago' },
+  { v: '콜롬비아', s: '보고타', k: 'Colombia Bogota Bogotá Medellin' },
+  { v: '페루', s: '리마', k: 'Peru Lima' },
+  { v: '파나마', s: '파나마시티', k: 'Panama Panama City' },
+  { v: '에콰도르', s: '키토 · 과야킬', k: 'Ecuador Quito Guayaquil' },
+  { v: '코스타리카', s: '산호세', k: 'Costa Rica San Jose' },
+  { v: '우루과이', s: '몬테비데오', k: 'Uruguay Montevideo' },
+  { v: '과테말라', s: '과테말라시티', k: 'Guatemala Guatemala City' },
+  { v: '도미니카공화국', s: '산토도밍고', k: 'Dominican Republic Santo Domingo' },
+  /* 유럽 */
+  { v: '영국', s: '런던 · 맨체스터', k: 'UK United Kingdom Britain England London Manchester Oxford Cambridge' },
+  { v: '아일랜드', s: '더블린', k: 'Ireland Dublin' },
+  { v: '프랑스', s: '파리 · 리옹', k: 'France Paris Lyon Nice' },
+  { v: '독일', s: '베를린 · 뮌헨', k: 'Germany Berlin Munich Frankfurt Hamburg' },
+  { v: '스위스', s: '취리히 · 제네바', k: 'Switzerland Zurich Geneva Basel Lausanne' },
+  { v: '네덜란드', s: '암스테르담', k: 'Netherlands Holland Amsterdam Rotterdam Hague' },
+  { v: '벨기에', s: '브뤼셀', k: 'Belgium Brussels' },
+  { v: '오스트리아', s: '비엔나', k: 'Austria Vienna' },
+  { v: '스페인', s: '마드리드 · 바르셀로나', k: 'Spain Madrid Barcelona' },
+  { v: '포르투갈', s: '리스본', k: 'Portugal Lisbon Porto' },
+  { v: '이탈리아', s: '밀라노 · 로마', k: 'Italy Milan Rome' },
+  { v: '폴란드', s: '바르샤바', k: 'Poland Warsaw' },
+  { v: '체코', s: '프라하', k: 'Czech Republic Czechia Prague' },
+  { v: '헝가리', s: '부다페스트', k: 'Hungary Budapest' },
+  { v: '스웨덴', s: '스톡홀름', k: 'Sweden Stockholm' },
+  { v: '노르웨이', s: '오슬로', k: 'Norway Oslo' },
+  { v: '덴마크', s: '코펜하겐', k: 'Denmark Copenhagen' },
+  { v: '핀란드', s: '헬싱키', k: 'Finland Helsinki' },
+  { v: '크로아티아', s: '자그레브', k: 'Croatia Zagreb' },
+  { v: '슬로바키아', s: '브라티슬라바', k: 'Slovakia Bratislava' },
+  { v: '루마니아', s: '부쿠레슈티', k: 'Romania Bucharest' },
+  { v: '그리스', s: '아테네', k: 'Greece Athens' },
+  { v: '러시아', s: '모스크바', k: 'Russia Moscow' }
+];
+const countryHay = c => (c.v + ' ' + (c.s || '') + ' ' + (c.k || '')).toLowerCase();
+const countryMatches = query => {
+  const ql = String(query || '').trim().toLowerCase();
+  if (!ql) return COUNTRIES.slice();
+  const toks = ql.split(/\s+/).filter(Boolean);
+  const scored = [];
+  COUNTRIES.forEach((c, i) => {
+    const h = countryHay(c), words = h.split(/[\s·,]+/).filter(Boolean);
+    let sc = 0;
+    if (c.v.toLowerCase() === ql) sc = 100;
+    else if (h.indexOf(ql) >= 0) sc = 60;
+    else if (toks.some(t => h.indexOf(t) >= 0)) sc = 30;
+    if (!sc) return;
+    if (toks.some(t => words.indexOf(t) >= 0)) sc += 20;
+    scored.push([sc, i, c]);
+  });
+  scored.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  return scored.map(x => x[2]);
+};
+function countryListHtml(query) {
+  const q = String(query || '').trim();
+  const items = countryMatches(q);
+  let h = items.map(c => {
+    const on = S.b.country === c.v;
+    return '<button type="button" class="cdd-item" role="option" data-v="' + esc(c.v) + '" aria-selected="' + on + '">' +
+      '<span class="cdd-main">' + esc(c.v) + '</span>' + (c.s ? '<span class="cdd-sub">' + esc(c.s) + '</span>' : '') +
+      (on ? '<span class="cdd-tick" aria-hidden="true">✓</span>' : '') + '</button>';
+  }).join('');
+  if (q && !COUNTRIES.some(c => c.v === q)) {
+    h += '<button type="button" class="cdd-item cdd-direct" role="option" data-v="' + esc(q) + '" aria-selected="' + (S.b.country === q) + '" data-direct="1">‘' + esc(q) + '’(으)로 직접 입력</button>';
+  }
+  return h || '<div class="cdd-empty">찾는 나라나 도시가 없어요.</div>';
+}
+function countryBoxHtml() {
+  const cur = S.b.country || '';
+  return '<div class="cdd" id="countryDD"><div class="cdd-field">' +
+    '<input class="cdd-in" id="countryIn" type="text" inputmode="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="목록에서 고르거나 입력 (예: 아부다비)" aria-label="지금 살고 있는 나라" role="combobox" aria-expanded="false" aria-controls="countryList" aria-autocomplete="list" value="' + esc(cur) + '">' +
+    '<button type="button" class="cdd-x" id="countryClear" aria-label="나라 지우기"' + (cur ? '' : ' hidden') + '>×</button>' +
+    '<button type="button" class="cdd-arrow" id="countryArrow" aria-label="나라 목록 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '</div><div class="cdd-list" id="countryList" role="listbox" aria-label="나라 목록" hidden></div></div>';
+}
+function countryCommit(v) {
+  const val = String(v == null ? '' : v).trim();
+  if (!val) return false;
+  S.b.country = val; S.b.countryEtc = ''; S.year = null; save();
+  const ci = $('countryIn'); if (ci) ci.value = val;
+  const clr = $('countryClear'); if (clr) clr.hidden = false;
+  const list = $('countryList'); if (list) list.hidden = true;
+  const arrow = $('countryArrow'); if (arrow) arrow.setAttribute('aria-expanded', 'false');
+  const dd = $('countryDD'); if (dd && dd.classList) dd.classList.remove('open');
+  return true;
+}
+function bindCountry() {
+  const ci = $('countryIn'), list = $('countryList'), arrow = $('countryArrow'), clr = $('countryClear'), dd = $('countryDD');
+  if (!ci || !list || !arrow) return;
+  const expanded = on => {
+    list.hidden = !on;
+    ci.setAttribute('aria-expanded', on ? 'true' : 'false');
+    arrow.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (dd && dd.classList) dd.classList.toggle('open', !!on);
+  };
+  const bindItems = () => {
+    if (!list.querySelectorAll) return;
+    const btns = list.querySelectorAll('.cdd-item');
+    for (let i = 0; i < btns.length; i++) btns[i].onclick = function () { pick(this.getAttribute('data-v')); };
+  };
+  const pick = v => { if (!countryCommit(v)) return; expanded(false); if (ci.blur) ci.blur(); };
+  const open = q => { list.innerHTML = countryListHtml(q); expanded(true); bindItems(); };
+  const openAll = () => open('');
+  ci.onfocus = () => { if (list.hidden) openAll(); };
+  ci.onclick = () => { if (list.hidden) openAll(); };
+  ci.oninput = () => {
+    if (clr) clr.hidden = !ci.value;
+    if (S.b.country && ci.value !== S.b.country) { S.b.country = null; S.b.countryEtc = ''; S.year = null; save(); }
+    open(ci.value);
+  };
+  ci.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); if (!list.hidden && list.querySelector) { const first = list.querySelector('.cdd-item'); if (first) first.click(); } }
+    else if (e.key === 'Escape') expanded(false);
+  };
+  arrow.onclick = e => {
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (list.hidden) openAll(); else expanded(false);
+  };
+  if (clr) clr.onclick = () => {
+    S.b.country = null; S.b.countryEtc = ''; S.year = null; save();
+    ci.value = ''; clr.hidden = true;
+    openAll();
+    if (ci.focus) ci.focus();
+  };
+  expanded(false);
+}
+
+/* ── 1단계: 기본 정보 (하나씩 고르기) ── */
+const BASIC = [
+  { k: 'country', t: '지금 살고 있는 나라', s: '목록 선택 · 검색 모두 가능', search: true, o: [], row: 1 },
+  { k: 'stype', t: '다니는 학교', o: [['국제학교', '국제학교'], ['해외 현지 학교', '해외 현지 학교'], ['한국 일반 학교', '한국 일반 학교'], ['홈스쿨·온라인', '홈스쿨·온라인 학교']], row: 1 },
+  { k: 'grade', t: '자녀 학년', s: '2026-27 학년도 기준', o: [[7, 'G7'], [8, 'G8'], [9, 'G9'], [10, 'G10'], [11, 'G11'], [12, 'G12']], row: 1 },
+  { k: 'track', t: '계열', o: [['hum', '문과 쪽이에요'], ['sci', '이과 쪽이에요'], ['art', '예체능 쪽이에요'], ['none', '아직 몰라요']], row: 1 },
+  { k: 'eng', t: '영어 지문 읽기', o: [['good', '편해요'], ['mid', '보통이에요'], ['hard', '아직 어려워요']], row: 1 },
+  { k: 'focus', t: '한 번에 집중하는 시간', o: [['long', '1시간 넘게'], ['mid', '30분~1시간'], ['short', '30분 이하']], row: 1 },
+  { k: 'exp', t: '코딩 경험', o: [['none', '처음이에요', '거의 해 본 적 없어요'], ['some', '조금 해 봤어요', '블록 코딩, 파이썬 기초, 게임 명령어 정도'], ['can', '혼자 프로그램을 짤 수 있어요', 'Java·Python으로 과제 수준 작성']] },
+  { k: 'offered', t: '학교에 열린 AP CS 과목', s: '여러 개 선택 가능', multi: true, o: [['P', 'CSP'], ['A', 'CSA'], ['C', 'Cybersecurity'], ['none', '없음 · 모름']], row: 1 },
+  { k: 'when', t: '수업을 생각 중인 시기', s: '상담에서 일정 맞출 때 써요', o: [['winter', '이번 겨울방학'], ['spring', '새 학기 (3~4월)'], ['summer', '여름방학'], ['explore', '아직 정보 탐색 중']], row: 1 }
+];
+
+/* ── 2~7단계: 해당하면 체크 (과목 가중치 P·A·C / 기간·플래그) ── */
+const GROUPS = [
+  { id: 'think', t: '생각하는 방식', lead: '평소 아이 모습과 비슷한 것만 골라 주세요.', items: [
+    ['t1', '경우의 수를 빠짐없이 잘 찾는다', { A: 3, C: 1 }],
+    ['t2', '규칙·패턴 찾기, 수학 퍼즐을 좋아한다', { A: 2, C: 1 }],
+    ['t3', '큰 문제를 작은 단계로 쪼개서 생각한다', { A: 2, P: 1 }],
+    ['t4', '규칙의 허점이나 게임 버그를 잘 찾아낸다', { C: 3, A: 1 }],
+    ['t5', '단서로 추리하는 걸 좋아한다 (탐정·방탈출)', { C: 2, A: 1 }],
+    ['t6', '정답이 하나가 아닌 문제를 더 재미있어한다', { P: 2 }]
+  ]},
+  { id: 'habit', t: '공부 습관', lead: '좋은 점도, 아쉬운 점도 솔직하게 골라 주세요. 결과에서 관리 방법으로 바뀌어요.', items: [
+    ['h1', '틀린 이유를 끝까지 찾아낸다', { A: 2, C: 1 }],
+    ['h2', '꼼꼼해서 작은 실수가 적다', { A: 2, C: 1 }],
+    ['h3', '혼자 계획을 세워서 공부한다', { P: 1 }, { m: -0.5 }],
+    ['h4', '설명서보다 직접 눌러 보며 배운다', { C: 1, A: 1 }],
+    ['h5', '막히면 금방 포기하거나 바로 도움을 찾는다', {}, { m: 1, care: '막히면 금방 포기하는 편이에요|막혔을 때 혼자 붙잡는 시간을 조금씩 늘리는 연습이 필요해요.' }],
+    ['n1', '컴퓨터 앞에 오래 앉아 있는 걸 싫어한다', { A: -2, P: -1, C: -1 }, { neg: 1 }],
+    ['h6', '과제를 마감 직전에 몰아서 한다', {}, { m: 0.5, mP: 1, care: '마감 직전에 몰아서 하는 편이에요|CSP는 직접 만드는 Create 과제를 기한 안에 내야 해서 중간 점검을 따로 잡아 주는 게 좋아요.' }]
+  ]},
+  { id: 'express', t: '글 · 표현', lead: '표현하는 방식도 과목 선택에 영향을 줘요.', items: [
+    ['e1', '자기가 한 걸 말이나 글로 잘 설명한다', { P: 2, C: 1 }],
+    ['e2', '에세이·글쓰기 과제를 잘하는 편이다', { P: 2 }],
+    ['e3', '토론에서 근거 대는 걸 좋아한다', { P: 1, C: 1 }],
+    ['e4', '그림·영상 편집처럼 꾸미는 걸 좋아한다', { P: 2 }],
+    ['e5', '약관·규칙 같은 글을 꼼꼼히 읽는다', { C: 2 }]
+  ]},
+  { id: 'interest', t: '관심사', lead: '요즘 아이가 관심 있어 하는 것을 골라 주세요.', items: [
+    ['i1', '앱·게임을 직접 만들고 싶어 한다', { A: 2, P: 1 }, { sig: 1 }],
+    ['i2', '해킹·보안 뉴스에 관심이 많다', { C: 3 }, { sig: 1 }],
+    ['i3', 'AI·데이터에 관심이 있다', { P: 2 }, { sig: 1 }],
+    ['i4', '개인정보, SNS처럼 기술이 사회에 미치는 영향 이야기를 좋아한다', { P: 2, C: 1 }, { sig: 1 }],
+    ['i5', '컴퓨터 과학이 뭔지 가볍게 맛보고 싶어 한다', { P: 3 }, { sig: 1 }],
+    ['i6', '컴퓨터·와이파이 설정을 혼자 고친다', { C: 2 }],
+    ['i7', '게임 모드나 마인크래프트 명령어를 만져 봤다', { A: 1, C: 1 }],
+    ['n2', '코딩을 해 봤지만 재미없어했다', { A: -2, P: -1, C: -1 }, { neg: 1 }],
+    ['n4', '수학·논리 문제를 특히 힘들어한다', { A: -2 }],
+    ['i8', '레고를 좋아하고, 설명서 없이 자기만의 작품도 만든다', { A: 2, P: 1 }],
+    ['i9', '마인크래프트에서 큰 건축이나 레드스톤 장치를 만든다', { A: 2, C: 1 }]
+  ]},
+  { id: 'goal', t: '목표', lead: '아이와 부모님이 생각하는 방향을 골라 주세요.', items: [
+    ['g1', '컴공·공대 진학을 생각한다', { A: 3 }, { sig: 1 }],
+    ['g2', '나중에 사회에서도 쓸 실용 자격이 있으면 좋겠다', { C: 3 }, { sig: 1 }],
+    ['g3', '대학 원서에 넣을 AP 점수가 필요하다', {}, { score: 1 }],
+    ['g4', '다른 AP가 많아서 부담이 적은 과목이 필요하다', { P: 2, C: 1 }, { light: 1 }],
+    ['g5', '코딩 대회(USACO 등)도 생각하고 있다', { A: 2 }, { sig: 1 }],
+    ['g6', '아직 진로를 정하지 않았다', { P: 1, C: 1 }]
+  ]},
+  { id: 'wish', t: '부모님 바람 · 생활', lead: '과목과 상관없이 해당하는 것을 골라 주세요. 상담에 반영돼요.', items: [
+    ['w4', '학기 중에 다른 AP·운동·활동이 많아 바쁘다', {}, { m: 1, busy: 1, care: '학기 중 일정이 빡빡해요|바쁜 학기엔 부담을 줄이고 방학에 진도를 빼는 식으로 조절하는 게 좋아요.' }],
+    ['w5', '한국어로 설명을 들어야 이해가 빠르다', {}, { kor: 1 }],
+    ['w6', '해외에 살고 있어서 시차가 있다', {}, { tz: 1 }],
+    ['n3', '아이보다 부모님이 더 원해서 알아보는 중이다', {}, { neg: 1 }],
+    ['w8', '아이가 스스로 해 보고 싶어 한다', { P: 1, A: 1, C: 1 }, { m: -0.5 }],
+    ['w9', '부모님이 진도를 챙기기 어렵다', {}, { care: '부모님이 진도를 챙기기 어려워요|주간 점검과 학부모 리포트가 있는 방식이 맞아요.' }]
+  ]}
+];
+const ALL = {}; GROUPS.forEach(g => g.items.forEach(it => ALL[it[0]] = it));
+
+/* ── 상태 ── */
+const KEY = 'diycs_roadmap_v5';
+const NEWB = () => ({ country: null, countryEtc: '', stype: null, grade: null, track: null, eng: null, focus: null, exp: null, offered: [], when: null });
+/* 요청 키(rid) — 같은 사람의 같은 답변이 두 줄로 쌓이지 않게 시트에서 찾는 표지. 접수번호는 시트가 순번으로 발급해요. */
+const newRid = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 10; i++) c += a[Math.floor(Math.random() * a.length)]; return c; };
+let S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' };
+const SRC = (() => { try { const q = new URLSearchParams(location.search); return (q.get('src') || q.get('utm_source') || '').slice(0, 40); } catch (e) { return ''; } })();
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.b) { S = Object.assign(S, x); S.b = Object.assign(NEWB(), x.b); if (!Array.isArray(S.b.offered)) S.b.offered = []; if (S.b.country === 'etc') { S.b.country = String(S.b.countryEtc || '').trim() || null; S.b.countryEtc = ''; } delete S.code; if (!S.rid) S.rid = newRid(); if (!('rcpt' in S)) S.rcpt = null; if (typeof S.sent !== 'string') S.sent = ''; } } catch (e) {}
+if (SRC) S.src = SRC;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const ymk = d => d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
+const ymd = d => d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+const addM = (d, m) => { const x = new Date(d); x.setMonth(x.getMonth() + Math.round(m)); return x; };
+const mBetween = (a, b) => (b - a) / (1000 * 60 * 60 * 24 * 30.44);
+const TOTAL = 1 + GROUPS.length; // 질문 단계 수
+
+/* ── 화면 ── */
+function bottom(mode) {
+  const bb = $('bottombar');
+  if (mode === 'nav') {
+    const last = S.step === TOTAL;
+    bb.innerHTML = '<div class="navbar"><button type="button" class="nv-back" id="bBack">이전</button><button type="button" class="nv-next" id="bNext">' + (last ? '결과 보기' : '다음') + '</button></div>';
+    $('bBack').onclick = () => { S.step--; save(); render(); };
+    $('bNext').onclick = next;
+  } else {
+    bb.innerHTML = '<div class="bb-txt"><b>우리 아이 맞춤 로드맵</b> · 상담에서 주차별 계획까지 짜 드려요</div><div class="bb-btns">' +
+      '<a class="btn b-kk" href="' + LINKS.kk + '" target="_blank" rel="noopener">' + IC.kk + '카카오톡</a>' +
+      '<a class="btn b-tl" href="' + LINKS.tl + '" aria-label="전화 상담 0507-1368-9700">' + IC.tl + '전화 상담</a>' +
+      '<a class="btn b-ig" href="' + LINKS.ig + '" target="_blank" rel="noopener">' + IC.ig + '인스타 DM</a></div>';
+  }
+}
+function progress() {
+  const left = Math.max(1, Math.round((TOTAL - S.step + 1) * 15 / 60 * 10) / 10);
+  return '<div class="prog"><span class="pill">' + S.step + ' / ' + TOTAL + '</span><div class="bar"><i style="width:' + (S.step / TOTAL * 100) + '%"></i></div><span>약 ' + (left < 1 ? '1' : Math.ceil(left)) + '분 남음</span></div>';
+}
+function render() {
+  const sc = $('screen');
+  if (S.step === 0) {
+    sc.innerHTML = '<div class="intro"><span class="tag">무료 · 2분이면 끝나요</span>' +
+      '<h1>우리 아이에게 맞는<br>AP 컴퓨터 과학은?</h1>' +
+      '<p>평소 아이 모습을 체크하면 <b>AP CSP · CSA · Cybersecurity</b> 중 맞는 과목을 바로 추천해 드려요. 한 과목이 아니라 잘 맞는 과목을 모두 보여 드리고, 지금 맞지 않는 과목은 솔직하게 짚어 드려요.</p>' +
+      '<div class="steps-mini"><div><b>7단계</b>체크만 하면 돼요</div><div><b>약 40개</b>해당하는 것만</div><div><b>결과</b>맞는 과목 추천</div></div>' +
+      '<button type="button" class="cta-main" id="bStart">시작하기</button><p class="privacy">답변은 상담 준비를 위해 DIYCS로 전달돼요. 이름·연락처는 받지 않아요.</p></div>';
+    $('bStart').onclick = () => { S.step = 1; save(); render(); scrollTo(0, 0); };
+    bottom('cta'); return;
+  }
+  if (S.step === 1) { renderBasic(sc); bottom('nav'); return; }
+  if (S.step <= TOTAL) { renderGroup(sc, GROUPS[S.step - 2]); bottom('nav'); return; }
+  renderResult(sc); bottom('cta');
+}
+function renderBasic(sc) {
+  let h = progress() + '<div class="step"><h1>먼저 기본 정보를 알려 주세요</h1><p class="lead">각 질문에서 하나씩 골라 주세요. 학교에 열린 과목만 여러 개 고를 수 있어요.</p>';
+  BASIC.forEach(q => {
+    if (q.showIf && !q.showIf(S.b)) return;
+    h += '<div class="q" id="q_' + q.k + '"><h2>' + esc(q.t) + (q.s ? '<small>' + esc(q.s) + '</small>' : '') + '</h2>' +
+      (q.k === 'country' ? countryBoxHtml() : '<div class="ch' + (q.row ? '' : ' col') + '">' +
+      q.o.map(o => {
+        const on = q.multi ? S.b[q.k].indexOf(o[0]) >= 0 : S.b[q.k] === o[0];
+        return '<button type="button" class="opt" data-k="' + q.k + '" data-v="' + o[0] + '" aria-pressed="' + on + '">' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</button>';
+      }).join('') + '</div>') + '</div>';
+  });
+  sc.innerHTML = h + '<p class="err" id="err" hidden></p><p class="privacy">답변은 상담 준비를 위해 DIYCS로 전달돼요. 이름·연락처는 받지 않아요.</p></div>';
+  bindCountry();
+  const ei = $('etcIn'); if (ei) ei.oninput = () => { S.b.countryEtc = ei.value; save(); };
+  sc.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const q = BASIC.find(x => x.k === b.dataset.k); let v = b.dataset.v; if (/^\d+$/.test(v)) v = +v;
+    if (q.multi) {
+      let a = S.b[q.k].slice();
+      if (v === 'none') a = a.indexOf('none') >= 0 ? [] : ['none'];
+      else { a = a.filter(x => x !== 'none'); a = a.indexOf(v) >= 0 ? a.filter(x => x !== v) : a.concat([v]); }
+      S.b[q.k] = a;
+    } else S.b[q.k] = v;
+    S.year = null; save(); const y = scrollY; renderBasic(sc); scrollTo(0, y);
+  });
+}
+function renderGroup(sc, g) {
+  const n = g.items.filter(it => S.c[it[0]]).length;
+  sc.innerHTML = progress() + '<div class="step"><h1>' + esc(g.t) + '</h1><p class="lead"><span class="multi">복수 선택 가능</span>' + esc(g.lead) + '</p><div class="cks">' +
+    g.items.map(it => '<button type="button" class="ck" data-id="' + it[0] + '" aria-pressed="' + !!S.c[it[0]] + '"><span class="bx">' + IC.check + '</span>' + esc(it[1]) + '</button>').join('') +
+    '</div><button type="button" class="none" id="bNone">' + (n ? '선택 모두 지우기' : '해당 없음 · 다음으로') + '</button></div>';
+  sc.querySelectorAll('.ck').forEach(b => b.onclick = () => {
+    const id = b.dataset.id; S.c[id] = !S.c[id]; if (!S.c[id]) delete S.c[id]; S.year = null; save();
+    b.setAttribute('aria-pressed', !!S.c[id]);
+    const m = g.items.filter(it => S.c[it[0]]).length; $('bNone').textContent = m ? '선택 모두 지우기' : '해당 없음 · 다음으로';
+  });
+  $('bNone').onclick = () => {
+    const m = g.items.filter(it => S.c[it[0]]).length;
+    g.items.forEach(it => delete S.c[it[0]]); S.year = null; save();
+    if (m) renderGroup(sc, g); else next();
+  };
+}
+function next() {
+  if (S.step === 1) {
+    const miss = BASIC.filter(q => {
+      if (q.showIf && !q.showIf(S.b)) return false;
+      const v = S.b[q.k];
+      if (q.multi) return !v.length;
+      return v === null || v === undefined || (q.k === 'country' && !String(v).trim());
+    });
+    if (miss.length) { const e = $('err'); e.hidden = false; e.textContent = '"' + miss[0].t + '"을(를) 골라 주세요.'; $('q_' + miss[0].k).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  }
+  S.step++; save(); render(); scrollTo(0, 0);
+}
+
+/* ── 계산 ── */
+function analyze() {
+  const b = S.b, sc = { P: 0, A: 0, C: 0 }, why = { P: [], A: [], C: [] };
+  const add = (w, label) => ['P', 'A', 'C'].forEach(k => { if (w[k]) { sc[k] += w[k]; if (w[k] > 0 && label) why[k].push([w[k], label]); } });
+  if (b.track === 'hum') add({ P: 2, C: 1 }, '문과 성향'); if (b.track === 'sci') add({ A: 2, C: 1 }, '이과 성향'); if (b.track === 'art') add({ P: 1 }, '창작 감각');
+  if (b.eng === 'good') add({ P: 1, C: 1 }, '영어 지문이 편함'); if (b.eng === 'hard') add({ P: -1, C: -1 });
+  if (b.focus === 'long') add({ A: 2, C: 1 }, '1시간 넘게 집중'); if (b.focus === 'short') add({ P: 1 });
+  if (b.exp === 'some') add({ P: 1 }, '코딩 경험 있음'); if (b.exp === 'can') add({ A: 2 }, '혼자 코드를 짤 수 있음');
+  if (b.grade <= 8) add({ P: 2 }, '저학년이라 입문 과목부터');
+  (b.offered || []).forEach(k => { if (sc[k] !== undefined) { const w = {}; w[k] = 2; add(w, '학교에 수업이 열림'); } });
+  const F = { care: [], sig: 0 };
+  Object.keys(S.c).forEach(id => { const it = ALL[id]; if (!it) return; add(it[2], it[1]); const f = it[3] || {}; Object.keys(f).forEach(k => { if (k === 'care') F.care.push(f.care); else if (typeof f[k] === 'number') F[k] = (F[k] || 0) + f[k]; }); });
+  if (b.eng === 'hard') F.care.push('영어 지문이 아직 어려워요|CSP와 Cybersecurity는 지문이 길어서 핵심 용어부터 잡고 들어가면 훨씬 수월해요.');
+  if (b.focus === 'short') F.care.push('집중 시간이 짧은 편이에요|30분 단위로 짧게 자주 하는 방식이 맞아요. 시험 시간이 길어서 조금씩 늘려 가요.');
+  Object.keys(why).forEach(k => why[k].sort((x, y) => y[0] - x[0]));
+  return { sc, why, F };
+}
+/* ── 과목별 '지금은 비추천' 판단 (추천이 나와도 솔직하게 짚어 주기) ── */
+function noReason(k, sc, max) {
+  const b = S.b, c = S.c || {};
+  const top = max == null ? Math.max(sc.P, sc.A, sc.C, 0) : max;
+  if (k === 'A' && c.n4) return { t: '수학·논리 문제를 특히 힘들어한다고 하셨어요', d: 'CSA는 경우의 수를 따지고 코드를 직접 고쳐 가며 푸는 과목이라 지금은 부담이 커요. 지금은 다른 AP나 기초부터 다지는 게 더 나아요.' };
+  if (k === 'A' && c.n1) return { t: '컴퓨터 앞에 오래 앉아 있기 힘들어한다고 하셨어요', d: 'CSA는 한 시간씩 앉아 코드를 고쳐 가며 푸는 과목이라 지금 시작하면 힘들 수 있어요. 지금은 다른 AP나 기초부터 다지는 게 더 나아요.' };
+  if (b.exp === 'none' && b.grade === 12) return { t: '코딩이 처음인 G12예요', d: '5월 시험까지 남은 기간에 처음부터 코드를 익히기엔 빠듯해요. 지금은 다른 AP나 기초부터 다지는 게 더 나아요.' };
+  if (sc[k] <= 0) return { t: '이 과목은 아이 강점과 거의 이어지지 않아요', d: '지금은 다른 AP나 기초부터 다지는 게 더 나아요.' };
+  if (top >= 8 && sc[k] < Math.max(4, top * 0.3)) return { t: '체크하신 내용 중 이 과목 쪽 신호가 적어요', d: '지금은 다른 AP나 기초부터 다지는 게 더 나아요.' };
+  return null;
+}
+/* ── 독학으로도 충분한 성향 ── */
+const selfStudy = () => !!(S.c.h3 && S.b.exp === 'can' && S.b.eng === 'good' && S.c.w8);
+function selfBox() {
+  if (!selfStudy()) return '';
+  return '<div class="selfbox"><span class="tagline">솔직하게 말씀드리면</span>' +
+    '<h3>독학으로도 충분한 성향이에요</h3>' +
+    '<p>혼자 계획을 세워 공부하고, 직접 프로그램을 짤 수 있고, 영어 지문도 편하고, 스스로 해 보고 싶어 하는 아이예요. 이 조합이면 <b>학원 정규 수업이 꼭 필요한 건 아니에요.</b></p>' +
+    '<p>무료 기출 트레이너와 학교 수업으로 먼저 해 보고, 막힌 부분만 1:1로 점검받는 방식을 권해요. 시간도 비용도 아끼면서 같은 점수를 만들 수 있어요.</p>' +
+    '<div class="acts"><a class="btn b-kk" href="' + LINKS.kk + '" target="_blank" rel="noopener">' + IC.kk + '막힌 부분만 1:1 점검</a>' +
+    '<a class="btn b-tl" href="https://diycs-cloud.github.io/ap-csa-frq/2023-2025/" target="_blank" rel="noopener">무료 기출 트레이너</a></div>' +
+    '<p class="small">정규 수업을 듣게 되면 진도는 아이 수준에 맞춰 건너뛰고 필요한 부분부터 시작해요.</p></div>';
+}
+function decide(A) {
+  const { sc, F } = A, b = S.b;
+  const off = b.offered || [];
+  const order = ['A', 'P', 'C'].sort((x, y) => sc[y] - sc[x] || off.indexOf(y) - off.indexOf(x));
+  const top = order[0], top2 = order[1], max = sc[top];
+  if ((F.neg || 0) >= 2 && max < 8) return { not: 'interest' };
+  if (b.grade <= 8 && b.exp === 'none' && max < 6 && !F.sig) return { not: 'early' };
+  if (max < 4 && !F.sig) return { not: 'signal' };
+  if (F.care.length >= 3 && max < 8) return { not: 'habit' };
+  const base = [top]; if (sc[top2] >= Math.max(5, max * 0.7)) base.push(top2);
+  // '지금은 비추천'인 과목은 추천에서 빼고, 남는 과목으로 보여 줘요
+  const clean = base.filter(k => !noReason(k, sc, max));
+  const rec = clean.length ? clean : base;
+  // 순서: 기본은 CSA → CSP, 기본 지식이 있고 영어가 편하면 CSP → CSA도 가능
+  const basic = b.exp === 'some' || b.exp === 'can', engGood = b.eng === 'good';
+  const hasA = rec.indexOf('A') >= 0, hasP = rec.indexOf('P') >= 0;
+  let seq = null, seqWhy = '';
+  if (hasA && hasP) {
+    if (basic && engGood) { seq = ['P', 'A']; seqWhy = 'pfirst'; } else { seq = ['A', 'P']; seqWhy = 'afirst'; }
+  } else if (top === 'A' && sc.P >= 3) { seq = ['A', 'P']; seqWhy = 'afirst'; }
+  else if (top === 'P' && !(basic && engGood) && sc.A >= 5) { seq = ['A', 'P']; seqWhy = 'afirst_eng'; }
+  return { rec, seq, seqWhy, order, top };
+}
+
+/* ── 결과 ── */
+const LV = s => s >= 10 ? '잘 맞아요' : s >= 5 ? '맞아요' : '보통';
+function renderResult(sc) {
+  const A = analyze(), R = decide(A), F = A.F, b = S.b;
+  const scoreMax = Math.max(12, A.sc.P, A.sc.A, A.sc.C);
+  if (R.not) { sc.innerHTML = notNow(R.not, A) + tail(false, A, F); paintRcpt(); send(A, R); hook(); return; }
+  let h = '<div class="res">';
+  const recTxt = R.rec.map(k => CN[k]).join(' + ');
+  const sub = R.rec.length > 1 ? '두 과목 모두 잘 맞아요. 어느 과목을 먼저 할지는 아이마다 달라서, 상담에서 경험과 영어 수준에 맞춰 짚어 드려요.' : CN[R.rec[0]] + '가 가장 잘 맞아요. 과목별로 왜 맞는지 아래에서 확인해 보세요.';
+  h += '<div class="hero-r"><div class="k">우리 아이에게 맞는 과목</div><h1><em>' + esc(recTxt) + '</em></h1><p>' + esc(sub) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div></div>';
+
+  h += '<div class="box"><h3>과목별로 얼마나 잘 맞을까요</h3><div class="fit">' + R.order.map(k => {
+    const s = A.sc[k], isRec = R.rec.indexOf(k), bad = noReason(k, A.sc, A.sc[R.order[0]]), showNo = !!bad && isRec < 0;
+    const chips = A.why[k].slice(0, 3).map(x => '<span class="chip">' + esc(x[1]) + '</span>').join('');
+    let note = '';
+    if (k === 'C') note = '대학 학점에 더해 기업이 인정하는 자격도 받을 수 있는 과목이에요. 전공과 상관없이 사회에 나가서도 쓰이는 디지털 보안 감각을 길러요. 올해 새로 생겨서 개설한 학교가 아직 적어요.';
+    if (k === 'P') note = b.track === 'hum' ? '지문 읽기와 서술형 비중이 커서 문과 학생의 독해·글쓰기 강점이 그대로 살아요.' : '컴퓨터 과학 전반을 넓게 다루는 입문 과목이에요. 직접 만드는 Create 과제가 점수에 들어가요.';
+    if (k === 'A') note = (b.track === 'hum' && isRec >= 0 ? '문과 성향이어도 체크하신 강점을 보면 CSA가 충분히 맞아요. ' : '') + 'Java로 직접 코드를 짜는 과목이라 컴공·공대 진학에 가장 직접적으로 이어져요.';
+    return '<div class="fr' + (isRec === 0 ? ' top' : '') + (showNo ? ' no' : '') + '"><div class="hd"><span class="nm">' + CN[k] + '</span>' +
+      (showNo ? '<span class="lab no">지금은 비추천</span>' : isRec === 0 ? '<span class="lab">추천</span>' : isRec === 1 ? '<span class="lab with">함께</span>' : '') + '<span class="lv">' + (showNo ? '맞지 않아요' : LV(s)) + '</span></div>' +
+      '<div class="fbar"><i style="width:' + Math.max(8, Math.min(100, Math.round(Math.max(0, s) / scoreMax * 100))) + '%"></i></div>' +
+      (chips ? '<div class="why">' + chips + '</div>' : (showNo ? '' : '<div class="note">체크한 항목 중 이 과목과 이어지는 게 적었어요.</div>')) +
+      (showNo ? '<div class="note warn"><b>' + esc(bad.t) + '</b> ' + esc(bad.d) + '</div>' : note ? '<div class="note">' + esc(note) + '</div>' : '') +
+      (bad && !showNo ? '<div class="note caution">다만 ' + esc(bad.t) + '. 시작 전에 기초를 짚고 가는 걸 권해요.</div>' : '') + '</div>';
+  }).join('') + '</div></div>';
+
+  if (F.care.length) h += '<div class="box"><h3>관리가 필요한 부분</h3><ul class="lst care">' + F.care.map(x => { const p = x.split('|'); return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul></div>';
+  const W = [];
+  if (F.kor) W.push(['한국어로 이해하기', '개념은 한국어로 잡고 시험 영어는 따로 익히는 방식이 잘 맞아요.']);
+  if (F.tz) W.push(['시차가 있어요', '수업 시간대와 방식은 상담에서 맞춰 볼 수 있어요.']);
+  if (W.length) h += '<div class="box"><h3>부모님 바람, 이렇게 맞춰 볼 수 있어요</h3><ul class="lst wish">' + W.map(x => '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>').join('') + '</ul></div>';
+  sc.innerHTML = h + '</div>' + selfBox() + tail(true, A, F);
+  paintRcpt();
+  send(A, R);
+  hook();
+}
+function notNow(kind, A) {
+  const b = S.b;
+  const M = {
+    early: ['지금은 AP보다 기초 코딩부터', '체크하신 내용을 보면 AP 과목을 정하기엔 조금 일러요. 기초 코딩을 재미있게 먼저 해 보면 맞는 과목이 훨씬 또렷해져요.', ['G' + b.grade, '코딩이 처음', '관심 신호가 아직 적음']],
+    signal: ['지금은 AP CS를 서두를 필요 없어요', '체크하신 내용 중 컴퓨터 과학과 이어지는 게 아직 적어요. 가볍게 맛보고 관심이 생기면 그때 과목을 골라도 늦지 않아요.', ['관심·목표 체크가 적음']],
+    interest: ['지금은 AP 컴퓨터 과학을 권하지 않아요', '체크하신 내용을 보면 아이가 지금 코딩에 마음이 가 있지 않아요. 억지로 시작하면 점수도 흥미도 놓치기 쉬워요. 아이가 좋아하는 분야의 AP를 먼저 보시는 걸 권해요.', ['코딩에 대한 흥미가 아직 낮음', '관심 신호가 적음']],
+    habit: ['지금은 AP보다 공부 습관이 먼저예요', '관리가 필요한 부분이 여러 개예요. 습관을 먼저 잡으면 어떤 과목이든 훨씬 수월해져요.', A.F.care.map(x => x.split('|')[0]).slice(0, 3)]
+  }[kind];
+  if (kind === 'interest') { const negs = Object.keys(S.c).filter(id => ALL[id] && ALL[id][3] && ALL[id][3].neg).map(id => ALL[id][1]); if (negs.length) M[2] = negs; }
+  return '<div class="res"><div class="hero-r"><div class="k">결과</div><h1>' + esc(M[0]) + '</h1><p>' + esc(M[1]) + '</p><span class="code" id="rcptTag">접수번호 발급 중…</span><div class="rcpt-note" id="rcptNote" hidden></div></div>' +
+    '<div class="notnow"><h3>이렇게 판단했어요</h3><div class="why" style="display:flex;flex-wrap:wrap;gap:6px">' + M[2].map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div></div>' +
+    (A.F.care.length ? '<div class="box"><h3>관리가 필요한 부분</h3><ul class="lst care">' + A.F.care.map(x => { const p = x.split('|'); return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul></div>' : '') + selfBox() + '</div>';
+}
+function tail(ok, A, F) {
+  let L;
+  if (!ok) L = [['아이에게 맞는 방향 상담', '코딩이 아니어도 괜찮아요. 지금 아이에게 맞는 다음 단계를 함께 봐요'], ['관심이 생겼을 때 다시 보기', '그때 맞춰 과목을 다시 짚어 드려요']];
+  else {
+    L = [['어느 과목을 먼저 할지', '아이마다 순서가 달라요 — 코딩 경험과 영어 수준에 맞춘 순서'], ['언제부터 시작하면 좋을지', '학년·학교 상황에 맞춘 시작 시점'], ['주차별 맞춤 커리큘럼', '추천 과목을 매주 어떻게 준비할지'], ['체크한 강점, 실제 실력으로 확인', '무료 진단으로 지금 수준 확인']];
+    if (F.care.length) L.push(['관리 포인트 해결 방법', F.care[0].split('|')[0] + ' — 구체적인 관리 방법']);
+  }
+  return '<div class="res" style="margin-top:14px"><div class="lockbox"><h3>여기서부터는 아이마다 달라요</h3><p>접수번호만 알려주시거나 이 화면을 캡처해 보내주시면 입력하신 정보를 보고 바로 맞춤 상담해 드려요.</p>' +
+    '<div class="locks">' + L.map(x => '<div class="lk">' + IC.lock + '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div></div>').join('') + '</div>' +
+    '<div class="cta"><a class="btn b-kk" href="' + LINKS.kk + '" target="_blank" rel="noopener">' + IC.kk + '카카오톡 상담</a><a class="btn b-tl" href="' + LINKS.tl + '">' + IC.tl + '전화 상담</a>' +
+    '<a class="btn b-ig" href="' + LINKS.ig + '" target="_blank" rel="noopener">' + IC.ig + '인스타 DM으로 문의하기</a></div>' +
+    '<p class="free">먼저 실력을 확인해 보고 싶다면 → <a href="https://diycs-cloud.github.io/ap-csa-frq/2023-2025/" target="_blank" rel="noopener">AP CSA FRQ 무료 채점 트레이너</a></p></div>' +
+    '<div class="again"><button type="button" id="bEdit">체크 수정하기</button><button type="button" id="bReset">처음부터 다시</button></div>' +
+    '<p class="src">과목 정보 출처: College Board 공식 안내 · <a href="https://apcentral.collegeboard.org/courses/ap-cybersecurity" target="_blank" rel="noopener">AP Cybersecurity</a> · 추천은 체크한 내용을 바탕으로 한 DIYCS 기준이에요.</p></div>';
+}
+/* ── 상담용 정보 전송 (Apps Script → 구글 시트) · 접수번호 #3401~ ──
+   FRQ 트레이너와 같은 방식: 시트가 순번(#3401, #3402, …)을 발급해 돌려주고,
+   같은 접수번호로 다시 보내면 새 줄을 만들지 않고 그 줄을 최신 답변으로 고쳐요.
+   시트에 닿지 않으면 3400번대 임시 번호를 보여 주고, 다음에 다시 보낼 때 정식 번호로 바뀌어요. */
+const FETCH_TIMEOUT_MS = 9000;
+const digits = v => String(v == null ? '' : v).replace(/[^0-9]/g, '');
+function tempRcpt() {
+  let last = 3400;
+  try { last = parseInt(localStorage.getItem('diycs_temp_rcpt') || '3400', 10) || 3400; } catch (e) {}
+  let n = 3401;
+  for (let i = 0; i < 40; i++) { n = 3401 + Math.floor(Math.random() * 99); if (n !== last) break; }
+  try { localStorage.setItem('diycs_temp_rcpt', String(n)); } catch (e) {}
+  return n;
+}
+function paintRcpt() {
+  const r = S.rcpt, n = digits(r && r.no);
+  const tag = $('rcptTag'), note = $('rcptNote');
+  if (tag) tag.textContent = n ? ('접수번호 #' + n + (r.temp ? ' (임시)' : '')) : '접수번호 발급 중…';
+  if (note) {
+    let m = '';
+    if (r && r.state === 'retry') m = r.temp ? '지금은 시트에 연결되지 않아 임시 번호예요. 잠시 뒤 자동으로 다시 보내요.' : '최신 답변은 아직 저장하지 못했어요. 잠시 뒤 자동으로 다시 보내요.';
+    else if (r && r.temp) m = '지금은 시트에 연결되지 않아 임시 번호예요.';
+    note.textContent = m; note.hidden = !m;
+  }
+}
+function settleRcpt(seq, no, temp, state) {
+  if (!S.rcpt || !S.rcpt.seq || S.rcpt.seq !== seq) return;   /* 늦게 온 옛 응답은 무시 */
+  const n = digits(no) || digits(S.rcpt.no);
+  S.rcpt = { no: n, temp: !!temp, state: state, seq: seq };
+  save(); paintRcpt();
+}
+function fallbackNo() {
+  const n = digits(S.rcpt && S.rcpt.no);
+  return n ? n : String(tempRcpt());
+}
+function label(k, v) { const q = BASIC.find(x => x.k === k); if (!q) return v; const f = o => { const o2 = q.o.find(x => String(x[0]) === String(o)); return o2 ? o2[1] : o; }; return Array.isArray(v) ? v.map(f).join(', ') : f(v); }
+function buildPayload(A, R) {
+  const b = S.b, NOTL = { interest: '지금은 권하지 않음', early: '기초 코딩부터', signal: '서두를 필요 없음', habit: '습관 먼저' };
+  const r = S.rcpt, rn = digits(r && r.no);
+  return {
+    rid: S.rid,
+    receipt: (rn && !(r && r.temp)) ? '#' + rn : '',
+    country: String(b.country || '').trim(),
+    stype: b.stype, grade: 'G' + b.grade, track: label('track', b.track), eng: label('eng', b.eng), focus: label('focus', b.focus), exp: label('exp', b.exp), when: label('when', b.when), offered: label('offered', b.offered || []),
+    checks: Object.keys(S.c).filter(id => ALL[id]).map(id => ALL[id][1]).join(' / '),
+    result: R.not ? NOTL[R.not] : R.rec.map(k => CN[k]).join(' + '),
+    scores: 'CSP ' + A.sc.P + ' · CSA ' + A.sc.A + ' · Cyber ' + A.sc.C,
+    care: A.F.care.map(x => x.split('|')[0]).join(' / '),
+    src: S.src || '',
+    ua: navigator.userAgent.slice(0, 160)
+  };
+}
+let rcptSeq = 0;
+function send(A, R) {
+  const url = String(window.APPS_SCRIPT_URL || '').trim();
+  const payload = buildPayload(A, R);
+  const sig = JSON.stringify(Object.assign({}, payload, { receipt: '' }));   /* 답변 내용이 같으면 같은 서명 */
+  const savedOk = S.rcpt && S.rcpt.state === 'ok' && !S.rcpt.temp;
+  if (S.sent === sig && savedOk) return;                                     /* 같은 답변은 다시 보내지 않아요 */
+
+  const seq = ++rcptSeq;
+  const hadConfirmed = !!(S.rcpt && digits(S.rcpt.no) && !S.rcpt.temp);
+  S.rcpt = Object.assign({}, S.rcpt || {}, { seq: seq, state: 'pending' });
+  save(); paintRcpt();
+
+  if (!url) { settleRcpt(seq, fallbackNo(), !hadConfirmed, 'temp'); return; }
+  deliver(url, payload, sig, seq, 0, hadConfirmed);
+}
+function deliver(url, payload, sig, seq, attempt, hadConfirmed) {
+  let settled = false, ctl = null;
+  try { if (typeof AbortController === 'function') ctl = new AbortController(); } catch (e) { ctl = null; }
+  function fail() {
+    if (settled) return; settled = true; clearTimeout(timer);
+    const cur = S.rcpt && S.rcpt.seq === seq ? S.rcpt : null;
+    if (!cur) return;
+    if (hadConfirmed && digits(cur.no) && !cur.temp) settleRcpt(seq, cur.no, false, 'retry');
+    else settleRcpt(seq, fallbackNo(), true, 'retry');
+    if (attempt < 2) setTimeout(() => {
+      if (S.rcpt && S.rcpt.seq === seq && S.rcpt.state === 'retry') deliver(url, payload, sig, seq, attempt + 1, hadConfirmed);
+    }, 4000);
+  }
+  const timer = setTimeout(() => { try { if (ctl) ctl.abort(); } catch (e) {} fail(); }, FETCH_TIMEOUT_MS);
+  try {
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(r => r.json())
+      .then(j => {
+        if (settled) return;
+        if (j && j.ok && digits(j.receipt)) {
+          settled = true; clearTimeout(timer);
+          settleRcpt(seq, digits(j.receipt), false, 'ok');
+          S.sent = sig; save(); paintRcpt();
+        } else fail();
+      })
+      .catch(fail);
+  } catch (e) { fail(); }
+}
+function hook() {
+  $('bEdit').onclick = () => { S.step = 1; save(); render(); scrollTo(0, 0); };
+  $('bReset').onclick = () => { S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' }; save(); render(); scrollTo(0, 0); };
+}
+if (document.addEventListener) document.addEventListener('click', e => {
+  const dd = $('countryDD');
+  if (!dd || !e.target || (dd.contains && dd.contains(e.target))) return;
+  const list = $('countryList');
+  if (list && !list.hidden) {
+    list.hidden = true;
+    const ci = $('countryIn'), arrow = $('countryArrow');
+    if (ci) ci.setAttribute('aria-expanded', 'false');
+    if (arrow) arrow.setAttribute('aria-expanded', 'false');
+    if (dd.classList) dd.classList.remove('open');
+  }
+});
+render();
+}
+</script>
+</body>
+</html>
