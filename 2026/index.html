@@ -767,6 +767,91 @@
     .foot-promo{font-size:10px}
   }
 </style>
+<style>
+  /* ============================================================
+     마이크로 인터랙션 — 버튼 눌림(1) · 탭 인디케이터(2) · 점수 카운트업(3)
+     · 패널/아코디언/결과 시트 펼침(4·12) · PC 커서 조명(6)
+     ============================================================ */
+  /* 1번 · 버튼 눌림 (모바일·PC 공통) */
+  button, a, .ytab, .qchip, .reqbtn, .rcv-cta-btn, .bigcta, .topcta-btn, .pdfline a, .ref-foot a {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 140ms cubic-bezier(0.2,0.8,0.2,1), background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, opacity .18s ease;
+    touch-action: manipulation;
+  }
+  button, .ytab, .qchip, .reqbtn, .rcv-cta-btn, .bigcta, .topcta-btn { -webkit-user-select: none; user-select: none; }
+  button:active, .ytab:active, .qchip:active, .rcv-cta-btn:active, .bigcta:active, .topcta-btn:active,
+  .pdfline a:active, .ref-foot a:active { transform: scale(0.96); }
+  .reqbtn:active { transform: scale(0.985); }
+
+  /* 2번 · 탭 인디케이터 (문항 · 연도) — 새 탭 자리로 미끄러져 이동 */
+  .bb-years, .bb-qrow { position: relative; }
+  .bb-years .ytab, .bb-qrow .qchip { position: relative; z-index: 1; }
+  .tab-ind {
+    position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; opacity: 0;
+    will-change: transform, width;
+    transition: transform 300ms cubic-bezier(0.2,0.8,0.2,1), width 300ms cubic-bezier(0.2,0.8,0.2,1), opacity 160ms ease;
+  }
+  .tab-ind.q { background: var(--blue); border: 1px solid var(--blue); border-radius: 6px; }
+  .tab-ind.y { top: auto; bottom: 0; height: 3px; border-radius: 2px; background: var(--ink); z-index: 2; }
+  .bb-qrow.ind-ready .qchip[aria-selected="true"] { background: transparent; border-color: transparent; }
+  .bb-years.ind-ready .ytab[aria-selected="true"] { border-bottom-color: transparent; }
+
+  /* 3번 · 점수 카운트업 숫자는 폭이 흔들리지 않게 고정폭 숫자 */
+  .rsc b, .rcv-no, .qrow .qs { font-variant-numeric: tabular-nums; }
+
+  /* 4·12번 · 문제 요구사항 아코디언 (grid-template-rows 0fr ↔ 1fr) */
+  .reqbox {
+    margin-top: 10px; padding: 0; border: 0; background: none;
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows 280ms cubic-bezier(0.2,0.8,0.2,1), opacity 220ms ease;
+  }
+  .reqbox.open { grid-template-rows: 1fr; opacity: 1; }
+  .reqbox > .reqinner { overflow: hidden; min-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--gray2); }
+  .reqbox > .reqinner > .reqpad { padding: 14px 14px 0; }
+
+  /* 4·12번 · Java Reference 패널 — 오른쪽에서 미끄러져 열고 닫힘 */
+  .refpanel {
+    transform: translateX(100%); opacity: 0;
+    transition: transform 300ms cubic-bezier(0.2,0.8,0.2,1), opacity 220ms ease;
+    will-change: transform;
+  }
+  .refpanel.open { animation: none; transform: none; opacity: 1; }
+
+  /* 4·12번 · 채점 결과 시트 — 열고 닫기, 도중에 다시 눌러도 즉시 반전 */
+  .sheet {
+    display: flex; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 220ms ease, visibility 0s linear 240ms;
+  }
+  .sheet.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 220ms ease, visibility 0s linear 0s;
+  }
+  .sheetbox {
+    animation: none; transform: translateY(22px);
+    transition: transform 280ms cubic-bezier(0.2,0.8,0.2,1);
+    will-change: transform;
+  }
+  .sheet.open .sheetbox { transform: none; }
+
+  /* 6번 · 은은한 마우스 조명 (PC 전용 · hover 가능한 기기에서만) */
+  @media (hover:hover) and (pointer:fine) {
+    .resbody, .reqinner, .qgatebox { position: relative; }
+    .resbody::after, .reqinner::after, .qgatebox::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      opacity: 0; transition: opacity .25s ease;
+      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(33,62,194,.09), rgba(33,62,194,0) 70%);
+    }
+    .resbody:hover::after, .reqinner:hover::after, .qgatebox:hover::after { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    button, a, .ytab, .qchip, .reqbtn, .rcv-cta-btn, .bigcta, .topcta-btn, .pdfline a, .ref-foot a,
+    .tab-ind, .reqbox, .reqinner, .refpanel, .sheet, .sheetbox { transition: none !important; }
+    button:active, .ytab:active, .qchip:active, .rcv-cta-btn:active, .bigcta:active, .topcta-btn:active,
+    .pdfline a:active, .ref-foot a:active, .reqbtn:active { transform: none !important; }
+    .sheetbox { animation: none !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -2902,10 +2987,166 @@ function syncFoot() {
 }
 function syncBars() { syncStick(); syncFoot(); }
 
+/* ================= 마이크로 인터랙션 도우미 =================
+   · 2번: 탭 밑줄/배경 인디케이터를 새 탭 자리로 미끄러지게 이동
+   · 3번: 결과 점수 카운트업 (requestAnimationFrame · ease-out)
+   · 4·12번: 아코디언·Reference 패널을 도중에 되돌려도 즉시 반전 */
+function reduceMotion() {
+  try { return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  catch (e) { return false; }
+}
+function canMotion() { return typeof requestAnimationFrame === "function" && !reduceMotion(); }
+function isWideResult() {
+  try { return typeof window.matchMedia === "function" && window.matchMedia("(min-width:1000px)").matches; }
+  catch (e) { return false; }
+}
+let scoreCountArmed = false;
+function countUpScores(root) {
+  if (!canMotion() || !root || !root.querySelectorAll) return;
+  const boxes = root.querySelectorAll("[data-count]");
+  if (!boxes || !boxes.length) return;
+  const els = [], targets = [];
+  for (let i = 0; i < boxes.length; i++) {
+    const b = boxes[i].querySelector ? boxes[i].querySelector("b") : null;
+    if (!b) continue;
+    els.push(b);
+    targets.push(parseInt(boxes[i].getAttribute("data-count"), 10) || 0);
+    b.textContent = "0";
+  }
+  if (!els.length) return;
+  const DUR = 550, ease = (t) => 1 - Math.pow(1 - t, 3);
+  let t0 = null;
+  function step(ts) {
+    if (t0 === null) t0 = ts;
+    const p = Math.min(1, (ts - t0) / DUR), e = ease(p);
+    for (let i = 0; i < els.length; i++) els[i].textContent = String(Math.round(targets[i] * e));
+    if (p < 1) { requestAnimationFrame(step); return; }
+    for (let i = 0; i < els.length; i++) els[i].textContent = String(targets[i]);
+  }
+  requestAnimationFrame(step);
+}
+function tabIndSnapshot(row) {
+  if (!row || !row.querySelector) return null;
+  const ind = row.querySelector(".tab-ind");
+  if (!ind || typeof ind.getBoundingClientRect !== "function" || typeof row.getBoundingClientRect !== "function") return null;
+  const cr = row.getBoundingClientRect(), ir = ind.getBoundingClientRect();
+  if (!ir || (!ir.width && !ir.height)) return null;
+  return { x: ir.left - cr.left + (row.scrollLeft || 0), y: ir.top - cr.top + (row.scrollTop || 0), w: ir.width };
+}
+function tabIndSet(ind, isQ, x, y, w, h, none) {
+  if (!ind || !ind.style) return;
+  if (none) ind.style.transition = "none";
+  ind.style.width = w + "px";
+  if (isQ) { ind.style.height = h + "px"; ind.style.transform = "translate(" + x + "px," + y + "px)"; }
+  else { ind.style.transform = "translateX(" + x + "px)"; }
+  if (none) { void ind.offsetWidth; ind.style.transition = ""; }
+}
+function tabIndPlace(row, sel, prev, kind) {
+  if (!row || !sel || !row.querySelector) return;
+  const ind = row.querySelector(".tab-ind");
+  if (!ind || typeof sel.getBoundingClientRect !== "function" || typeof row.getBoundingClientRect !== "function") return;
+  const cr = row.getBoundingClientRect(), er = sel.getBoundingClientRect();
+  if (!er || !er.width) return;
+  const nx = er.left - cr.left + (row.scrollLeft || 0);
+  const ny = er.top - cr.top + (row.scrollTop || 0);
+  const nw = er.width, nh = er.height, isQ = kind === "q";
+  const moved = !!prev && (Math.abs(prev.x - nx) > 0.5 || Math.abs(prev.w - nw) > 0.5 || (isQ && Math.abs(prev.y - ny) > 0.5));
+  if (moved && canMotion()) {
+    tabIndSet(ind, isQ, prev.x, prev.y, prev.w, nh, true);
+    ind.style.opacity = "1";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { tabIndSet(ind, isQ, nx, ny, nw, nh, false); });
+    });
+  } else {
+    tabIndSet(ind, isQ, nx, ny, nw, nh, true);
+    ind.style.opacity = "1";
+  }
+  if (row.classList) row.classList.add("ind-ready");
+}
+function findSelectedTab(btns) {
+  for (let i = 0; i < btns.length; i++) if (btns[i].getAttribute("aria-selected") === "true") return btns[i];
+  return null;
+}
+function syncTabInd() {
+  const yr = $("yearRow"), qr = $("qRow");
+  if (yr && yr.querySelector && yr.querySelector(".tab-ind")) tabIndPlace(yr, findSelectedTab(yr.querySelectorAll(".ytab")), null, "y");
+  if (qr && qr.querySelector && qr.querySelector(".tab-ind")) tabIndPlace(qr, findSelectedTab(qr.querySelectorAll(".qchip")), null, "q");
+}
+let reqTimer = null;
+function setReqOpen(on, immediate) {
+  const box = $("reqBox");
+  if (!box) return;
+  const animate = canMotion() && !immediate;
+  clearTimeout(reqTimer); reqTimer = null;
+  if (!animate) {
+    box.hidden = !on;
+    if (box.classList) box.classList.toggle("open", !!on);
+    return;
+  }
+  if (on) {
+    if (!box.hidden && box.classList.contains("open")) return;
+    if (box.hidden) { box.hidden = false; box.classList.remove("open"); void box.offsetWidth; }
+    box.classList.add("open");
+  } else {
+    box.classList.remove("open");
+    if (!box.hidden) {
+      reqTimer = setTimeout(function () {
+        reqTimer = null;
+        if (!box.classList.contains("open")) box.hidden = true;
+      }, 300);
+    }
+  }
+}
+let refTimer = null;
+function setRefOpen(on, immediate) {
+  const p = $("refPanel"), b = $("refBtn");
+  if (!p) return;
+  const animate = canMotion() && !immediate;
+  clearTimeout(refTimer); refTimer = null;
+  if (!animate) {
+    if (on) { p.hidden = false; p.classList.add("open"); }
+    else { p.classList.remove("open"); p.hidden = true; }
+  } else if (on) {
+    if (p.hidden) { p.hidden = false; p.classList.remove("open"); void p.offsetWidth; }
+    p.classList.add("open");
+  } else {
+    p.classList.remove("open");
+    if (!p.hidden) {
+      refTimer = setTimeout(function () {
+        refTimer = null;
+        if (!p.classList.contains("open")) p.hidden = true;
+      }, 320);
+    }
+  }
+  p.setAttribute("aria-hidden", on ? "false" : "true");
+  if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+}
+function bindMotionExtras() {
+  try { document.addEventListener("touchstart", function () {}, { passive: true }); } catch (e) {}
+  let fine = false;
+  try { fine = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) { fine = false; }
+  if (!fine || !document.addEventListener) return;
+  document.addEventListener("pointermove", function (ev) {
+    const t = ev && ev.target;
+    let card = null;
+    try { card = t && t.closest ? t.closest(".resbody, .reqinner, .qgatebox") : null; } catch (e) { card = null; }
+    if (!card || !card.style || typeof card.getBoundingClientRect !== "function") return;
+    const r = card.getBoundingClientRect();
+    if (!r || !r.width) return;
+    card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+    card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+  }, { passive: true });
+}
+
 /* ================= 연도 · 문항 ================= */
 function renderNav() {
   const yr = $("yearRow");
+  const yrPrev = tabIndSnapshot(yr);
   yr.innerHTML = "";
+  const yrInd = document.createElement("span");
+  yrInd.className = "tab-ind y";
+  yrInd.setAttribute("aria-hidden", "true");
+  yr.appendChild(yrInd);
   YEARS.forEach((y) => {
     const b = document.createElement("button");
     b.className = "ytab";
@@ -2925,9 +3166,15 @@ function renderNav() {
     };
     yr.appendChild(b);
   });
+  tabIndPlace(yr, findSelectedTab(yr.querySelectorAll(".ytab")), yrPrev, "y");
 
   const qr = $("qRow");
+  const qrPrev = tabIndSnapshot(qr);
   qr.innerHTML = "";
+  const qInd = document.createElement("span");
+  qInd.className = "tab-ind q";
+  qInd.setAttribute("aria-hidden", "true");
+  qr.appendChild(qInd);
   QIDS().forEach((qid) => {
     const q = DATA[cur.y].q[qid];
     const b = document.createElement("button");
@@ -2947,6 +3194,7 @@ function renderNav() {
     };
     qr.appendChild(b);
   });
+  tabIndPlace(qr, findSelectedTab(qr.querySelectorAll(".qchip")), qrPrev, "q");
 }
 
 /* ================= 문제 · 문제 요구사항(기본 접힘) =================
@@ -3003,7 +3251,7 @@ function renderProblem() {
   html += `<div class="qtitle">${q.title}</div>
     <p class="qlead">${lead}</p>
     <button class="reqbtn" id="reqBtn" type="button" aria-expanded="${open ? "true" : "false"}" aria-controls="reqBox">${reqLabel(open)}</button>
-    <div class="reqbox" id="reqBox" ${open ? "" : "hidden"}>${reqHTML(q)}</div>
+    <div class="reqbox${open ? " open" : ""}" id="reqBox" ${open ? "" : "hidden"} aria-hidden="${open ? "false" : "true"}"><div class="reqinner"><div class="reqpad">${reqHTML(q)}</div></div></div>
     <div class="pdfline">
       <a href="${pdf}" target="_blank" rel="noopener noreferrer">${L("문제 원문 PDF", "Exam question PDF")} <span class="arw">↗</span></a>
       <a href="${sg}" target="_blank" rel="noopener noreferrer">${L("채점기준 PDF", "Scoring guidelines PDF")} <span class="arw">↗</span></a>
@@ -3015,8 +3263,9 @@ function renderProblem() {
   $("problemBody").innerHTML = html;
   $("reqBtn").onclick = () => {
     const box = $("reqBox"), btn = $("reqBtn");
-    const willOpen = box.hidden;
-    box.hidden = !willOpen;
+    const willOpen = !(box.classList && box.classList.contains("open"));
+    setReqOpen(willOpen);
+    box.setAttribute("aria-hidden", String(!willOpen));
     btn.setAttribute("aria-expanded", String(willOpen));
     btn.innerHTML = reqLabel(willOpen);
     sset("csa.reqOpen", willOpen ? `${cur.y}|${cur.q}` : "");
@@ -3309,23 +3558,9 @@ function toggleDrop(panelId, btnId) {
 $("dirBtn").onclick = () => toggleDrop("dirPanel", "dirBtn");
 
 /* ================= Reference: 화면 오른쪽 사이드 패널 ================= */
-function openRef() {
-  const p = $("refPanel");
-  if (!p) return;
-  p.hidden = false;
-  p.classList.add("open");
-  p.setAttribute("aria-hidden", "false");
-  $("refBtn").setAttribute("aria-expanded", "true");
-}
-function closeRef() {
-  const p = $("refPanel");
-  if (!p) return;
-  p.classList.remove("open");
-  p.hidden = true;
-  p.setAttribute("aria-hidden", "true");
-  $("refBtn").setAttribute("aria-expanded", "false");
-}
-function refOpen() { const p = $("refPanel"); return !!p && !p.hidden; }
+function openRef() { setRefOpen(true); }
+function closeRef() { setRefOpen(false); }
+function refOpen() { const p = $("refPanel"); return !!p && !p.hidden && p.classList && p.classList.contains("open"); }
 $("refBtn").onclick = () => { if (refOpen()) closeRef(); else openRef(); };
 $("refClose").onclick = closeRef;
 
@@ -3534,7 +3769,7 @@ function resultHTML(p) {
         <h2>${head}</h2>
         <div class="sub">${sub}${r.at ? `<br>${L(`${r.at} 채점`, `Graded ${r.at}`)}` : ""}</div>
       </div>
-      <div class="rsc"><b id="${p}Score">${total}</b><span>/${outOf}</span></div>
+      <div class="rsc" data-count="${total}"><b id="${p}Score">${total}</b><span>/${outOf}</span></div>
     </div>
     <div class="resbar"><i style="width:${pct}%"></i></div>
     ${scoreLine}
@@ -3547,6 +3782,7 @@ function renderResult() {
   if (!box) return;
   box.innerHTML = resultHTML("rb");
   tuneMarquees();
+  if (scoreCountArmed && isWideResult()) { scoreCountArmed = false; countUpScores(box); }
 }
 
 function renderSheetBody() {
@@ -3554,6 +3790,7 @@ function renderSheetBody() {
   if (!box) return;
   box.innerHTML = resultHTML("sh");
   tuneMarquees();
+  if (scoreCountArmed) { scoreCountArmed = false; countUpScores(box); }
 }
 
 function openSheet() {
@@ -3810,6 +4047,7 @@ function gradeNow() {
   const seq = ++rcptSeq;
   writeRcpt(y, { no: keepNo, temp: !!(prevRcpt && prevRcpt.temp), state: "pending", seq: seq, at: at });
 
+  scoreCountArmed = true;
   updateScoreUI();
   showResult();
   deliver(buildPayload(), seq);
@@ -3908,7 +4146,10 @@ $("langEn").onclick = () => setLang("en");
 renderAll();
 window.addEventListener("resize", syncBars);
 window.addEventListener("orientationchange", syncBars);
+window.addEventListener("resize", syncTabInd);
+window.addEventListener("orientationchange", syncTabInd);
 if (window.requestAnimationFrame) window.requestAnimationFrame(syncBars);
+bindMotionExtras();
 
 </script>
 </body>

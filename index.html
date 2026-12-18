@@ -178,6 +178,40 @@
     html{scroll-behavior:auto}
   }
 </style>
+<style>
+  /* ============================================================
+     마이크로 인터랙션 — 버튼 눌림(1) · PC 커서 조명(6)
+     ============================================================ */
+  .choice, .cta-btn, .topbar-link, .foot-links a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .choice, .cta-btn, .topbar-link {
+    transition: transform 140ms cubic-bezier(0.2,0.8,0.2,1), background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease, opacity .18s ease;
+  }
+  .choice { -webkit-user-select: none; user-select: none; }
+  .choice:active { transform: scale(0.985); }
+  .cta-btn:active, .topbar-link:active { transform: scale(0.96); }
+
+  /* 6번 · 은은한 마우스 조명 (PC 전용 · hover 가능한 기기에서만) */
+  @media (hover:hover) and (pointer:fine) {
+    .choice, .how, .cta { position: relative; }
+    .how, .cta { overflow: hidden; }
+    .choice::after, .how::after, .cta::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      opacity: 0; transition: opacity .25s ease;
+      background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(33,62,194,.10), rgba(33,62,194,0) 70%);
+    }
+    .cta::after { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(156,176,255,.20), rgba(156,176,255,0) 70%); }
+    .choice:hover::after, .how:hover::after, .cta:hover::after { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    .choice, .cta-btn, .topbar-link { transition: none !important; }
+    .choice:active, .cta-btn:active, .topbar-link:active { transform: none !important; }
+    .choice::after, .how::after, .cta::after { display: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -267,6 +301,26 @@
   </footer>
 
 </main>
+
+<script>
+/* 마이크로 인터랙션: iOS :active 빈 touchstart 리스너 + PC 커서 조명 */
+(function () {
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  var fine = false;
+  try { fine = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) { fine = false; }
+  if (!fine) return;
+  document.addEventListener("pointermove", function (ev) {
+    var t = ev && ev.target;
+    var card = null;
+    try { card = t && t.closest ? t.closest(".choice, .how, .cta") : null; } catch (e) { card = null; }
+    if (!card || !card.style) return;
+    var r = card.getBoundingClientRect();
+    if (!r || !r.width) return;
+    card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+    card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+  }, { passive: true });
+})();
+</script>
 
 </body>
 </html>
