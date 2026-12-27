@@ -282,7 +282,7 @@ footer{position:relative;z-index:10;max-width:1120px;margin:28px auto 0;padding:
   .ck .bx svg{transform:none}
 }
 </style>
-<footer>DIYCS · 사업자번호 102-23-09719 · 서울 강남구 강남대로156길 · 0507-1368-9700 · __EMAIL__</footer>
+<footer>DIYCS · 사업자번호 102-23-09719 · 서울 강남구 강남대로156길 · 0507-1368-9700 · diycs.angel@gmail.com</footer>
 <nav class="bottombar" id="bottombar" aria-label="하단"></nav>
 
 <script>
@@ -585,7 +585,7 @@ const NEWB = () => ({ country: null, countryEtc: '', stype: null, grade: null, t
 /* 요청 키(rid) — 같은 사람의 같은 답변이 두 줄로 쌓이지 않게 시트에서 찾는 표지. 접수번호는 시트가 순번으로 발급해요. */
 const newRid = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 10; i++) c += a[Math.floor(Math.random() * a.length)]; return c; };
 let S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' };
-const SRC = (() => { try { const q = new URLSearchParams(location.search); return (q.get('src') || q.get('utm_source') || '').slice(0, 40); } catch (e) { return ''; } })();
+const SRC = (() => { try { const q = new URLSearchParams(location.search); return String(q.get('src') || q.get('utm_source') || '').trim().slice(0, 40); } catch (e) { return ''; } })();
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.b) { S = Object.assign(S, x); S.b = Object.assign(NEWB(), x.b); if (!Array.isArray(S.b.offered)) S.b.offered = []; if (S.b.country === 'etc') { S.b.country = String(S.b.countryEtc || '').trim() || null; S.b.countryEtc = ''; } delete S.code; if (!S.rid) S.rid = newRid(); if (!('rcpt' in S)) S.rcpt = null; if (typeof S.sent !== 'string') S.sent = ''; } } catch (e) {}
 if (SRC) S.src = SRC;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -931,7 +931,7 @@ function deliver(url, payload, sig, seq, attempt, hadConfirmed) {
 }
 function hook() {
   $('bEdit').onclick = () => { ENTER_DIR = 'back'; S.step = 1; save(); render(); scrollTo(0, 0); };
-  $('bReset').onclick = () => { ENTER_DIR = 'back'; S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '' }; save(); render(); scrollTo(0, 0); };
+  $('bReset').onclick = () => { ENTER_DIR = 'back'; S = { step: 0, b: NEWB(), c: {}, rcpt: null, rid: newRid(), sent: '', src: SRC || S.src || '' }; save(); render(); scrollTo(0, 0); };
 }
 function bindFitCards(sc) {
   if (!sc || !sc.querySelectorAll) return;
