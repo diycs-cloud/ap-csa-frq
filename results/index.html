@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>실전 성과·후기 — AP 5점 인증 | DIYCS</title>
-<meta name="description" content="2024–2026 실제 College Board 성적표·학부모·학생 카톡 캡처·국제 대회·과학전람회 수상 증서로 확인하는 DIYCS. AP CSA · AP CSP · Calculus BC.">
+<title>실전 성과 — AP 5점 인증 · 대회 수상 | DIYCS</title>
+<meta name="description" content="다듬은 후기 대신 성적표와 카톡 원본 그대로. DIYCS의 AP 5점 인증과 국제 대회·과학전람회 기록.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://diycs-cloud.github.io/ap-csa-frq/results/">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="DIYCS">
 <meta property="og:url" content="https://diycs-cloud.github.io/ap-csa-frq/results/">
 <meta property="og:title" content="DIYCS 실전 성과 · AP 5점 인증">
-<meta property="og:description" content="실제 College Board 성적표·카톡 후기·국제 대회·과학전람회 수상 증서로 확인하는 DIYCS">
+<meta property="og:description" content="성적표와 카톡 원본 그대로 보여 드리는 DIYCS의 AP 5점 인증과 국제 대회·과학전람회 기록">
 <meta property="og:image" content="https://diycs-cloud.github.io/ap-csa-frq/results/og-results.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DIYCS 2024–2026 3년 연속 AP CS 5점 인증">
+<meta property="og:image:alt" content="DIYCS AP 5점 인증 · 대회 수상 기록">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DIYCS 실전 성과 · AP 5점 인증">
-<meta name="twitter:description" content="실제 College Board 성적표·카톡 후기·국제 대회·과학전람회 수상 증서로 확인하는 DIYCS">
+<meta name="twitter:description" content="성적표와 카톡 원본 그대로 보여 드리는 DIYCS의 AP 5점 인증과 국제 대회·과학전람회 기록">
 <meta name="twitter:image" content="https://diycs-cloud.github.io/ap-csa-frq/results/og-results.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
@@ -29,12 +29,11 @@
     --white:#fff; --paper:#f7f8fc; --ink:#1e1e1e; --ink-soft:#3a3f52;
     --navy:#101a4f; --navy2:#1b2c70; --blue:#213ec2; --blue-dark:#18309b;
     --sky:#eef1fe; --sky-line:#c9d3f8; --muted:#636b80; --line:#e2e7f4; --hair:#eef1f7;
-    --gold:#f2b705; --gold-bg:#fff5d1; --gold-ink:#7a5200; --gold-line:#efd88e;
-    --kakao:#fee500; --ok:#1d7a4f;
+    --kakao:#fee500;
     --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
     --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,"Courier New",monospace;
     --topbar:49px;
-    --max:1040px;
+    --max:960px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
@@ -53,15 +52,13 @@
 
   /* ---------- 상단 브랜드 바 ---------- */
   .topbar{position:sticky; top:0; z-index:45; background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px);}
-  .topbar-in{max-width:var(--max); margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:8px; height:46px}
+    backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px)}
+  .topbar-in{max-width:var(--max); margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:8px; height:46px}
   .topbar::after{content:""; display:block; height:3px;
     background-image:repeating-linear-gradient(90deg,#1e1e1e 0 14px,transparent 14px 20px,#213ec2 20px 34px,transparent 34px 40px,#8a8f99 40px 54px,transparent 54px 60px,#e2b33c 60px 74px,transparent 74px 80px)}
   .mark{display:inline-grid; place-items:center; flex:none; width:27px; height:27px; border-radius:8px;
     background:linear-gradient(155deg,#26398c 0%,#101a4f 100%); box-shadow:0 2px 6px -3px rgba(16,26,79,.6)}
   .mark img{width:19px; height:auto; display:block; margin:0 auto}
-  .mark.lg{display:grid; width:58px; height:58px; border-radius:17px; box-shadow:0 16px 30px -20px rgba(16,26,79,.9)}
-  .mark.lg img{width:40px}
   .brand{display:flex; align-items:center; gap:8px; text-decoration:none; min-width:0}
   .brand-name{font-weight:900; letter-spacing:.04em; font-size:15px; color:var(--navy); flex:none}
   .brand-sep{color:#c3c8d8; font-size:12px; flex:none}
@@ -72,147 +69,79 @@
 
   /* ---------- 페이지 공통 ---------- */
   .page{position:relative; max-width:var(--max); margin:0 auto; padding:0 16px 24px}
-  body::before{content:""; position:absolute; left:0; right:0; top:0; height:640px; z-index:-1; pointer-events:none;
+  body::before{content:""; position:absolute; left:0; right:0; top:0; height:520px; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(52% 60% at 50% 0%, rgba(120,148,255,.22) 0%, rgba(255,255,255,0) 72%),
-      radial-gradient(28% 40% at 12% 14%, rgba(255,214,102,.16) 0%, rgba(255,255,255,0) 70%)}
-
-  .eyebrow{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue)}
-  .kicker{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; letter-spacing:.01em; color:var(--blue);
-    background:var(--sky); border:1px solid var(--sky-line); border-radius:999px; padding:5px 12px; margin-bottom:13px}
+      radial-gradient(52% 60% at 50% 0%, rgba(120,148,255,.20) 0%, rgba(255,255,255,0) 72%),
+      radial-gradient(26% 40% at 8% 12%, rgba(255,214,102,.13) 0%, rgba(255,255,255,0) 70%)}
 
   /* ---------- 히어로 ---------- */
-  .hero{position:relative; padding:30px 0 16px; text-align:center}
-  .hero .mark.lg{margin:0 auto 14px}
-  .hero h1{margin:0 auto; max-width:780px; font-size:clamp(29px,8.4vw,46px); line-height:1.14; letter-spacing:-.045em; color:var(--navy); font-weight:900}
-  .hero h1 .h1-sub{display:block; margin-top:9px; font-size:clamp(17.5px,4.8vw,25px); line-height:1.3; font-weight:700; letter-spacing:-.035em; color:#2a3a78}
-  .hero .lede{margin:14px auto 0; max-width:500px; font-size:14px; line-height:1.65; color:#5a637c; letter-spacing:-.01em}
-  .hero .lede b{color:#33406e; font-weight:700}
+  .hero{padding:30px 0 4px}
+  .hero .eyebrow{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--blue)}
+  .hero .eyebrow::before{content:""; width:18px; height:2px; border-radius:2px; background:var(--blue)}
+  .hero h1{margin:12px 0 0; font-size:clamp(27px,7.2vw,44px); line-height:1.23; letter-spacing:-.045em; color:var(--navy); font-weight:900}
+  .hero h1 span{display:block; color:var(--blue)}
+  .hero .manifesto{margin:16px 0 0; max-width:580px; font-size:14.5px; line-height:1.82; letter-spacing:-.015em; color:#3d4867}
+  .hero .pills{display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 0; padding:0; list-style:none}
+  .hero .pills li{display:inline-flex; align-items:center; padding:6px 11px; border-radius:999px; background:var(--sky); border:1px solid var(--sky-line); font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:#1b2f88; white-space:nowrap}
 
-  .stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:580px; margin:20px auto 0; padding:0; list-style:none}
-  @media (min-width:840px){ .stats{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:760px} }
-  .stats li{background:rgba(255,255,255,.86); border:1px solid #dce3f6; border-radius:15px; padding:12px 5px 11px; box-shadow:0 14px 26px -24px rgba(16,26,79,.55)}
-  .stats b{display:block; font-size:clamp(16px,4.4vw,21px); font-weight:900; line-height:1.2; letter-spacing:-.035em; color:var(--navy); white-space:nowrap}
-  .stats span{display:block; margin-top:4px; font-size:clamp(10px,2.75vw,12px); font-weight:600; line-height:1.35; letter-spacing:-.02em; color:var(--muted)}
-  .stats .accent b{color:var(--blue)}
-
-  /* ---------- 필터 바 ---------- */
-  .filterbar{position:sticky; top:var(--topbar); z-index:40; margin:18px -16px 0; padding:0 16px;
-    background:rgba(255,255,255,.94); backdrop-filter:saturate(1.3) blur(10px); -webkit-backdrop-filter:saturate(1.3) blur(10px);
-    border-top:1px solid var(--hair); border-bottom:1px solid var(--hair)}
-  .filterbar-in{max-width:calc(var(--max) - 32px); margin:0 auto; padding:9px 0; display:flex; align-items:center; gap:7px; overflow-x:auto; scrollbar-width:none}
-  .filterbar-in::-webkit-scrollbar{display:none}
-  .tab{appearance:none; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:39px; padding:7px 13px;
-    border:1px solid #dfe4f2; border-radius:999px; background:#fff; color:#3c4863; font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
-    transition:background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease}
-  .tab:active{transform:scale(.96)}
-  .tab .n{font-family:var(--mono); font-size:11px; font-weight:700; padding:1px 6px; border-radius:999px; background:#f0f3fb; color:#4d5875}
-  .tab[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 8px 18px -12px rgba(16,26,79,.9)}
-  .tab[aria-pressed="true"] .n{background:rgba(255,255,255,.18); color:#fff}
-  .tab:focus-visible,.shot:focus-visible,.topbar-link:focus-visible,.btn:focus-visible,.dock-btn:focus-visible,.lb-btn:focus-visible,.prep-link:focus-visible,.hero-jump:focus-visible{outline:3px solid #7d92f2; outline-offset:2px}
+  /* ---------- 올라온 기록 안내 ---------- */
+  .note{margin:22px 0 0; padding:17px 18px 16px; border-radius:18px; background:var(--sky); border:1px solid #d6def8}
+  .note h2{margin:0 0 6px; font-size:17px; line-height:1.3; letter-spacing:-.035em; color:var(--navy); font-weight:900}
+  .note p{margin:0; font-size:13.5px; line-height:1.72; color:#44506f; letter-spacing:-.01em}
 
   /* ---------- 섹션 헤드 ---------- */
-  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:24px 0 13px}
-  .sec-head h2{margin:5px 0 0; font-size:clamp(20px,5.4vw,27px); line-height:1.25; letter-spacing:-.04em; color:var(--navy); font-weight:900}
-  .sec-head .sub{margin:5px 0 0; font-size:13px; color:var(--muted); line-height:1.5}
+  .sec{margin:36px 0 0}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:0 0 13px}
+  .sec-head h2{display:flex; align-items:baseline; gap:8px; margin:0; font-size:clamp(20px,5.4vw,26px); line-height:1.25; letter-spacing:-.04em; color:var(--navy); font-weight:900}
+  .sec-head .num{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); transform:translateY(-1px)}
+  .sec-head .sub{margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--muted); letter-spacing:-.01em}
+  .sec-head .count{flex:none; padding-bottom:2px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; color:#7a84a3}
 
-  /* ---------- 인증 카드 ---------- */
-  .grid{display:grid; gap:15px; align-items:start}
-  @keyframes cardIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
-  .card{position:relative; display:flex; flex-direction:column; overflow:hidden; background:#fff;
-    border:1px solid var(--line); border-radius:22px; padding:19px 15px 15px;
-    box-shadow:0 24px 50px -42px rgba(16,26,79,.6); animation:cardIn .32s ease both}
-  .card.hide{display:none}
-  .card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--blue) 0%,#6f84f0 60%,#b7c3fb 100%)}
-  .wm5{position:absolute; top:-14px; right:10px; font-size:98px; font-weight:900; line-height:1; letter-spacing:-.06em; color:rgba(33,62,194,.065); pointer-events:none; user-select:none}
-  .wm-star{color:rgba(242,183,5,.16); right:12px}
-  .badges{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:5px; align-items:center}
-  .b{display:inline-flex; align-items:center; gap:3px; padding:4px 9px; border-radius:8px; font-size:12px; font-weight:800; line-height:1.3; letter-spacing:-.01em; white-space:nowrap}
-  .b.year{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.04em; background:var(--navy); color:#fff}
-  .b.who{background:var(--sky); color:#1a2d8f; border:1px solid #ccd6f7}
-  .b.score{background:var(--gold-bg); color:var(--gold-ink); border:1px solid var(--gold-line)}
-  .b.score b{font-weight:900; font-size:13.5px; color:#a16a00; letter-spacing:0}
-  .quote{position:relative; z-index:1; margin:12px 0 13px; font-size:clamp(17.5px,4.5vw,20px); font-weight:700; line-height:1.5; letter-spacing:-.03em; color:#111c4a; text-wrap:balance}
-  .quote::before{content:"“"; color:var(--blue); font-weight:900; margin-right:1px}
-  .quote::after{content:"”"; color:var(--blue); font-weight:900; margin-left:1px}
-  .card-sub{position:relative; z-index:1; margin:-6px 0 13px; font-size:13px; font-weight:600; line-height:1.55; color:#5c6684; letter-spacing:-.01em}
-  .aside-note{position:relative; z-index:1; margin:0 0 13px; padding:10px 12px 10px 13px; border-radius:12px; background:#fffaf0; border:1px solid #f2e1b3; border-left:3px solid #efc24a}
-  .aside-note .k{display:block; margin-bottom:2px; font-size:11px; font-weight:800; letter-spacing:.02em; color:#96650a}
-  .aside-note p{margin:0; font-size:13.5px; font-weight:600; line-height:1.55; color:#56451c; letter-spacing:-.01em}
-  .shots{display:grid; gap:8px; margin-top:auto}
+  /* ---------- 갤러리 ---------- */
+  .gal{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 8px; align-items:start}
+  .fig{margin:0; min-width:0}
+  .tile{position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; overflow:hidden; border:1px solid #dfe5f5; border-radius:16px; background:#eef1fa; text-align:left;
+    box-shadow:0 14px 28px -26px rgba(16,26,79,.55);
+    transition:transform .15s ease, box-shadow .18s ease, border-color .16s ease}
+  .tile img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease}
+  .tile:hover{border-color:#aebcf0; box-shadow:0 18px 34px -26px rgba(16,26,79,.55)}
+  .tile:hover img{transform:scale(1.025)}
+  .tile:active{transform:scale(.988)}
+  .fig figcaption{margin-top:7px; padding-left:2px}
+  .pill{display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; background:var(--sky); border:1px solid var(--sky-line); color:#1b2f88; font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .cap{display:block; font-size:clamp(10px,2.95vw,12.5px); font-weight:800; line-height:1.35; letter-spacing:-.02em; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tile:focus-visible,.topbar-link:focus-visible,.btn:focus-visible,.dock-btn:focus-visible,.lb-btn:focus-visible,.prep-link:focus-visible{outline:3px solid #7d92f2; outline-offset:2px}
 
-  .shot{position:relative; display:block; width:100%; padding:0; overflow:hidden; border:1px solid #dbe1f1; border-radius:15px; background:#fff; text-align:left;
-    transition:border-color .16s ease, box-shadow .18s ease, transform .14s ease; box-shadow:0 10px 24px -24px rgba(16,26,79,.55)}
-  .shot:hover{border-color:#aebcf0; box-shadow:0 16px 30px -24px rgba(16,26,79,.55)}
-  .shot:active{transform:scale(.992)}
-  .shot-img{display:block; overflow:hidden; background:#f3f6fc}
-  .shot.chat .shot-img{max-height:335px}
-  .shot img{display:block; width:100%; height:auto}
-  .shot-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; border-top:1px solid var(--hair); background:#fff}
-  .shot-lab{font-size:11.5px; font-weight:700; color:#697089; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .shot-zoom{flex:none; font-size:11.5px; font-weight:800; color:var(--blue); white-space:nowrap}
+  /* ---------- DIYCS가 다른 이유 ---------- */
+  .why-grid{display:grid; gap:10px}
+  .why-card{display:flex; gap:12px; padding:17px 16px; border-radius:18px; background:#fff; border:1px solid #e0e6f6}
+  .why-ico{flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:linear-gradient(155deg,#26398c,#101a4f); color:#fff; box-shadow:0 10px 18px -14px rgba(16,26,79,.9)}
+  .why-ico svg{width:19px; height:19px}
+  .why-card h3{margin:0 0 5px; font-size:16.5px; line-height:1.3; letter-spacing:-.03em; color:var(--navy); font-weight:900}
+  .why-card p{margin:0; font-size:13.5px; line-height:1.66; color:#44506f; letter-spacing:-.01em}
 
-  /* ---------- 추가 인증 ---------- */
-  .extra{position:relative; display:grid; gap:14px; margin-top:16px; padding:18px 16px; border-radius:22px; background:linear-gradient(165deg,#f4f6fe 0%,#ffffff 70%); border:1px solid #dbe2f7; overflow:hidden}
-  .extra::after{content:"5"; position:absolute; right:-6px; bottom:-42px; font-size:170px; font-weight:900; line-height:1; letter-spacing:-.06em; color:rgba(33,62,194,.05); pointer-events:none}
-  .extra-txt{position:relative; z-index:1; align-self:center}
-  .extra h2{margin:9px 0 7px; font-size:clamp(19px,5vw,24px); line-height:1.25; letter-spacing:-.035em; color:var(--navy); font-weight:900}
-  .extra p{margin:0; max-width:460px; font-size:13.5px; line-height:1.6; color:#586181}
-  .extra .shot{position:relative; z-index:1; max-width:310px; width:100%; justify-self:center}
-  .extra .shot-img{background:#eef0f5}
+  /* ---------- 지도·준비 트랙 ---------- */
+  .tracks{margin:36px 0 0; padding:17px 16px 16px; border-radius:18px; background:var(--paper); border:1px solid var(--line)}
+  .tracks h2{display:flex; align-items:baseline; gap:8px; margin:0 0 11px; font-size:18px; line-height:1.3; letter-spacing:-.035em; color:var(--navy); font-weight:900}
+  .track-list{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+  .track-list li{display:inline-flex; align-items:center; padding:6px 11px; border-radius:999px; background:#fff; border:1px solid #d6def5; font-size:12px; font-weight:800; letter-spacing:-.01em; color:#25376f; white-space:nowrap}
 
-  /* ---------- 2026 개정·신설 ---------- */
-  .prep-grid{display:grid; gap:12px}
-  .prep-card{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:18px 16px 16px; overflow:hidden}
-  .prep-ico{display:grid; place-items:center; width:40px; height:40px; margin-bottom:11px; border-radius:12px; background:linear-gradient(155deg,#26398c,#101a4f); color:#fff; box-shadow:0 10px 18px -14px rgba(16,26,79,.9)}
-  .prep-ico svg{width:21px; height:21px}
-  .prep-card .b.who{margin-bottom:8px}
-  .prep-card h3{margin:0 0 7px; font-size:18.5px; line-height:1.3; letter-spacing:-.035em; color:var(--navy); font-weight:900}
-  .prep-card p{margin:0; font-size:13.5px; line-height:1.62; color:#4d5670}
-  .prep-meta{display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 12px}
-  .prep-meta span{font-size:11.5px; font-weight:700; color:#31437e; background:#fff; border:1px solid #d9e0f5; border-radius:7px; padding:4px 8px}
-  .prep-link{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:var(--blue); text-decoration:none}
+  /* ---------- 최근 변화 대응 ---------- */
+  .prep-grid{display:grid; gap:10px}
+  .prep-card{padding:16px 16px 15px; border-radius:18px; background:#fff; border:1px solid #e0e6f6}
+  .prep-card h3{margin:0 0 5px; font-size:16.5px; line-height:1.3; letter-spacing:-.03em; color:var(--navy); font-weight:900}
+  .prep-card h3 .k{color:var(--blue)}
+  .prep-card p{margin:0 0 10px; font-size:13px; line-height:1.62; color:#4b5670; letter-spacing:-.01em}
+  .prep-link{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:var(--blue); text-decoration:none}
   .prep-link span{transition:transform .16s ease}
   .prep-link:hover span{transform:translateX(3px)}
 
-
-  /* ---------- 올라온 기록 안내 ---------- */
-  .notice{position:relative; margin:16px 0 0; padding:15px 16px 15px 19px; border-radius:18px; overflow:hidden;
-    background:linear-gradient(160deg,#f2f5ff 0%,#ffffff 78%); border:1px solid #d6dff7;
-    box-shadow:0 16px 32px -30px rgba(16,26,79,.55)}
-  .notice::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--blue),#6f84f0)}
-  .notice h2{margin:0 0 6px; font-size:17.5px; line-height:1.3; letter-spacing:-.035em; color:var(--navy); font-weight:900}
-  .notice p{margin:0; font-size:13px; line-height:1.62; color:#44506f; letter-spacing:-.01em}
-  .notice p + p{margin-top:9px; padding-top:9px; border-top:1px dashed #d5def5; font-weight:600; color:#31406f}
-
-  /* ---------- DIYCS가 다른 이유 ---------- */
-  .why{margin:26px 0 0}
-  .why-grid{display:grid; gap:11px}
-  .why-card{position:relative; overflow:hidden; padding:17px 16px 16px; border-radius:20px;
-    background:linear-gradient(160deg,#f4f7ff 0%,#ffffff 82%); border:1px solid #d8e0f7;
-    box-shadow:0 16px 32px -32px rgba(16,26,79,.5)}
-  .why-ico{display:grid; place-items:center; width:38px; height:38px; margin-bottom:11px; border-radius:12px;
-    background:linear-gradient(155deg,#26398c,#101a4f); color:#fff; box-shadow:0 10px 18px -14px rgba(16,26,79,.9)}
-  .why-ico svg{width:20px; height:20px}
-  .why-card h3{margin:0 0 6px; font-size:17px; line-height:1.3; letter-spacing:-.035em; color:var(--navy); font-weight:900}
-  .why-card p{margin:0; font-size:13.5px; line-height:1.62; color:#46506e; letter-spacing:-.01em}
-  .why-card p b{color:#1c2b6e; font-weight:800}
-
-  /* ---------- 지도·배출 트랙 ---------- */
-  .tracks{margin:26px 0 0; padding:18px 16px 16px; border-radius:20px; background:var(--paper); border:1px solid var(--line)}
-  .tracks-head{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
-  .tracks h2{margin:0; font-size:18.5px; letter-spacing:-.035em; color:var(--navy); font-weight:900}
-  .tracks p{margin:5px 0 12px; font-size:13px; line-height:1.55; color:var(--muted)}
-  .track-list{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
-  .track-list li{display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; background:#fff; border:1px solid #d6def5; font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:#25376f; white-space:nowrap}
-  .track-list li small{font-weight:800; font-size:10.5px; letter-spacing:0; color:var(--gold-ink); background:var(--gold-bg); border:1px solid var(--gold-line); border-radius:999px; padding:1px 6px}
-
   /* ---------- CTA ---------- */
-  .cta{position:relative; margin:26px 0 0; padding:24px 18px 20px; border-radius:24px; overflow:hidden; color:#fff;
+  .cta{position:relative; margin:34px 0 0; padding:24px 18px 20px; border-radius:22px; overflow:hidden; color:#fff;
     background:var(--navy); background-image:radial-gradient(120% 95% at 100% 0%, #2d43a6 0%, rgba(16,26,79,0) 62%), radial-gradient(70% 70% at 0% 100%, rgba(46,68,170,.55) 0%, rgba(16,26,79,0) 70%)}
   .cta-kicker{margin:0 0 6px; font-size:12.5px; font-weight:700; color:#c3cbf0; letter-spacing:-.01em}
   .cta-kicker b{color:#f4f88f; font-weight:800}
-  .cta h2{margin:0 0 8px; font-size:clamp(21px,5.8vw,29px); line-height:1.24; letter-spacing:-.04em; font-weight:900}
+  .cta h2{margin:0 0 8px; font-size:clamp(21px,5.8vw,28px); line-height:1.24; letter-spacing:-.04em; font-weight:900}
   .cta-p{margin:0 0 16px; max-width:520px; font-size:13.5px; line-height:1.62; color:#d3d9f5}
   .cta-btns{display:grid; gap:8px}
   .btn{display:flex; align-items:center; justify-content:center; gap:6px; min-height:50px; padding:0 16px; border-radius:13px; text-decoration:none; font-size:14.5px; font-weight:800; letter-spacing:-.015em; text-align:center; transition:transform .14s ease, filter .16s ease}
@@ -254,39 +183,30 @@
   .lb-close{width:40px; padding:0; font-size:17px; line-height:1}
   .lb-scroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 0 16px}
   .lb-img{display:block; margin:0 auto; width:100%; max-width:945px; height:auto; border-radius:10px; background:#fff; box-shadow:0 30px 70px -30px rgba(0,0,0,.85)}
-  .lb.actual .lb-img{width:945px; max-width:none; border-radius:0}
-  .lb-hint{flex:none; padding:6px 12px calc(9px + env(safe-area-inset-bottom)); text-align:center; font-size:11.5px; color:#8e9ac6; letter-spacing:-.01em}
+  .lb.actual .lb-img{width:auto; max-width:none; border-radius:0}
+  .lb-hint{flex:none; margin:0; padding:6px 12px calc(9px + env(safe-area-inset-bottom)); text-align:center; font-size:11.5px; color:#8e9ac6; letter-spacing:-.01em}
 
   /* ---------- 데스크톱 ---------- */
-  @media (min-width:840px){
-    .hero{padding:50px 0 24px}
-    .filterbar{margin:22px -24px 0; padding:0 24px}
-    .grid{grid-template-columns:1fr 1fr; gap:22px}
-    .card{padding:22px 20px 18px}
-    .shot.chat .shot-img{max-height:360px}
-    .sec-head{margin:38px 0 16px}
-    .extra{grid-template-columns:1.15fr .85fr; align-items:center; padding:26px 26px; gap:24px; margin-top:22px}
-    .extra .shot{justify-self:end; max-width:300px}
-    .prep-grid{grid-template-columns:1fr 1fr; gap:16px}
+  @media (min-width:760px){
+    .hero{padding:54px 0 6px}
+    .hero .manifesto{font-size:15.5px}
+    .note{margin-top:26px; padding:20px 22px 19px}
+    .sec{margin-top:46px}
+    .sec-head{margin-bottom:18px}
+    .gal{grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 16px}
     .why-grid{grid-template-columns:1fr 1fr; gap:14px}
-    .notice{padding:18px 20px 17px 23px}
-    .cta{margin:34px 0 0; padding:34px 30px 30px}
+    .prep-grid{grid-template-columns:1fr 1fr; gap:14px}
+    .tracks{padding:20px 20px 19px}
+    .cta{margin:40px 0 0; padding:34px 30px 30px}
     .cta-btns{grid-template-columns:auto auto; justify-content:start}
     .cta-btns .btn{min-width:230px}
     .dock{display:none}
     body{padding-bottom:0}
     .lb-cap{font-size:13.5px}
   }
-  @media (max-width:520px){
-    .filterbar-in{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; overflow:visible}
-    .tab{justify-content:center; padding:7px 3px; font-size:12px; gap:3px; min-height:38px}
-    .tab .n{font-size:10px; padding:1px 4px}
-  }
   @media (max-width:400px){
-    .brand-sub{display:none}
-    .brand-sep{display:none}
+    .brand-sub,.brand-sep{display:none}
     .dock-btn{font-size:13px}
-    .wm5{font-size:84px; top:-10px; right:6px}
   }
 </style>
 </head>
@@ -308,565 +228,224 @@
 <main class="page">
 
   <section class="hero">
-    <span class="mark lg"><img src="../assets/diycs-mark.png" alt="DIYCS"></span>
-    <span class="kicker">DIYCS · 100% 온라인 CS 전문</span>
-    <h1>CS만 판 결과,
-      <span class="h1-sub">실제 5점 인증과 국제 대회 수상으로 보여 드립니다</span>
-    </h1>
-    <p class="lede">다듬은 후기 대신, <b>성적표·카톡·수상 증서 원본</b>을 그대로 둡니다.<br>(실명·프사·링크 등 개인정보만 마스킹)</p>
-    <ul class="stats" aria-label="DIYCS 주요 사실">
-      <li class="accent"><b>2024–2026</b><span>연속 AP 5점 인증</span></li>
-      <li class="accent"><b>ISEF·금·은</b><span>국제 대회·과학전람회 수상</span></li>
-      <li><b>28개국+</b><span>전 세계 수강 지역</span></li>
-      <li><b>AP CS 전담</b><span>CSA · CSP · Cybersecurity</span></li>
+    <span class="eyebrow">DIYCS · 100% 온라인 CS 전문</span>
+    <h1>CS의 흐름을 함께 읽고,<span>결과로 증명합니다</span></h1>
+    <p class="manifesto">컴퓨터는 트렌드와 흐름이 계속 바뀝니다. DIYCS는 한 과목만 기계적으로 파는 대신, 아이와 함께 그 흐름을 읽으며 AP·대회·연구·프로젝트까지 다양한 방향을 열어 갑니다. 그러다 보니 그동안 광고보다 수업과 변화에 더 시간을 써 왔습니다.</p>
+    <ul class="pills" aria-label="DIYCS 주요 기록">
+      <li>AP CS 5점 다수</li>
+      <li>ISEF · IEEE · 금·은</li>
+      <li>28개국+ 수강</li>
     </ul>
   </section>
 
-  <div class="filterbar" role="navigation" aria-label="인증 과목 필터">
-    <div class="filterbar-in">
-      <button class="tab" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="n">18</span></button>
-      <button class="tab" type="button" data-filter="csa" data-label="AP CSA" aria-pressed="false">AP CSA <span class="n">6</span></button>
-      <button class="tab" type="button" data-filter="csp" data-label="AP CSP" aria-pressed="false">AP CSP <span class="n">1</span></button>
-      <button class="tab" type="button" data-filter="award" data-label="대회 수상" aria-pressed="false">대회 수상 <span class="n">9</span></button>
-    </div>
-  </div>
-  <p id="filter-status" class="visually-hidden" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
-
-  <!-- 올라온 기록 안내 -->
-  <aside class="notice" aria-labelledby="notice-h">
-    <h2 id="notice-h">올라온 기록은 일부입니다.</h2>
-    <p>그동안 홍보보다 수업에 집중하느라 성적표와 수상 기록을 따로 모아 두지 못했습니다. 더 많은 학생이 시행착오 없이 결과를 만들 수 있도록, 확인되는 대로 하나씩 정리해 공개하고 있습니다.</p>
-    <p>학생 보호와 비밀 유지를 위해 공개하지 않는, 학생과 함께 진행한 프로젝트·사회공헌·수상 기록도 많습니다.</p>
+  <aside class="note" aria-labelledby="note-h">
+    <h2 id="note-h">올라온 기록은 일부입니다.</h2>
+    <p>학생 보호와 비밀 유지를 위해 공개하지 않는, 학생과 함께 진행한 프로젝트·사회공헌·수상 기록도 많습니다. 정리되는 대로 하나씩 추가하고 있습니다.</p>
   </aside>
 
-  <section id="proof" aria-labelledby="proof-h">
-    <div class="sec-head">
+  <section class="sec" id="ap" aria-labelledby="ap-h">
+    <header class="sec-head">
       <div>
-        <span class="eyebrow">Verified · 2024–2026</span>
-        <h2 id="proof-h">실제 인증 모음</h2>
-        <p class="sub">카드를 누르면 성적표·카톡·대회 인증 원본을 크게 확인할 수 있어요.</p>
+        <h2 id="ap-h"><span class="num" aria-hidden="true">01</span>AP 5점 인증</h2>
+        <p class="sub">다듬은 후기 대신 성적표와 카톡 그대로. 누르면 크게 보입니다.</p>
       </div>
-    </div>
-
-    <div class="grid" id="grid">
-
-      <!-- 1. 베트남 어머님 2026 · AP CSA 5 -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">베트남 · 어머님</span>
-          <span class="b score">AP CSA <b>5</b></span>
-        </div>
-        <blockquote class="quote">다른 5점보다 컴싸 5점이 제일 기쁘네요~ 쉽지 않은 길이었는데 선생님 두분께 감사 말씀 전해요~</blockquote>
-        <div class="aside-note">
-          <span class="k">수업 중 어머님 말씀</span>
-          <p>문 열고 나오면서 비명 질렀어요! 꼭 5점 받게 해 달라고 선생님께 기도할 거래요.</p>
-        </div>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-vietnam-2026.webp"
-            data-cap="2026.07 · AP CSA 5점 · 어머님 카톡 원본"
-            aria-label="2026년 AP CSA 5점 어머님 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-vietnam-2026.webp" width="945" height="630" loading="lazy" decoding="async" alt="2026년 7월 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 2. CSP 학생 2026 · AP CSP 5 -->
-      <article class="card" data-subject="csp">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">학생 후기</span>
-          <span class="b score">AP CSP <b>5</b></span>
-        </div>
-        <blockquote class="quote">쌤 5점 나왔어요!!!! 완전 감사합니당! 다 쌤 덕이죠ㅎㅎ</blockquote>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/score-csp-2026.webp"
-            data-cap="2026 · AP Computer Science Principles 성적 카드 (Score 5)"
-            aria-label="AP Computer Science Principles 5점 성적 카드 크게 보기">
-            <span class="shot-img"><img src="assets/score-csp-2026.webp" width="454" height="222" loading="lazy" decoding="async" alt="AP Computer Science Principles 성적 카드. YOUR SCORE 5."></span>
-            <span class="shot-bar"><span class="shot-lab">성적표 원본 · AP CSP</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-csp-2026.webp"
-            data-cap="2026.07 · AP CSP 5점 · 학생 카톡 원본"
-            aria-label="2026년 AP CSP 5점 학생 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-csp-2026.webp" width="945" height="1570" loading="lazy" decoding="async" alt="2026년 7월 카카오톡 후기 캡처. 5점 성적 화면과 대화가 담겨 있고 이름·프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 3. CSA 학생 2026 (1) -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">학생 후기</span>
-          <span class="b score">AP CSA <b>5</b></span>
-        </div>
-        <blockquote class="quote">쌤 저 5점 받았고 이제 한국이에요!! 감사합니다ㅠㅠ 쌤 덕분이에요</blockquote>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-csa-2026-a.webp"
-            data-cap="2026.07 · AP CSA 5점 · 학생 카톡 원본 (5점 성적 화면 포함)"
-            aria-label="2026년 AP CSA 5점 학생 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-csa-2026-a.webp" width="945" height="1544" loading="lazy" decoding="async" alt="2026년 7월 카카오톡 후기 캡처. AP CSA 5점 성적 화면과 대화가 담겨 있고 이름·프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 5점 화면 포함</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 4. CSA 학생 2026 (2) -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">학생 후기</span>
-          <span class="b score">AP CSA <b>5</b></span>
-        </div>
-        <blockquote class="quote">5점 받았습니다. 감사합니다</blockquote>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-csa-2026-b.webp"
-            data-cap="2026.07 · AP CSA 5점 · 학생 카톡 원본"
-            aria-label="2026년 AP CSA 5점 학생 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-csa-2026-b.webp" width="945" height="1442" loading="lazy" decoding="async" alt="2026년 7월 카카오톡 후기 캡처. 5점 성적 화면과 대화가 담겨 있고 이름·프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 5. 슬로바키아 어머님 2026 -->
-      <article class="card" data-subject="other">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">슬로바키아 · 어머님</span>
-          <span class="b score">5점 인증</span>
-        </div>
-        <blockquote class="quote">5점 나왔어요. 감사합니다</blockquote>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-slovakia-2026.webp"
-            data-cap="2026.07 · 슬로바키아 어머님 카톡 원본"
-            aria-label="2026년 슬로바키아 어머님 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-slovakia-2026.webp" width="945" height="408" loading="lazy" decoding="async" alt="2026년 7월 카카오톡 후기 캡처. '5점 나왔어요', '방숨 나왔어요', '감사합니다' 메시지. 이름과 프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 6. 싱가폴 학생 2025 -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">싱가폴 · 학생</span>
-          <span class="b score">AP CSA <b>5</b></span>
-          <span class="b score">Calculus BC <b>5</b></span>
-        </div>
-        <blockquote class="quote">쌤 저 5점이래요. ㅎㅎ 쌤 덕분입니다</blockquote>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/score-singapore-2025.webp"
-            data-cap="2025 College Board 성적표 · Calculus BC 5 · Computer Science A 5"
-            aria-label="2025년 College Board 성적표 크게 보기">
-            <span class="shot-img"><img src="assets/score-singapore-2025.webp" width="1280" height="322" loading="lazy" decoding="async" alt="2025년 College Board 성적표 표. Calculus BC 5점, Computer Science A 5점."></span>
-            <span class="shot-bar"><span class="shot-lab">성적표 원본 · 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-singapore-2025.webp"
-            data-cap="2025.07 · 싱가폴 학생 카톡 원본"
-            aria-label="2025년 싱가폴 학생 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-singapore-2025.webp" width="945" height="1070" loading="lazy" decoding="async" alt="2025년 7월 카카오톡 후기 캡처. 5점 성적 화면과 '쌤 저 5점이래요' 대화. 이름과 프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2025.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 7. 학부모 후기 2025 -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">학부모 후기</span>
-          <span class="b score">AP CSA <b>5</b></span>
-          <span class="b score">Calculus BC <b>5</b></span>
-        </div>
-        <blockquote class="quote">컴싸 걱정 엄청했는데 5점 나와서 제일 좋아하네요</blockquote>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/score-calc-csa-2025.webp"
-            data-cap="2025 · AP Computer Science A 성적 카드 (Score 5)"
-            aria-label="2025년 AP Computer Science A 5점 성적 카드 크게 보기">
-            <span class="shot-img"><img src="assets/score-calc-csa-2025.webp" width="800" height="347" loading="lazy" decoding="async" alt="AP Computer Science A 성적 카드. YOUR SCORE 5."></span>
-            <span class="shot-bar"><span class="shot-lab">성적표 원본 · AP CSA</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-parent-2025.webp"
-            data-cap="2025.07 · 학부모 카톡 원본"
-            aria-label="2025년 학부모 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-parent-2025.webp" width="945" height="1423" loading="lazy" decoding="async" alt="2025년 7월 카카오톡 후기 캡처. AP CSA 5점 성적 화면과 '컴싸 걱정 엄청했는데 5점 나와서 제일 좋아하네요' 대화. 이름과 프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2025.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 8. KIS 학생 2024 -->
-      <article class="card" data-subject="csa">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2024</span>
-          <span class="b who">KIS · 학생</span>
-          <span class="b score">AP CSA <b>5</b></span>
-          <span class="b score">Physics C <b>5·5</b></span>
-        </div>
-        <blockquote class="quote">csa 5점 나왔습니다. 그동안 감사했습니다 선생님!</blockquote>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/score-kis-2024.webp"
-            data-cap="2024 SCORES · AP CSA 5 · AP Physics C: E&M 5 · Mechanics 5"
-            aria-label="2024년 AP 성적 3장(CSA, Physics C E&M, Mechanics) 크게 보기">
-            <span class="shot-img"><img src="assets/score-kis-2024.webp" width="432" height="610" loading="lazy" decoding="async" alt="2024 SCORES. AP Computer Science A 5점, AP Physics C: Electricity and Magnetism 5점, AP Physics C: Mechanics 5점."></span>
-            <span class="shot-bar"><span class="shot-lab">성적표 원본 · 2024 · 5점 3개</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-kis-2024.webp"
-            data-cap="2024 · KIS 학생 카톡 원본"
-            aria-label="2024년 KIS 학생 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-kis-2024.webp" width="945" height="262" loading="lazy" decoding="async" alt="카카오톡 후기 캡처. 'csa 5점 나왔습니다. 그동안 감사했습니다 선생님!' 대화."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2024</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 9. 대구 DIS 어머님 2024 -->
-      <article class="card" data-subject="other">
-        <span class="wm5" aria-hidden="true">5</span>
-        <div class="badges">
-          <span class="b year">2024</span>
-          <span class="b who">대구 DIS · 어머님</span>
-          <span class="b score">5점 인증</span>
-        </div>
-        <blockquote class="quote">5점 받았습니다. 감사드려요..^^ 덕분에 수월하게 마쳤습니다~~</blockquote>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-daegu-2024.webp"
-            data-cap="2024.07 · 대구 DIS 어머님 카톡 원본"
-            aria-label="2024년 대구 DIS 어머님 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-daegu-2024.webp" width="945" height="516" loading="lazy" decoding="async" alt="2024년 7월 8일 카카오톡 후기 캡처. 5점 감사 인사 대화. 이름과 프로필은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2024.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 10. 2026.10 대회 본선 합격 -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2026.10</span>
-          <span class="b who">대회 본선 합격</span>
-          <span class="b score">환경 데이터 프로젝트</span>
-        </div>
-        <blockquote class="quote">본선 합격했습니다! 미세먼지·이산화탄소·온도 등을 점수화한 프로젝트</blockquote>
-        <div class="shots">
-          <button class="shot chat" type="button"
-            data-full="assets/chat-contest-2026.webp"
-            data-cap="2026.10 · 대회 본선 합격 · 학생 카톡 원본"
-            aria-label="2026년 10월 대회 본선 합격 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-contest-2026.webp" width="945" height="1442" loading="lazy" decoding="async" alt="2026년 10월 10일 카카오톡 후기 캡처. '본선 합격했습니다!' 메시지와 선생님·학부모 대화. 이름·프로필·링크는 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.10</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 11. 2026 FOBISIA Code Breaking Challenge 금메달 -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2026</span>
-          <span class="b who">FOBISIA 금메달</span>
-          <span class="b score">Gold Medalist</span>
-        </div>
-        <blockquote class="quote">Code Breaking Challenge 2026 — Gold Medalist</blockquote>
-        <div class="aside-note">
-          <span class="k">선생님 축하 메시지</span>
-          <p>크 아무리 봐도 너무 대단하다 축하해</p>
-        </div>
-        <div class="shots">
-          <button class="shot medal" type="button"
-            data-full="assets/medal-fobisia-2026.webp"
-            data-cap="2026 FOBISIA Code Breaking Challenge — Gold Medalist 메달"
-            aria-label="FOBISIA Code Breaking Challenge 2026 금메달 사진 크게 보기">
-            <span class="shot-img"><img src="assets/medal-fobisia-2026.webp" width="656" height="755" loading="lazy" decoding="async" alt="CODE BREAKING CHALLENGE 2026 FOBISIA GOLD MEDALIST 금메달 사진."></span>
-            <span class="shot-bar"><span class="shot-lab">금메달 원본 · FOBISIA 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-fobisia-2026.webp"
-            data-cap="2026 · FOBISIA 금메달 소식 · 학생 카톡 원본"
-            aria-label="FOBISIA 금메달 소식 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-fobisia-2026.webp" width="945" height="1172" loading="lazy" decoding="async" alt="카카오톡 후기 캡처. 금메달 사진과 선생님의 축하 메시지. 이름과 프로필 사진은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 12. 2026 ISEF Finalist (본선 진출) -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2026.05</span>
-          <span class="b who">ISEF 본선</span>
-          <span class="b score">Finalist</span>
-        </div>
-        <blockquote class="quote">천 명 모였는데 제주 NLCS·민사고 같은 스펙 좋은 친구들이 많대요</blockquote>
-        <p class="card-sub">2026 ISEF 본선 진출 · Finalist Exhibit Hall 5 현장</p>
-        <div class="shots">
-          <button class="shot medal" type="button"
-            data-full="assets/photo-isef-2026.webp"
-            data-cap="2026 ISEF 본선 · Finalist Exhibit Hall 5 현장"
-            aria-label="2026 ISEF 본선장 사진 크게 보기">
-            <span class="shot-img"><img src="assets/photo-isef-2026.webp" width="655" height="850" loading="lazy" decoding="async" alt="2026 ISEF 본선장 입구의 FINALIST EXHIBIT HALL 5 배너와 ISEF 안내 부스 사진."></span>
-            <span class="shot-bar"><span class="shot-lab">본선 현장 사진 · 2026 ISEF</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot chat" type="button"
-            data-full="assets/chat-isef-2026.webp"
-            data-cap="2026.05.14 · 2026 ISEF 본선 · 학부모 카톡 원본"
-            aria-label="2026년 ISEF 본선 학부모 카카오톡 캡처 크게 보기">
-            <span class="shot-img"><img src="assets/chat-isef-2026.webp" width="945" height="1611" loading="lazy" decoding="async" alt="2026년 5월 14일 카카오톡 캡처. ISEF 본선장 사진과 '천 명 모였는데...' 학부모 메시지가 담겨 있고, 이름과 프로필 사진은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.05</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 13. 2026 미국 지역 과학전람회 전체 1위 · IEEE Technical Excellence Award -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2026.03</span>
-          <span class="b who">미국 지역 과학전람회</span>
-          <span class="b score">전체 1위 · IEEE Award</span>
-        </div>
-        <blockquote class="quote">80팀 중 전체 1등 했어요. 감사해요!</blockquote>
-        <p class="card-sub">2026 미국 지역 과학전람회 전체 1위 (80팀 중 1등) · IEEE Technical Excellence Award 동시 수상<br>산불 탐지 멀티모달 AI 연구 — ISEF 본선 진출 대회</p>
-        <div class="shots">
-          <button class="shot medal" type="button"
-            data-full="assets/medal-ieee-2026.webp"
-            data-cap="2026 미국 지역 과학전람회 전체 1위 · 금메달"
-            aria-label="2026 미국 지역 과학전람회 전체 1위 금메달 사진 크게 보기">
-            <span class="shot-img"><img src="assets/medal-ieee-2026.webp" width="532" height="510" loading="lazy" decoding="async" alt="미국 지역 과학전람회 전체 1위 금메달을 손에 들고 있는 사진."></span>
-            <span class="shot-bar"><span class="shot-lab">금메달 원본 · 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-          <button class="shot" type="button"
-            data-full="assets/cert-ieee-2026.webp"
-            data-cap="IEEE Technical Excellence Award · 수상 증서와 축하 편지 원본"
-            aria-label="IEEE Technical Excellence Award 수상 증서와 IEEE 편지 크게 보기">
-            <span class="shot-img"><img src="assets/cert-ieee-2026.webp" width="645" height="322" loading="lazy" decoding="async" alt="IEEE Technical Excellence Award 수상 증서와 IEEE 축하 편지. 수상자 이름과 서명 등은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">IEEE 상장·편지 원본 · 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 14. WAICY 2025 Gold Award (Elementary) -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">WAICY 2025</span>
-          <span class="b score">Gold Award</span>
-        </div>
-        <blockquote class="quote">WAICY 2025 — Gold Award</blockquote>
-        <p class="card-sub">Elementary School Category · AI-Generated Video Track<br>Carnegie Mellon University Prof. David S. Touretzky 서명</p>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/cert-waicy-gold-2025.webp"
-            data-cap="WAICY 2025 · Gold Award · Elementary · AI-Generated Video Track"
-            aria-label="WAICY 2025 Gold Award 수상 증서 크게 보기">
-            <span class="shot-img"><img src="assets/cert-waicy-gold-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 GOLD AWARD 수상 증서. 수상자 이름은 지워져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 15. WAICY 2025 Silver Award (Elementary) -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">WAICY 2025</span>
-          <span class="b score">Silver Award</span>
-        </div>
-        <blockquote class="quote">WAICY 2025 — Silver Award</blockquote>
-        <p class="card-sub">Elementary School Category · AI-Generated Video Track</p>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/cert-waicy-silver-e-2025.webp"
-            data-cap="WAICY 2025 · Silver Award · Elementary · AI-Generated Video Track"
-            aria-label="WAICY 2025 Silver Award 초등부 수상 증서 크게 보기">
-            <span class="shot-img"><img src="assets/cert-waicy-silver-e-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 SILVER AWARD 수상 증서(Elementary). 수상자 이름은 지워져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 16. WAICY 2025 Silver Award (Middle School) -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">WAICY 2025</span>
-          <span class="b score">Silver Award</span>
-        </div>
-        <blockquote class="quote">WAICY 2025 — Silver Award</blockquote>
-        <p class="card-sub">Middle School Category · AI-Generated Video Track</p>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/cert-waicy-silver-m-2025.webp"
-            data-cap="WAICY 2025 · Silver Award · Middle School · AI-Generated Video Track"
-            aria-label="WAICY 2025 Silver Award 중등부 수상 증서 크게 보기">
-            <span class="shot-img"><img src="assets/cert-waicy-silver-m-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 SILVER AWARD 수상 증서(Middle School). 수상자 이름은 지워져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 17. WAICY 2025 4th Place Recognition (Elementary) -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">WAICY 2025</span>
-          <span class="b score">4th Place Recognition</span>
-        </div>
-        <blockquote class="quote">WAICY 2025 — 4th Place Recognition</blockquote>
-        <p class="card-sub">Elementary School Category · AI-Generated Video Track</p>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/cert-waicy-4th-2025.webp"
-            data-cap="WAICY 2025 · 4th Place Recognition · Elementary · AI-Generated Video Track"
-            aria-label="WAICY 2025 4th Place Recognition 수상 증서 크게 보기">
-            <span class="shot-img"><img src="assets/cert-waicy-4th-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 4TH PLACE RECOGNITION 수상 증서. 수상자 이름은 지워져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
-      <!-- 18. International Scratch Olympiad '25 — Best Social Project Award -->
-      <article class="card" data-subject="award">
-        <span class="wm5 wm-star" aria-hidden="true">★</span>
-        <div class="badges">
-          <span class="b year">2025</span>
-          <span class="b who">GEMA · Scratch Olympiad</span>
-          <span class="b score">Best Social Project</span>
-        </div>
-        <blockquote class="quote">International Scratch Olympiad '25 — Best Social Project Award</blockquote>
-        <p class="card-sub">GEMA Certificate of Achievement</p>
-        <div class="shots">
-          <button class="shot" type="button"
-            data-full="assets/cert-scratch-olympiad-2025.webp"
-            data-cap="International Scratch Olympiad '25 · Best Social Project Award (GEMA)"
-            aria-label="International Scratch Olympiad 2025 Best Social Project Award 수상 증서 크게 보기">
-            <span class="shot-img"><img src="assets/cert-scratch-olympiad-2025.webp" width="1206" height="1706" loading="lazy" decoding="async" alt="GEMA International Scratch Olympiad '25 Best Social Project Award 수상 증서. 수상자 이름과 소속은 가려져 있습니다."></span>
-            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · Scratch Olympiad '25</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-          </button>
-        </div>
-      </article>
-
+      <span class="count" aria-hidden="true">14</span>
+    </header>
+    <div class="gal">
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-vietnam-2026.webp" data-cap="AP CSA 5 · 카톡 원본" aria-label="AP CSA 5점 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-vietnam-2026.webp" alt="AP CSA 5점 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:10% 50%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-csa-2026-a.webp" data-cap="AP CSA 5 · 카톡 원본 (성적 화면 포함)" aria-label="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-csa-2026-a.webp" alt="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-csa-2026-b.webp" data-cap="AP CSA 5 · 카톡 원본 (성적 화면 포함)" aria-label="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-csa-2026-b.webp" alt="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 15%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/score-singapore-2025.webp" data-cap="AP CSA 5 · College Board 성적표" aria-label="College Board 성적표. Computer Science A 5점, Calculus BC 5점. 크게 보기">
+          <img src="assets/score-singapore-2025.webp" alt="College Board 성적표. Computer Science A 5점, Calculus BC 5점." loading="lazy" decoding="async" style="object-position:100% 50%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-singapore-2025.webp" data-cap="AP CSA 5 · 카톡 원본" aria-label="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-singapore-2025.webp" alt="AP CSA 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/score-calc-csa-2025.webp" data-cap="AP CSA 5 · 성적 카드" aria-label="AP Computer Science A 5점 성적 카드. 크게 보기">
+          <img src="assets/score-calc-csa-2025.webp" alt="AP Computer Science A 5점 성적 카드." loading="lazy" decoding="async" style="object-position:0% 50%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-parent-2025.webp" data-cap="AP CSA 5 · 학부모 카톡 원본" aria-label="AP CSA 5점 학부모 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-parent-2025.webp" alt="AP CSA 5점 학부모 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 8%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/score-kis-2024.webp" data-cap="AP CSA 5 · 성적표 3장" aria-label="AP Computer Science A 5점, AP Physics C 5점 성적표. 크게 보기">
+          <img src="assets/score-kis-2024.webp" alt="AP Computer Science A 5점, AP Physics C 5점 성적표." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-kis-2024.webp" data-cap="AP CSA 5 · 카톡 원본" aria-label="AP CSA 5점 학생 카카오톡 후기 캡처. 크게 보기">
+          <img src="assets/chat-kis-2024.webp" alt="AP CSA 5점 학생 카카오톡 후기 캡처." loading="lazy" decoding="async" style="object-position:20% 50%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/score-extra-csa.webp" data-cap="AP CSA 5 · 성적 카드" aria-label="AP Computer Science A 5점 성적 카드. 크게 보기">
+          <img src="assets/score-extra-csa.webp" alt="AP Computer Science A 5점 성적 카드." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="pill">AP CSA 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/score-csp-2026.webp" data-cap="AP CSP 5 · 성적 카드" aria-label="AP Computer Science Principles 5점 성적 카드. 크게 보기">
+          <img src="assets/score-csp-2026.webp" alt="AP Computer Science Principles 5점 성적 카드." loading="lazy" decoding="async" style="object-position:0% 50%">
+        </button>
+        <figcaption><span class="pill">AP CSP 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-csp-2026.webp" data-cap="AP CSP 5 · 카톡 원본 (성적 화면 포함)" aria-label="AP CSP 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-csp-2026.webp" alt="AP CSP 5점 성적 화면이 담긴 학생 카카오톡 후기 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 12%">
+        </button>
+        <figcaption><span class="pill">AP CSP 5</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-slovakia-2026.webp" data-cap="AP 5점 · 학부모 카톡 원본" aria-label="5점 합격을 알리는 학부모 카카오톡 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-slovakia-2026.webp" alt="5점 합격을 알리는 학부모 카카오톡 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:5% 50%">
+        </button>
+        <figcaption><span class="pill">AP 5점</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-daegu-2024.webp" data-cap="AP 5점 · 학부모 카톡 원본" aria-label="5점 합격을 알리는 학부모 카카오톡 캡처. 이름과 프로필 사진은 가려져 있습니다. 크게 보기">
+          <img src="assets/chat-daegu-2024.webp" alt="5점 합격을 알리는 학부모 카카오톡 캡처. 이름과 프로필 사진은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:8% 50%">
+        </button>
+        <figcaption><span class="pill">AP 5점</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- 추가 AP CSA 5점 성적 카드 -->
-  <section class="extra" aria-labelledby="extra-h">
-    <div class="extra-txt">
-      <span class="b score">추가 인증</span>
-      <h2 id="extra-h">AP CSA 5점 성적 카드</h2>
-      <p>개별 후기 카드와 별도로 공개하는 AP Computer Science A 5점 성적 화면입니다.</p>
+  <section class="sec" id="awards" aria-labelledby="awards-h">
+    <header class="sec-head">
+      <div>
+        <h2 id="awards-h"><span class="num" aria-hidden="true">02</span>대회 수상 · 연구</h2>
+        <p class="sub">국제 AI·코딩 대회 수상과 과학전람회 기록.</p>
+      </div>
+      <span class="count" aria-hidden="true">10</span>
+    </header>
+    <div class="gal">
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/photo-isef-2026.webp" data-cap="ISEF Finalist · 본선 현장" aria-label="ISEF Finalist 본선 현장 사진 크게 보기">
+          <img src="assets/photo-isef-2026.webp" alt="ISEF 본선장 입구의 FINALIST EXHIBIT HALL 5 배너 사진." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="cap">ISEF Finalist</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/medal-ieee-2026.webp" data-cap="미국 과학전람회 1위 · 금메달" aria-label="미국 과학전람회 전체 1위 금메달 사진 크게 보기">
+          <img src="assets/medal-ieee-2026.webp" alt="미국 지역 과학전람회 전체 1위 금메달을 손에 들고 있는 사진." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">미국 과학전람회 1위</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-ieee-2026.webp" data-cap="IEEE Technical Excellence Award · 상장" aria-label="IEEE Technical Excellence Award 수상 증서 크게 보기">
+          <img src="assets/cert-ieee-2026.webp" alt="IEEE Technical Excellence Award 수상 증서와 IEEE 축하 편지. 수상자 이름 등은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:100% 50%">
+        </button>
+        <figcaption><span class="cap">IEEE Technical Excellence</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/medal-fobisia-2026.webp" data-cap="FOBISIA 금메달" aria-label="FOBISIA 금메달 사진 크게 보기">
+          <img src="assets/medal-fobisia-2026.webp" alt="FOBISIA Code Breaking Challenge 금메달 사진." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">FOBISIA 금메달</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-waicy-gold-2025.webp" data-cap="WAICY Gold · 수상 증서" aria-label="WAICY Gold 수상 증서 크게 보기">
+          <img src="assets/cert-waicy-gold-2025.webp" alt="WAICY Gold Award 수상 증서. 수상자 이름은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">WAICY Gold</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-waicy-silver-e-2025.webp" data-cap="WAICY Silver · 수상 증서 (초등부)" aria-label="WAICY Silver 초등부 수상 증서 크게 보기">
+          <img src="assets/cert-waicy-silver-e-2025.webp" alt="WAICY Silver Award 초등부 수상 증서. 수상자 이름은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">WAICY Silver</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-waicy-silver-m-2025.webp" data-cap="WAICY Silver · 수상 증서 (중등부)" aria-label="WAICY Silver 중등부 수상 증서 크게 보기">
+          <img src="assets/cert-waicy-silver-m-2025.webp" alt="WAICY Silver Award 중등부 수상 증서. 수상자 이름은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">WAICY Silver</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-waicy-4th-2025.webp" data-cap="WAICY 4th Place · 수상 증서" aria-label="WAICY 4th Place 수상 증서 크게 보기">
+          <img src="assets/cert-waicy-4th-2025.webp" alt="WAICY 4th Place Recognition 수상 증서. 수상자 이름은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 50%">
+        </button>
+        <figcaption><span class="cap">WAICY 4th Place</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/chat-contest-2026.webp" data-cap="대회 본선 합격 · 카톡 원본" aria-label="대회 본선 합격 카카오톡 캡처 크게 보기">
+          <img src="assets/chat-contest-2026.webp" alt="대회 본선 합격 소식이 담긴 학생 카카오톡 캡처. 이름·프로필·링크는 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 8%">
+        </button>
+        <figcaption><span class="cap">대회 본선 합격</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="tile" type="button" data-full="assets/cert-scratch-olympiad-2025.webp" data-cap="Scratch Olympiad · Best Social Project Award" aria-label="Scratch Olympiad 수상 증서 크게 보기">
+          <img src="assets/cert-scratch-olympiad-2025.webp" alt="International Scratch Olympiad Best Social Project Award 수상 증서. 수상자 이름과 소속은 가려져 있습니다." loading="lazy" decoding="async" style="object-position:50% 0%">
+        </button>
+        <figcaption><span class="cap">Scratch Olympiad</span></figcaption>
+      </figure>
     </div>
-    <button class="shot" type="button"
-      data-full="assets/score-extra-csa.webp"
-      data-cap="추가 인증 · AP Computer Science A 성적 카드 (Score 5)"
-      aria-label="추가 AP Computer Science A 5점 성적 카드 크게 보기">
-      <span class="shot-img"><img src="assets/score-extra-csa.webp" width="592" height="792" loading="lazy" decoding="async" alt="AP Computer Science A 성적 카드. YOUR SCORE 5."></span>
-      <span class="shot-bar"><span class="shot-lab">성적표 원본 · AP CSA</span><span class="shot-zoom">크게 보기 ⤢</span></span>
-    </button>
   </section>
 
-  <!-- 2026 개정·신설 대응 -->
-  <section id="prep" aria-labelledby="prep-h">
-    <div class="sec-head">
+  <section class="sec" id="why" aria-labelledby="why-h">
+    <header class="sec-head">
       <div>
-        <span class="eyebrow">2026 개정 · 신설 대응</span>
-        <h2 id="prep-h">달라진 AP CS, 먼저 준비했습니다</h2>
-        <p class="sub">개정 유형과 첫 시행 과목을 수업·자료에 바로 반영합니다.</p>
+        <h2 id="why-h"><span class="num" aria-hidden="true">03</span>DIYCS가 다른 이유</h2>
       </div>
-    </div>
-    <div class="prep-grid">
-      <article class="prep-card">
-        <span class="prep-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
-        </span>
-        <span class="b who">AP CSA 개정</span>
-        <h3>File I/O 개정 반영</h3>
-        <p>2025-26학년도부터 AP CSA는 상속·다형성이 빠지고, File·Scanner로 파일을 읽는 File I/O가 새로 들어갔습니다. 기존 기출만 풀면 비는 파트를 개정 유형 그대로 연습합니다.</p>
-        <div class="prep-meta"><span>File · Scanner</span><span>개정 FRQ</span><span>2026 대비 세트</span></div>
-        <a class="prep-link" href="../2026/">2026 개정 FRQ 트레이너로 풀어보기 <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="prep-card">
-        <span class="prep-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
-        <span class="b who">AP Cybersecurity</span>
-        <h3>첫 해, 기출 없이 선제 대응</h3>
-        <p>2026-27학년도에 처음 개설된 AP Cybersecurity는 아직 기출이 없습니다. College Board가 공개한 공식 기준(CED)과 예시 문항부터 정리해 첫 시험부터 흔들리지 않게 준비합니다.</p>
-        <div class="prep-meta"><span>공식 CED</span><span>네트워크·기기·앱 보안</span><span>로그 분석</span></div>
-        <a class="prep-link" href="https://diycs-cloud.github.io/ap-csa-frq/finder/?src=results">내 아이에게 맞는 AP CS 과목 찾기 <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </section>
-
-  <!-- DIYCS가 다른 이유 -->
-  <section class="why" aria-labelledby="why-h">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Why DIYCS</span>
-        <h2 id="why-h">DIYCS가 다른 이유</h2>
-      </div>
-    </div>
+    </header>
     <div class="why-grid">
       <article class="why-card">
         <span class="why-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
         </span>
-        <h3>장소·시간 제약 없는 강사진</h3>
-        <p>장소와 시간에 구애받지 않기 때문에, 특정 지역에 묶이지 않고 <b>실력이 검증된 CS 선생님들만</b> 모실 수 있습니다.</p>
+        <div>
+          <h3>장소·시간 제약 없는 강사진</h3>
+          <p>온라인이기 때문에 특정 지역에 묶이지 않고, 실력이 검증된 CS 선생님들만 모실 수 있습니다.</p>
+        </div>
       </article>
       <article class="why-card">
         <span class="why-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/><path d="M17 9l3 3-3 3"/></svg>
         </span>
-        <h3>학생에게 맞추는 유연한 수업</h3>
-        <p>매년 정해진 시간표·시험 일정으로 찍어내지 않고, 아이의 학습 속도·목표·학교 상황에 맞춰 그때그때 유연하게 움직입니다.</p>
+        <div>
+          <h3>아이에게 맞추는 유연한 수업</h3>
+          <p>매년 정해진 시간표·커리큘럼으로 찍어내지 않고, 아이의 속도와 목표에 맞춰 그때그때 움직입니다.</p>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- 지도·배출 트랙 -->
   <section class="tracks" aria-labelledby="tracks-h">
-    <div class="tracks-head">
-      <span class="eyebrow">Programs</span>
-      <h2 id="tracks-h">지도 · 준비 트랙</h2>
-    </div>
-    <p>AP 수업부터 국제 대회·올림피아드·탐구 대회까지 이어서 지도하고 준비합니다.</p>
+    <h2 id="tracks-h"><span class="num" aria-hidden="true">04</span>지도 · 준비 트랙</h2>
     <ul class="track-list">
       <li>AP CSA</li>
       <li>AP CSP</li>
       <li>AP Cybersecurity</li>
-      <li>USACO <small>Bronze–Gold</small></li>
+      <li>USACO (Bronze–Gold)</li>
       <li>ACSL</li>
       <li>WAICY</li>
       <li>FOBISIA</li>
@@ -876,7 +455,26 @@
     </ul>
   </section>
 
-  <!-- CTA -->
+  <section class="sec" id="changes" aria-labelledby="changes-h">
+    <header class="sec-head">
+      <div>
+        <h2 id="changes-h"><span class="num" aria-hidden="true">05</span>최근 변화 대응</h2>
+      </div>
+    </header>
+    <div class="prep-grid">
+      <article class="prep-card">
+        <h3><span class="k">AP CSA</span> File I/O 개정 반영</h3>
+        <p>상속·다형성 대신 File·Scanner 파일 입출력이 새로 들어왔습니다. 개정 유형 그대로 연습합니다.</p>
+        <a class="prep-link" href="../2026/">개정 FRQ 트레이너로 풀어보기 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="prep-card">
+        <h3><span class="k">AP Cybersecurity</span> 첫 해 선제 대응</h3>
+        <p>기출 없이 시작하는 첫 시험, 공식 CED와 예시 문항부터 정리해 흔들리지 않게 준비합니다.</p>
+        <a class="prep-link" href="https://diycs-cloud.github.io/ap-csa-frq/finder/?src=results">내 아이에게 맞는 AP CS 과목 찾기 <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
   <section class="cta" aria-labelledby="cta-h">
     <p class="cta-kicker">1:1 무료 진단 · <b>AP CSA · CSP · Cybersecurity</b></p>
     <h2 id="cta-h">우리 아이 AP 과목, 무엇부터 시작할까요?</h2>
@@ -918,7 +516,7 @@
     <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="닫기">✕</button>
   </div>
   <div class="lb-scroll" id="lb-scroll">
-    <img class="lb-img" id="lb-img" src="" alt="">
+    <img class="lb-img" id="lb-img" alt="">
   </div>
   <p class="lb-hint">‘원본 크기’를 누르면 100%로 확대해서 작은 글씨까지 확인할 수 있어요.</p>
 </div>
@@ -927,36 +525,6 @@
 (function () {
   /* iOS :active */
   document.addEventListener('touchstart', function () {}, { passive: true });
-
-  /* ---------- 과목 필터 ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var status = document.getElementById('filter-status');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
-      var f = tab.getAttribute('data-filter');
-      var shown = 0;
-      cards.forEach(function (card) {
-        var subj = (card.getAttribute('data-subject') || '').split(' ');
-        var ok = (f === 'all') || subj.indexOf(f) !== -1;
-        card.classList.toggle('hide', !ok);
-        if (ok) {
-          shown++;
-          card.style.animation = 'none';
-          /* force reflow so the fade replays */
-          void card.offsetHeight;
-          card.style.animation = '';
-        }
-      });
-      if (status) status.textContent = (tab.getAttribute('data-label') || '') + ' ' + shown + '건 표시';
-      try {
-        var bar = document.querySelector('.filterbar');
-        var y = bar.getBoundingClientRect().top + window.pageYOffset - 49;
-        if (window.pageYOffset > y + 4) window.scrollTo({ top: y, behavior: 'smooth' });
-      } catch (e) {}
-    });
-  });
 
   /* ---------- 라이트박스 ---------- */
   var lb = document.getElementById('lightbox');
@@ -987,11 +555,11 @@
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
     setTimeout(function () {
-      if (!lb.classList.contains('open')) { lb.hidden = true; lbImg.src = ''; }
+      if (!lb.classList.contains('open')) { lb.hidden = true; lbImg.removeAttribute('src'); }
     }, 190);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.shot'), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (btn) {
     btn.addEventListener('click', function () {
       var img = btn.querySelector('img');
       openLb(btn.getAttribute('data-full'), btn.getAttribute('data-cap'), img ? img.alt : '');
@@ -1002,8 +570,7 @@
     var actual = lb.classList.toggle('actual');
     lbZoom.textContent = actual ? '화면에 맞추기' : '원본 크기';
     if (actual) {
-      var w = lbImg.naturalWidth || 945;
-      lbScroll.scrollLeft = Math.max(0, (w - lbScroll.clientWidth) / 2);
+      lbScroll.scrollLeft = Math.max(0, (lbImg.getBoundingClientRect().width - lbScroll.clientWidth) / 2);
       lbScroll.scrollTop = 0;
     } else {
       lbScroll.scrollLeft = 0;
