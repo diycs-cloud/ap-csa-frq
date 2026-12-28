@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>실전 성과·후기 — AP 5점 인증 | DIYCS</title>
-<meta name="description" content="2024–2026 실제 College Board 성적표와 학부모·학생 카톡 캡처로 확인하는 DIYCS AP CS 5점 인증. AP CSA · AP CSP · Calculus BC.">
+<meta name="description" content="2024–2026 실제 College Board 성적표·학부모·학생 카톡 캡처·국제 AI·코딩 대회 수상 증서로 확인하는 DIYCS. AP CSA · AP CSP · Calculus BC.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://diycs-cloud.github.io/ap-csa-frq/results/">
@@ -89,9 +89,10 @@
   .hero .lede{margin:14px auto 0; max-width:500px; font-size:14px; line-height:1.65; color:#5a637c; letter-spacing:-.01em}
   .hero .lede b{color:#33406e; font-weight:700}
 
-  .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:580px; margin:20px auto 0; padding:0; list-style:none}
+  .stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:580px; margin:20px auto 0; padding:0; list-style:none}
+  @media (min-width:840px){ .stats{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:760px} }
   .stats li{background:rgba(255,255,255,.86); border:1px solid #dce3f6; border-radius:15px; padding:12px 5px 11px; box-shadow:0 14px 26px -24px rgba(16,26,79,.55)}
-  .stats b{display:block; font-size:clamp(16px,4.5vw,22px); font-weight:900; line-height:1.2; letter-spacing:-.035em; color:var(--navy); white-space:nowrap}
+  .stats b{display:block; font-size:clamp(16px,4.4vw,21px); font-weight:900; line-height:1.2; letter-spacing:-.035em; color:var(--navy); white-space:nowrap}
   .stats span{display:block; margin-top:4px; font-size:clamp(10px,2.75vw,12px); font-weight:600; line-height:1.35; letter-spacing:-.02em; color:var(--muted)}
   .stats .accent b{color:var(--blue)}
 
@@ -124,6 +125,7 @@
   .card.hide{display:none}
   .card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--blue) 0%,#6f84f0 60%,#b7c3fb 100%)}
   .wm5{position:absolute; top:-14px; right:10px; font-size:98px; font-weight:900; line-height:1; letter-spacing:-.06em; color:rgba(33,62,194,.065); pointer-events:none; user-select:none}
+  .wm-star{color:rgba(242,183,5,.16); right:12px}
   .badges{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:5px; align-items:center}
   .b{display:inline-flex; align-items:center; gap:3px; padding:4px 9px; border-radius:8px; font-size:12px; font-weight:800; line-height:1.3; letter-spacing:-.01em; white-space:nowrap}
   .b.year{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.04em; background:var(--navy); color:#fff}
@@ -133,6 +135,7 @@
   .quote{position:relative; z-index:1; margin:12px 0 13px; font-size:clamp(17.5px,4.5vw,20px); font-weight:700; line-height:1.5; letter-spacing:-.03em; color:#111c4a; text-wrap:balance}
   .quote::before{content:"“"; color:var(--blue); font-weight:900; margin-right:1px}
   .quote::after{content:"”"; color:var(--blue); font-weight:900; margin-left:1px}
+  .card-sub{position:relative; z-index:1; margin:-6px 0 13px; font-size:13px; font-weight:600; line-height:1.55; color:#5c6684; letter-spacing:-.01em}
   .aside-note{position:relative; z-index:1; margin:0 0 13px; padding:10px 12px 10px 13px; border-radius:12px; background:#fffaf0; border:1px solid #f2e1b3; border-left:3px solid #efc24a}
   .aside-note .k{display:block; margin-bottom:2px; font-size:11px; font-weight:800; letter-spacing:.02em; color:#96650a}
   .aside-note p{margin:0; font-size:13.5px; font-weight:600; line-height:1.55; color:#56451c; letter-spacing:-.01em}
@@ -240,6 +243,11 @@
     body{padding-bottom:0}
     .lb-cap{font-size:13.5px}
   }
+  @media (max-width:520px){
+    .filterbar-in{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; overflow:visible}
+    .tab{justify-content:center; padding:7px 3px; font-size:12px; gap:3px; min-height:38px}
+    .tab .n{font-size:10px; padding:1px 4px}
+  }
   @media (max-width:400px){
     .brand-sub{display:none}
     .brand-sep{display:none}
@@ -269,11 +277,12 @@
     <span class="mark lg"><img src="../assets/diycs-mark.png" alt="DIYCS"></span>
     <span class="kicker">DIYCS · 100% 온라인 CS 전문</span>
     <h1>CS만 판 결과,
-      <span class="h1-sub">실제 5점 인증으로 보여 드립니다</span>
+      <span class="h1-sub">실제 5점 인증과 국제 대회 수상으로 보여 드립니다</span>
     </h1>
-    <p class="lede">다듬은 후기 대신, <b>성적표와 카톡 캡처 원본</b>을 그대로 둡니다.<br>(실명·프사·링크 등 개인정보만 마스킹)</p>
+    <p class="lede">다듬은 후기 대신, <b>성적표·카톡·수상 증서 원본</b>을 그대로 둡니다.<br>(실명·프사·링크 등 개인정보만 마스킹)</p>
     <ul class="stats" aria-label="DIYCS 주요 사실">
-      <li class="accent"><b>2024–2026</b><span>3년 연속 5점 인증</span></li>
+      <li class="accent"><b>2024–2026</b><span>연속 AP 5점 인증</span></li>
+      <li class="accent"><b>금·은·4위</b><span>국제 AI·코딩 대회 수상</span></li>
       <li><b>28개국+</b><span>전 세계 수강 지역</span></li>
       <li><b>AP CS 전담</b><span>CSA · CSP · Cybersecurity</span></li>
     </ul>
@@ -281,9 +290,10 @@
 
   <div class="filterbar" role="navigation" aria-label="인증 과목 필터">
     <div class="filterbar-in">
-      <button class="tab" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="n">9</span></button>
+      <button class="tab" type="button" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="n">16</span></button>
       <button class="tab" type="button" data-filter="csa" data-label="AP CSA" aria-pressed="false">AP CSA <span class="n">6</span></button>
       <button class="tab" type="button" data-filter="csp" data-label="AP CSP" aria-pressed="false">AP CSP <span class="n">1</span></button>
+      <button class="tab" type="button" data-filter="award" data-label="대회 수상" aria-pressed="false">대회 수상 <span class="n">7</span></button>
     </div>
   </div>
   <p id="filter-status" class="visually-hidden" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
@@ -293,7 +303,7 @@
       <div>
         <span class="eyebrow">Verified · 2024–2026</span>
         <h2 id="proof-h">실제 인증 모음</h2>
-        <p class="sub">카드를 누르면 성적표·카톡 원본을 크게 확인할 수 있어요.</p>
+        <p class="sub">카드를 누르면 성적표·카톡·대회 인증 원본을 크게 확인할 수 있어요.</p>
       </div>
     </div>
 
@@ -510,6 +520,162 @@
             aria-label="2024년 대구 DIS 어머님 카카오톡 캡처 크게 보기">
             <span class="shot-img"><img src="assets/chat-daegu-2024.webp" width="945" height="516" loading="lazy" decoding="async" alt="2024년 7월 8일 카카오톡 후기 캡처. 5점 감사 인사 대화. 이름과 프로필은 가려져 있습니다."></span>
             <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2024.07</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 10. 2026 FOBISIA Code Breaking Challenge 금메달 -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2026</span>
+          <span class="b who">FOBISIA 금메달</span>
+          <span class="b score">Gold Medalist</span>
+        </div>
+        <blockquote class="quote">Code Breaking Challenge 2026 — Gold Medalist</blockquote>
+        <div class="aside-note">
+          <span class="k">선생님 축하 메시지</span>
+          <p>크 아무리 봐도 너무 대단하다 축하해</p>
+        </div>
+        <div class="shots">
+          <button class="shot medal" type="button"
+            data-full="assets/medal-fobisia-2026.webp"
+            data-cap="2026 FOBISIA Code Breaking Challenge — Gold Medalist 메달"
+            aria-label="FOBISIA Code Breaking Challenge 2026 금메달 사진 크게 보기">
+            <span class="shot-img"><img src="assets/medal-fobisia-2026.webp" width="656" height="755" loading="lazy" decoding="async" alt="CODE BREAKING CHALLENGE 2026 FOBISIA GOLD MEDALIST 금메달 사진."></span>
+            <span class="shot-bar"><span class="shot-lab">금메달 원본 · FOBISIA 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+          <button class="shot chat" type="button"
+            data-full="assets/chat-fobisia-2026.webp"
+            data-cap="2026 · FOBISIA 금메달 소식 · 학생 카톡 원본"
+            aria-label="FOBISIA 금메달 소식 카카오톡 캡처 크게 보기">
+            <span class="shot-img"><img src="assets/chat-fobisia-2026.webp" width="945" height="1172" loading="lazy" decoding="async" alt="카카오톡 후기 캡처. 금메달 사진과 선생님의 축하 메시지. 이름과 프로필 사진은 가려져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 11. 2026.10 대회 본선 합격 -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2026.10</span>
+          <span class="b who">대회 본선 합격</span>
+          <span class="b score">환경 데이터 프로젝트</span>
+        </div>
+        <blockquote class="quote">본선 합격했습니다! 미세먼지·이산화탄소·온도 등을 점수화한 프로젝트</blockquote>
+        <div class="shots">
+          <button class="shot chat" type="button"
+            data-full="assets/chat-contest-2026.webp"
+            data-cap="2026.10 · 대회 본선 합격 · 학생 카톡 원본"
+            aria-label="2026년 10월 대회 본선 합격 카카오톡 캡처 크게 보기">
+            <span class="shot-img"><img src="assets/chat-contest-2026.webp" width="945" height="1442" loading="lazy" decoding="async" alt="2026년 10월 10일 카카오톡 후기 캡처. '본선 합격했습니다!' 메시지와 선생님·학부모 대화. 이름·프로필·링크는 가려져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">카톡 원본 · 2026.10</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 12. WAICY 2025 Gold Award (Elementary) -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2025</span>
+          <span class="b who">WAICY 2025</span>
+          <span class="b score">Gold Award</span>
+        </div>
+        <blockquote class="quote">WAICY 2025 — Gold Award</blockquote>
+        <p class="card-sub">Elementary School Category · AI-Generated Video Track<br>Carnegie Mellon University Prof. David S. Touretzky 서명</p>
+        <div class="shots">
+          <button class="shot" type="button"
+            data-full="assets/cert-waicy-gold-2025.webp"
+            data-cap="WAICY 2025 · Gold Award · Elementary · AI-Generated Video Track"
+            aria-label="WAICY 2025 Gold Award 수상 증서 크게 보기">
+            <span class="shot-img"><img src="assets/cert-waicy-gold-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 GOLD AWARD 수상 증서. 수상자 이름은 지워져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 13. WAICY 2025 Silver Award (Elementary) -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2025</span>
+          <span class="b who">WAICY 2025</span>
+          <span class="b score">Silver Award</span>
+        </div>
+        <blockquote class="quote">WAICY 2025 — Silver Award</blockquote>
+        <p class="card-sub">Elementary School Category · AI-Generated Video Track</p>
+        <div class="shots">
+          <button class="shot" type="button"
+            data-full="assets/cert-waicy-silver-e-2025.webp"
+            data-cap="WAICY 2025 · Silver Award · Elementary · AI-Generated Video Track"
+            aria-label="WAICY 2025 Silver Award 초등부 수상 증서 크게 보기">
+            <span class="shot-img"><img src="assets/cert-waicy-silver-e-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 SILVER AWARD 수상 증서(Elementary). 수상자 이름은 지워져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 14. WAICY 2025 Silver Award (Middle School) -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2025</span>
+          <span class="b who">WAICY 2025</span>
+          <span class="b score">Silver Award</span>
+        </div>
+        <blockquote class="quote">WAICY 2025 — Silver Award</blockquote>
+        <p class="card-sub">Middle School Category · AI-Generated Video Track</p>
+        <div class="shots">
+          <button class="shot" type="button"
+            data-full="assets/cert-waicy-silver-m-2025.webp"
+            data-cap="WAICY 2025 · Silver Award · Middle School · AI-Generated Video Track"
+            aria-label="WAICY 2025 Silver Award 중등부 수상 증서 크게 보기">
+            <span class="shot-img"><img src="assets/cert-waicy-silver-m-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 SILVER AWARD 수상 증서(Middle School). 수상자 이름은 지워져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 15. WAICY 2025 4th Place Recognition (Elementary) -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2025</span>
+          <span class="b who">WAICY 2025</span>
+          <span class="b score">4th Place Recognition</span>
+        </div>
+        <blockquote class="quote">WAICY 2025 — 4th Place Recognition</blockquote>
+        <p class="card-sub">Elementary School Category · AI-Generated Video Track</p>
+        <div class="shots">
+          <button class="shot" type="button"
+            data-full="assets/cert-waicy-4th-2025.webp"
+            data-cap="WAICY 2025 · 4th Place Recognition · Elementary · AI-Generated Video Track"
+            aria-label="WAICY 2025 4th Place Recognition 수상 증서 크게 보기">
+            <span class="shot-img"><img src="assets/cert-waicy-4th-2025.webp" width="1206" height="938" loading="lazy" decoding="async" alt="WAICY 2025 4TH PLACE RECOGNITION 수상 증서. 수상자 이름은 지워져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · WAICY 2025</span><span class="shot-zoom">크게 보기 ⤢</span></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 16. International Scratch Olympiad '25 — Best Social Project Award -->
+      <article class="card" data-subject="award">
+        <span class="wm5 wm-star" aria-hidden="true">★</span>
+        <div class="badges">
+          <span class="b year">2025</span>
+          <span class="b who">GEMA · Scratch Olympiad</span>
+          <span class="b score">Best Social Project</span>
+        </div>
+        <blockquote class="quote">International Scratch Olympiad '25 — Best Social Project Award</blockquote>
+        <p class="card-sub">GEMA Certificate of Achievement</p>
+        <div class="shots">
+          <button class="shot" type="button"
+            data-full="assets/cert-scratch-olympiad-2025.webp"
+            data-cap="International Scratch Olympiad '25 · Best Social Project Award (GEMA)"
+            aria-label="International Scratch Olympiad 2025 Best Social Project Award 수상 증서 크게 보기">
+            <span class="shot-img"><img src="assets/cert-scratch-olympiad-2025.webp" width="1206" height="1706" loading="lazy" decoding="async" alt="GEMA International Scratch Olympiad '25 Best Social Project Award 수상 증서. 수상자 이름과 소속은 가려져 있습니다."></span>
+            <span class="shot-bar"><span class="shot-lab">수상 증서 원본 · Scratch Olympiad '25</span><span class="shot-zoom">크게 보기 ⤢</span></span>
           </button>
         </div>
       </article>
