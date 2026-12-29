@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrayList 알고리즘: index가 바뀌는 특징 쓰기 / ArrayList algorithms that use shifting indexes</title>
+<meta name="description" content="add(0, d) · remove(i) · i-- · 이웃한 값 합치기 등 index가 바뀌는 ArrayList 알고리즘을 한 단계씩 보여 주는 AP CSA 인터랙티브 애니메이션. 코드 줄 강조·variable·출력까지 한 화면에서. 한국어·영어 전환 · 무료 · DIYCS.">
+<link rel="canonical" href="https://diycs-cloud.github.io/ap-csa-frq/arraylist/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2268.22%20166.68%2091.03%2091.03%22%3E%3Cpath%20fill%3D%22%23203e9a%22%20d%3D%22M%20138.203125%20201.695312%20L%20131.441406%20232.332031%20L%2097.25%20232.332031%20L%2097.25%20219.4375%20L%2090.851562%20212.511719%20L%2097.25%20206.566406%20L%2097.25%20194.058594%20L%20130.835938%20194.058594%20L%20130.835938%20182.941406%20L%2095.027344%20182.941406%20C%2090.121094%20182.941406%2086.128906%20186.929688%2086.128906%20191.835938%20L%2086.128906%20201.722656%20L%2075.160156%20211.914062%20L%2086.128906%20223.789062%20L%2086.128906%20234.554688%20C%2086.128906%20239.460938%2090.121094%20243.449219%2095.027344%20243.449219%20L%20140.378906%20243.449219%20L%20149.589844%20201.695312%20Z%20M%20138.203125%20201.695312%22/%3E%3Cpath%20fill%3D%22%23203e9a%22%20d%3D%22M%20152.320312%20188.496094%20C%20152.320312%20192.664062%20148.941406%20196.042969%20144.769531%20196.042969%20C%20140.601562%20196.042969%20137.222656%20192.664062%20137.222656%20188.496094%20C%20137.222656%20184.324219%20140.601562%20180.945312%20144.769531%20180.945312%20C%20148.941406%20180.945312%20152.320312%20184.324219%20152.320312%20188.496094%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1a56c4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIYCS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://diycs-cloud.github.io/ap-csa-frq/arraylist/">
+<meta property="og:title" content="ArrayList 알고리즘 시각화 · index가 바뀌는 특징 | DIYCS">
+<meta property="og:description" content="add(0, d)로 앞에 넣기, remove(i)로 지우며 옮기기, 이웃한 값 합치기까지 — index가 밀리고 당겨지는 순간을 한 칸씩 따라가는 무료 인터랙티브 애니메이션. 코드·변수·출력이 함께 움직여요.">
+<meta property="og:image" content="https://diycs-cloud.github.io/ap-csa-frq/arraylist/og-arraylist.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ArrayList 알고리즘 시각화 화면 — index가 바뀌는 순간을 보여 주는 셀과 코드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ArrayList 알고리즘 시각화 · index가 바뀌는 특징 | DIYCS">
+<meta name="twitter:description" content="add(0, d)로 앞에 넣기, remove(i)로 지우며 옮기기, 이웃한 값 합치기까지 — index가 밀리고 당겨지는 순간을 한 칸씩 따라가는 무료 인터랙티브 애니메이션. 코드·변수·출력이 함께 움직여요.">
+<meta name="twitter:image" content="https://diycs-cloud.github.io/ap-csa-frq/arraylist/og-arraylist.png">
+<meta name="claude:search" content="AP CSA ArrayList 알고리즘 수업용 애니메이션. 앞에 넣기 add(0, d)로 숫자 자리 순서(2017 FRQ Digits), 뒤에 붙이면 거꾸로 [7, 5, 1], 지우면서 옮기기 low.add(scores.remove(i)) i--(2021 ClubMembers), 이웃한 값 합치기 set + remove, 정렬된 자리에 끼워 넣기 add(i, x), 돌면서 10 앞에 0 넣고 i++로 건너뛰기. 한국어·영어 전환.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151c);--ink:light-dark(#15191f,#e9edf2);--sub:light-dark(#5b6470,#9aa5b1);--line:light-dark(#d5dae0,#2c3540);--panel:light-dark(#f4f6f8,#18202a);--g:#b9f5b0;--y:#fff27a;--k:light-dark(#d4d4d4,#3a424c);--b:#1a56c4;--bl:light-dark(#1a56c4,#6ea0ff);--red:#d93025;--bar:light-dark(#ffffff,#222b36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--b);color:#fff;padding:18px 20px 16px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:900}
+header p{margin:0;opacity:.9;font-size:15px}
+main{padding:18px 16px 40px}
+#msg b{background:var(--y);color:#15191f;padding:0 4px;border-radius:4px}
+#msg i{font-style:normal;color:var(--bl)}
+.stage{position:relative;height:clamp(260px,42vh,420px);border-bottom:2px solid var(--line);margin:0 0 66px}
+.zone{position:absolute;top:0;bottom:-62px;left:0;background:var(--bg);border-right:2px dashed var(--sub);transition:width .35s}
+.zone span{position:absolute;bottom:-2px;left:8px;font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
+.bar{position:absolute;bottom:0;transition:left .55s cubic-bezier(.5,0,.3,1),background .2s;background:var(--bar);border:2px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;display:flex;align-items:flex-start;justify-content:center}
+.bar .v{font:700 clamp(15px,2vw,22px) "JetBrains Mono",monospace;margin-top:4px;color:var(--ink)}
+.bar.k{background:var(--k)}.bar.g{background:var(--g)}.bar.y{background:var(--y)}
+.bar.g .v,.bar.y .v{color:#15191f}
+.bar.j{outline:4px solid var(--bl);outline-offset:3px}
+.ix{position:absolute;bottom:-26px;font:13px "JetBrains Mono",monospace;color:var(--sub);text-align:center}
+.tag{position:absolute;bottom:-56px;font:700 14px "JetBrains Mono",monospace;text-align:center;transition:left .3s}
+.tag.ti{color:#2e7d32}.tag.tj{color:var(--bl)}.tag.tm{color:#a07800}
+:root[data-theme=dark] .tag.tm{color:#ffe14d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.tm{color:#ffe14d}}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+button{cursor:pointer;font-weight:700}
+button.main{background:var(--b);border-color:var(--b);color:#fff;padding:0 22px}
+button:disabled{opacity:.4;cursor:default}
+input:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--bl);outline-offset:-3px}
+.grp button:hover:not(:disabled){background:color-mix(in srgb,var(--b) 12%,transparent)}
+.grp button.main:hover:not(:disabled){background:#1748a6}
+.topbar{position:sticky;top:0;z-index:5;margin:0 -16px 14px;padding:10px 16px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grp{display:flex;align-items:center;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.grp button,.grp select{border:0;border-radius:0;background:transparent;min-height:42px}
+.grp > * + *{border-left:2px solid var(--line)!important}
+.grp button.main{background:var(--b);color:#fff;padding:0 24px}
+.prog{margin-left:auto;font:700 14px "JetBrains Mono",monospace;color:var(--sub);white-space:nowrap}
+.pbar{height:5px;background:var(--line);border-radius:3px;margin:10px 0 0;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--b);width:0;transition:width .3s}
+#msg{font-weight:700;line-height:1.35;margin:10px 0 0;padding:0 0 12px;height:3.4em;overflow:hidden;display:flex;align-items:center;font-size:clamp(17px,2.2vw,22px)}
+#msg > span{display:block}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+pre,pre div,.vars table,.stack,.tag{font-feature-settings:"liga" 0,"calt" 0!important;font-variant-ligatures:none!important}pre{margin:0;background:var(--panel);border-radius:10px;padding:12px 0;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
+pre div{padding:0 14px;white-space:pre;border-left:5px solid transparent}
+pre div.on{background:var(--y);color:#15191f;border-left-color:var(--red);font-weight:700}
+.vars{background:var(--panel);border-radius:10px;padding:12px 16px}
+.vars h2,.set h2{font-size:15px;margin:0 0 8px;color:var(--sub)}
+.vars table{width:100%;border-collapse:collapse;font:15px "JetBrains Mono",monospace}
+.vars td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.vars td:last-child{text-align:right;font-weight:700;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:5px;background:var(--c)}
+.set{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.set h2{width:100%}
+.set input{flex:1 1 220px;font-family:"JetBrains Mono",monospace}
+#err{color:var(--red);font-size:14px;width:100%;min-height:1.2em;margin:0}
+@media (prefers-reduced-motion:reduce){.bar,.zone,.tag{transition:none}}
+.panel{background:var(--panel);border-radius:10px;padding:12px 16px}
+.panel h2{font-size:15px;margin:0 0 8px;color:var(--sub)}
+.rule{background:var(--y);color:#15191f;border-radius:10px;padding:10px 16px;font-weight:700;font-size:17px;margin:0 0 14px}
+
+header{padding:6px 20px}
+header div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+header h1{font-size:clamp(18px,1.8vw,24px);margin:0}
+header p{font-size:13px}
+main{max-width:1600px;padding:10px 16px 24px}
+.topbar{margin:0 -16px 12px;padding:8px 16px 0}
+.ctrl{gap:8px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.cat{border:2px solid var(--line);border-radius:12px;padding:6px 10px 8px;background:var(--panel)}
+.cat h3{margin:0 0 5px;font-size:15px;display:flex;align-items:center;gap:6px}
+.cat h3 .mk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:14px;flex:none}
+.cat.base h3 .mk{background:var(--b)}.cat.no h3 .mk{background:var(--red)}.cat.ok h3 .mk{background:#2e7d32}
+.cat.no{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.cat.ok{border-color:color-mix(in srgb,#2e7d32 45%,var(--line))}
+.cat div{display:flex;flex-wrap:wrap;gap:6px}
+.cat button{border-radius:999px;min-height:38px;font-size:14px;padding:0 12px;font-weight:700}
+.cat button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.cat.no button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.cat.ok button[aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.pick{display:none}
+.wm{position:fixed;top:55%;left:50%;width:min(46vw,560px);transform:translate(-50%,-50%);opacity:.07;z-index:4;pointer-events:none}
+:root[data-theme=dark] .wm{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wm{filter:invert(1)}}
+.grp button,.grp select{min-height:40px}
+#lang{margin:0 0 0 auto;max-width:none;align-self:center;border-color:rgba(255,255,255,.5);background:transparent}
+#lang button{min-height:30px;font-size:13px;color:#fff;padding:0 10px}
+#lang > * + *{border-left-color:rgba(255,255,255,.5)!important}
+#lang button[aria-pressed=true]{background:#fff;color:var(--b)}
+#lang button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.15)}
+.pbar{margin:8px 0 0}
+#msg{font-size:clamp(16px,1.6vw,21px);margin:6px 0 0;padding:0 0 8px;height:auto;overflow:visible;line-height:1.4}
+#msg em{font-style:normal;color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:10px}
+.rule{font-size:16px;padding:8px 14px;margin:0}
+#wrap{display:flex;flex-direction:column;gap:6px;padding:8px 14px}
+.track{position:relative;height:calc(312px - var(--dy,0px));margin:0 auto;width:100%}
+.cell,.ghost{position:absolute;display:flex;align-items:center;justify-content:center;height:64px;font-size:var(--cf,26px)!important;border:2px solid var(--ink);border-radius:var(--cr,20px);background:var(--bar);font:700 26px "JetBrains Mono",monospace;transition:left .5s cubic-bezier(.5,0,.3,1),top .5s cubic-bezier(.5,0,.3,1),opacity .3s,background .25s}
+.cell.chk{background:var(--g);color:#15191f;outline:4px solid var(--bl);outline-offset:3px;z-index:2}
+.cell.mv{background:var(--y);color:#15191f}
+.cell.new{background:#ffc9de;color:#15191f}
+.cell.skip{outline:4px dashed var(--red);outline-offset:3px}
+.cell.in{border-style:dashed;background:#ffc9de;color:#15191f;box-shadow:0 8px 16px -6px rgba(0,0,0,.35)}
+.cell.out{border:3px dashed var(--red);background:transparent;color:var(--red);opacity:.85}
+.cell.gone{opacity:0;pointer-events:none}
+.tg{position:absolute;top:calc(63px - var(--dy,0px));font:700 var(--tf,14px) "JetBrains Mono",monospace;color:var(--red);text-align:center;white-space:nowrap;transition:opacity .2s}
+.ix{position:absolute;top:calc(162px - var(--dy,0px));bottom:auto;font:700 16px "JetBrains Mono",monospace;color:var(--sub);text-align:center}
+.ix.dead{color:var(--red);text-decoration:line-through}
+.ix.hide{visibility:hidden}
+.ptr{position:absolute;top:calc(186px - var(--dy,0px));text-align:center;font:700 16px "JetBrains Mono",monospace;color:var(--bl);white-space:nowrap;transition:left .45s cubic-bezier(.5,0,.3,1);line-height:1.1}
+.ptr b{display:block;font-size:22px}
+.ptr.bad{color:var(--red)}
+.olab{position:absolute;top:calc(296px - var(--dy,0px));font:700 13px "Noto Sans KR",sans-serif;color:var(--red);text-align:center;white-space:nowrap}
+.legend{margin:0;justify-content:center;font-size:13px}
+.legend span::before{border-radius:6px}
+.legend .sk::before{border:3px dashed var(--red);background:transparent}
+.legend .ot::before{border:2px dashed var(--red);background:transparent}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.box h4{margin:0 0 4px;font-size:13px;color:var(--sub)}
+.ol{font:700 clamp(16px,1.5vw,19px)/1.4 "JetBrains Mono",monospace;font-variant-ligatures:none;min-height:4.2em;display:flex;flex-direction:column;justify-content:flex-end}
+.ol div{flex:none;min-height:1.4em;white-space:pre-wrap;word-break:break-all}
+.ol div.new{color:#2e7d32}
+.ol div.err{color:var(--red)}
+.ol .none{color:var(--sub);font-weight:400}
+.chkl{font:700 17px "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 12px;min-height:2.4em;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.chkl small{font:700 13px "Noto Sans KR",sans-serif;color:var(--sub)}
+.chkl .t{color:#2e7d32}.chkl .f{color:var(--red)}
+pre{font-size:15.5px;line-height:1.5;padding:8px 0}
+pre div{white-space:pre-wrap;padding-left:calc(14px + 4ch);text-indent:-4ch}
+pre div.on{font-weight:400}
+pre .pt{text-decoration:underline 3px var(--red);text-underline-offset:4px}
+pre .cm{color:var(--sub)}pre div.on .cm{color:#5b6470}
+.vrow{display:flex;flex-wrap:wrap;align-content:center;gap:6px 22px;font:15px "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--panel);border-radius:10px;padding:8px 14px}
+.vi{display:flex;gap:8px;align-items:baseline}.vi span{color:var(--sub)}.vi b{font-size:19px}
+@media(max-width:1000px){.layout{display:flex;flex-direction:column;gap:10px;align-items:stretch}#wrap,.side{display:contents}
+ .rule{order:1}.track{order:2}#chk{order:3}#code{order:4}#vars{order:5}.legend{order:6}.box{order:7}
+ .track{background:var(--panel);border-radius:10px}}
+@media(max-width:700px){.cats{display:none}.pick{display:flex;flex-direction:column;gap:4px;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--sub)}
+ .pick select{width:100%;min-height:46px;font-size:16px;font-weight:700;color:var(--ink);border-color:var(--b)}
+ header p{display:none}main{padding:8px 10px 20px}.topbar{margin:0 -10px 10px;padding:6px 10px 0}
+ .grp button,.grp select{min-height:40px;padding:0 10px;font-size:15px}#skip,#first{display:none}.grp:has(#skip){display:none}
+ .prog{font-size:12px}#msg{font-size:16px}
+ pre{font-size:13px}.chkl{font-size:15px}.vrow{font-size:14px;gap:4px 14px}.vi b{font-size:16px}.rule{font-size:14px}
+ .ol{font-size:15px}}
+@media(max-width:420px){#speed{display:none}.grp > #play{border-left:0}#msg{font-size:15px}.ctrl{gap:6px}.grp button{padding:0 9px}.prog{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.cell,.ptr{transition:none}}
+
+/* ArrayList algorithms */
+.cat h3 .mk{font-family:"JetBrains Mono",monospace;font-size:13px}
+.cat.f h3 .mk{background:#7a3fc4}.cat.r h3 .mk{background:var(--red)}.cat.a h3 .mk{background:#2e7d32}
+.cat.f{border-color:color-mix(in srgb,#7a3fc4 45%,var(--line))}.cat.r{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.cat.a{border-color:color-mix(in srgb,#2e7d32 45%,var(--line))}
+.cat.f button[aria-pressed=true]{background:#7a3fc4;border-color:#7a3fc4}
+.cat.r button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.cat.a button[aria-pressed=true]{background:#2e7d32;border-color:#2e7d32}
+.track{height:calc(var(--th,240px) - var(--dy,0px))}
+.rlab{position:absolute;font:700 14px "JetBrains Mono",monospace;color:var(--sub);white-space:nowrap}
+.rlab.bad{color:var(--red)}.rlab.good{color:#2e7d32}
+.sixx{position:absolute;font:700 14px "JetBrains Mono",monospace;color:var(--sub);text-align:center}
+#rule{display:flex;flex-direction:column;gap:4px}#rule .gl{font-size:18px;font-weight:900}#rule .io{font:700 16px "JetBrains Mono",monospace;font-variant-ligatures:none;background:rgba(255,255,255,.65);border-radius:6px;padding:2px 8px;align-self:flex-start;overflow-wrap:anywhere}#rule small{font-size:14px;font-weight:700;color:#5b4a00}
+.exam b{color:var(--ink)}
+.exs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--sub)}
+.exs button{min-height:38px;border-radius:999px;font:700 15px "JetBrains Mono",monospace;padding:0 14px}
+.exs button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+@media(min-width:701px){pre{font-size:14.5px;line-height:1.42}}
+.cell.used{opacity:.35}
+.legend .us::before{background:var(--bar);opacity:.35}
+.cats{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr)}
+@media(max-width:1200px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cat.h h3 .mk{background:#b26a00}.cat.h{border-color:color-mix(in srgb,#b26a00 45%,var(--line))}.cat.h button[aria-pressed=true]{background:#b26a00;border-color:#b26a00;color:#fff}
+.cell.set{background:#ffc9de;color:#15191f;outline:3px solid #c2185b;outline-offset:1px}
+@media(max-width:1000px){.exs{order:8}}
+@media(max-width:700px){.rlab{font-size:12px}#rule .gl{font-size:16px}#rule .io{font-size:14px}#rule small{font-size:13px}}
+
+
+/* ===== DIYCS branding (header tag + footer) — added, does not touch original rules ===== */
+.diycs-tag{display:inline-flex;align-items:center;gap:6px;margin-left:auto;align-self:center;padding:3px 11px 3px 4px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:.07em;line-height:1;white-space:nowrap;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.diycs-tag:hover{background:rgba(255,255,255,.24)}
+.diycs-tag:active{transform:scale(.96)}
+.diycs-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.diycs-tag .dm{display:grid;place-items:center;width:21px;height:21px;border-radius:6px;margin:0;background:linear-gradient(155deg,#2A3F9E 0%,#0B1330 100%);box-shadow:0 0 0 1px rgba(255,255,255,.22);flex:none}
+.diycs-tag .dm img{display:block;width:14px;height:auto}
+header #lang + .diycs-tag{margin-left:0}
+.diycs-foot{margin-top:8px;border-top:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.diycs-foot .df-in{max-width:1600px;margin:0 auto;padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.diycs-foot .df-line{margin:0;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:-.01em;line-height:1.4}
+.diycs-foot .df-line b{color:var(--ink);letter-spacing:.06em}
+.diycs-foot .df-line .dm{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;margin:0;background:linear-gradient(155deg,#2A3F9E 0%,#0B1330 100%);box-shadow:0 0 0 1px rgba(255,255,255,.14);flex:none}
+.diycs-foot .df-line .dm img{display:block;width:13px;height:auto}
+.diycs-foot .df-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.diycs-foot .df-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.diycs-foot .df-btn:hover{border-color:var(--sub)}
+.diycs-foot .df-btn:active{transform:scale(.97)}
+.diycs-foot .df-btn:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.diycs-foot .df-btn.p{border-color:var(--b);background:var(--b);color:#fff}
+.diycs-foot .df-btn.p:hover{border-color:#1748a6;background:#1748a6}
+.diycs-foot .df-btn.k{border-color:#fee500;background:#fee500;color:#191600}
+.diycs-foot .df-btn.k:hover{border-color:#f5dc00;background:#f5dc00}
+.diycs-foot .df-btn svg{width:16px;height:16px;flex:none}
+.diycs-foot .df-info{margin:0;font-size:11.5px;line-height:1.55;color:var(--sub);letter-spacing:-.01em;word-break:keep-all}
+
+/* ===== mobile (<=760px) fixes: release sticky topbar + #msg height clamp ===== */
+@media(max-width:760px){
+.topbar{position:static}
+#msg{height:auto;min-height:2.8em;overflow:visible}
+}
+</style>
+</head>
+<body>
+<header><div>
+<h1 id="h1"></h1>
+<p id="sub"></p>
+<div class="grp" id="lang" role="group" aria-label="language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div>
+<a class="diycs-tag" href="../" aria-label="DIYCS 홈으로"><span class="dm" aria-hidden="true"><img src="../assets/diycs-mark.png" alt=""></span><span>DIYCS</span></a>
+</div></header>
+<img class="wm" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdwAAAFKCAYAAAC3nO6rAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjFhNWYwOGQzLTIzOWQtNDZiYi1hYjI2LTdhNjc3YzY0MzI3MAAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoGtLcBOt3q5m9CzUmm7W6qAAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6YTUxNjJiOGEtNGUzYy00YWI4LWIxNDYtMTNhMTNjNzdjMzVjbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaGF+4AKmsnGVSxfdXqFAVUAAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIFqyOLnYdI3X4pWNCMkezGdxjrdeLZ1KmqP3zeR07C2IpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gDgwZeTp648ByKmHyW/0gqAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggvF0cD7PLwxswxVx1ksConQnUJDFTbT5ui3pKBR08StFkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYToxYTVmMDhkMy0yMzlkLTQ2YmItYWIyNi03YTY3N2M2NDMyNzAvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpmYWM4MjdiMC03YzU4LTRkOWQtOWRkMC01MjQ1MDZiYjBjODlyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWrI4udh0jdfilY0IyR7MZ3GOt14tnUqao/fN5HTsLYiiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIIAHprLecVIk4lgpLzzsKe0oa1H1xh9x1HME5yuO9M3zomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIFq94XDg2IiBGCmj096DcAQbtBxUMNXKpHjvpjcoBgxPdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="">
+<main>
+<div class="cats" id="tabs"></div>
+<label class="pick"><span id="pickT"></span><select id="pick"></select></label>
+<div class="topbar">
+<div class="ctrl">
+<div class="grp"><button id="first"></button><button id="prev"></button><button id="next" class="main"></button></div>
+<div class="grp"><button id="play"></button><select id="speed"></select></div>
+<div class="grp"><button id="skip"></button></div>
+<span class="prog" id="prog"></span>
+</div>
+<div class="pbar"><i id="pbar"></i></div>
+<p id="msg" aria-live="polite"></p>
+</div>
+<div class="layout">
+<div class="panel" id="wrap">
+<div class="track" id="track"></div>
+<div class="legend" id="legend"></div>
+<div class="box"><h4 id="outT"></h4><div class="ol" id="out"></div></div>
+</div>
+<div class="side">
+<div class="rule" id="rule"></div>
+<div class="chkl" id="chk"></div>
+<pre id="code"></pre>
+<div class="vrow" id="vars"></div>
+<div class="exs" id="exs"></div>
+</div>
+</div>
+</main>
+<footer class="diycs-foot">
+<div class="df-in">
+<p class="df-line"><span class="dm" aria-hidden="true"><img src="../assets/diycs-mark.png" alt=""></span><span><b>DIYCS</b> · 100% 온라인 AP · IB · 대회 CS 전문</span></p>
+<nav class="df-links" aria-label="DIYCS 바로가기">
+<a class="df-btn p" href="../finder/?src=arraylist">무료 과목 진단 <span aria-hidden="true">→</span></a>
+<a class="df-btn" href="../results/">실전 성과 보기</a>
+<a class="df-btn k" href="https://pf.kakao.com/_xoSMkxj" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.6 4.7 4.1 6.1-.2.8-.8 2.3-.9 2.7 0 .3.2.4.4.3.4-.2 2.7-1.8 3.4-2.3.7.1 1.4.2 2.2.2 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3z"/></svg>카카오톡 상담</a>
+</nav>
+<p class="df-info">DIYCS · 사업자번호 102-23-09719 · 서울 강남구 강남대로156길 · 0507-1368-9700 · diycs.angel@gmail.com</p>
+</div>
+</footer>
+<script>
+{
+let LANG=new URLSearchParams(location.search).get("lang")==="en"?"en":(document.documentElement.lang==="en"?"en":"ko");
+document.documentElement.lang=LANG;
+const tr=(ko,en)=>LANG==="en"?en:ko;
+const PAGE={"modes": ["back", "front", "both", "move", "merge", "sorted", "insert", "dup", "ends", "streak", "msort"], "ko": {"title": "ArrayList 알고리즘: index가 바뀌는 특징 쓰기", "h1": "ArrayList 알고리즘: 넣고 빼면 index가 바뀌는 특징 쓰기", "sub": "한 단계씩 따라가요. 다음 버튼이나 → 키로 넘겨요."}, "en": {"title": "ArrayList algorithms that use shifting indexes", "h1": "ArrayList algorithms: using the way indexes shift", "sub": "Step through one move at a time. Use Next or the → key."}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let mode,F,cur=0,timer=null,M,EX={sorted:10};
+
+const GOALS={"back": ["숫자를 한 자리씩 떼어 뒤에 붙이면?", "Split a number into digits and append them?", "157 → [7, 5, 1]", "157 → [7, 5, 1]", "% 10은 맨 뒷자리부터 나와서 순서가 거꾸로 돼요.", "% 10 gives the last digit first, so the order comes out reversed."], "front": ["숫자를 한 자리씩 떼어 앞에 넣기", "Split a number into digits, inserting at the front", "157 → [1, 5, 7]", "157 → [1, 5, 7]", "뒷자리부터 나온 숫자를 맨 앞에 넣으면 원래 순서가 돼요.", "Digits come out last-first; inserting each at the front restores the order."], "both": ["뒤에 붙이기와 앞에 넣기 비교", "Append vs. insert at the front", "157 → back [7, 5, 1] · front [1, 5, 7]", "157 → back [7, 5, 1] · front [1, 5, 7]", "", ""], "move": ["60 미만을 빼서 low로 옮기기", "Move every value under 60 into low", "[72, 45, 30, 88, 51, 90] → scores [72, 88, 90] · low [45, 30, 51]", "[72, 45, 30, 88, 51, 90] → scores [72, 88, 90] · low [45, 30, 51]", "빼면 뒤 값이 당겨지니 i--로 그 자리를 다시 봐요.", "Removing pulls the next value into the spot, so i-- checks that spot again."], "merge": ["옆 값과 같으면 둘을 더해 하나로", "If a value equals the next one, add the two into one", "[2, 2, 3, 3, 3, 1] → [4, 6, 3, 1]", "[2, 2, 3, 3, 3, 1] → [4, 6, 3, 1]", "같은 값이 3개면 앞의 두 개만 합쳐요: [3, 3, 3] → [6, 3]. 합친 값은 다시 합치지 않아요.", "Three in a row: only the first two merge, [3, 3, 3] → [6, 3]. A merged value is not merged again."], "sorted": ["정렬된 리스트에 x를 알맞은 자리에 넣기", "Put x in its place in a sorted list", "IO_SORTED", "IO_SORTED", "x가 가장 크면 i == size()가 되어 맨 뒤에 들어가요.", "If x is the largest, i == size() and it goes at the end."], "insert": ["10이 나올 때마다 그 앞에 0 넣기", "Put a 0 before every 10", "[3, 10, 7, 10] → [3, 0, 10, 7, 0, 10]", "[3, 10, 7, 10] → [3, 0, 10, 7, 0, 10]", "넣으면 10이 뒤로 밀려요. i++를 한 번 더 해야 같은 10을 다시 안 만나요.", "Inserting pushes the 10 back. One more i++ so you don't meet the same 10 again."], "dup": ["같은 값은 처음 하나만 남기고 지우기", "Keep the first of each value, remove repeats", "[4, 7, 4, 4, 2, 7] → [4, 7, 2]", "[4, 7, 4, 4, 2, 7] → [4, 7, 2]", "안쪽 j를 뒤에서부터 돌면 지워도 건너뛰는 값이 없어요.", "Run the inner j from the back so removing never skips a value."], "ends": ["맨 앞 + 맨 뒤, 둘째 + 끝에서 둘째, …", "First + last, second + second-to-last, …", "[3, 8, 1, 4, 6, 5] → [8, 14, 5]", "[3, 8, 1, 4, 6, 5] → [8, 14, 5]", "개수가 홀수면 가운데 값은 짝이 없어 빠져요: [1, 2, 3, 4, 5] → [6, 6].", "With an odd count the middle value has no partner: [1, 2, 3, 4, 5] → [6, 6]."], "streak": ["90보다 큰 값이 가장 길게 이어진 길이", "Length of the longest run of values above 90", "[91, 95, 88, 92, 93, 97, 85] → 3", "[91, 95, 88, 92, 93, 97, 85] → 3", "끊기면 count = 0. 최고 기록은 best에 따로 기억해요.", "When the run breaks, count = 0. The record is kept in best."], "msort": ["순서대로 있는 a와 b를 합쳐서, 순서대로 된 한 리스트로", "a and b are in order; combine them into one list in order", "a [1, 4, 9] + b [2, 3, 10] → [1, 2, 3, 4, 9, 10]", "a [1, 4, 9] + b [2, 3, 10] → [1, 2, 3, 4, 9, 10]", "아직 안 담은 첫 값끼리 비교해서 더 작은 값을 먼저 담아요. 한쪽이 먼저 끝나면 남은 쪽을 그대로 이어 담아요.", "Compare the first values not taken yet and take the smaller one. When one list runs out, add the rest of the other as it is."]};
+function MODES(){return{
+ back:{label:tr("뒤에 붙이면? add(d)","Append? add(d)"),
+  rule:tr("% 10은 맨 뒷자리부터 떼어 줘요. 그걸 뒤에 붙이면(add) 순서가 거꾸로 돼요: 157 → [7, 5, 1].","% 10 gives the last digit first. Appending with add(d) reverses the order: 157 → [7, 5, 1]."),
+  exam:tr("학생들이 가장 먼저 쓰는 코드예요. 2017 FRQ 1번 Digits (a)에서 이렇게 쓰면 틀려요.","The code students write first. On 2017 FRQ 1 Digits (a) this is wrong.")},
+ front:{label:tr("앞에 넣기 add(0, d)","Insert at front add(0, d)"),
+  rule:tr("add(0, d)로 맨 앞에 넣으면, 먼저 넣은 값이 한 칸씩 뒤로 밀려요 → 거꾸로 나온 숫자가 한 번 더 뒤집혀서 원래 순서 [1, 5, 7].","add(0, d) puts each digit at the front and pushes earlier ones back → the reversed digits flip again into the original order [1, 5, 7]."),
+  exam:tr("기출: 2017 FRQ 1번 Digits (a) 생성자","Exam: 2017 FRQ 1 Digits (a), the constructor")},
+ both:{label:tr("둘 나란히","Side by side"),
+  rule:tr("같은 숫자 d를 back에는 뒤에, front에는 앞에 넣어요. 뒤에 붙이면 거꾸로, 앞에 넣으면 원래 순서!","Each digit d goes to the end of back and to the front of front. Appending reverses; inserting at the front keeps the order!"),
+  exam:tr("기출: 2017 FRQ 1번 Digits (a)","Exam: 2017 FRQ 1 Digits (a)")},
+ move:{label:tr("지우면서 옮기기","Remove and move"),
+  rule:tr("remove(i)는 뺀 값을 돌려줘요 → low.add(scores.remove(i)) 한 줄로 옮겨요. 지운 자리로 뒤 값이 당겨지니까 i--로 그 자리를 다시 봐요.","remove(i) returns the removed value → low.add(scores.remove(i)) moves it in one line. The next value slides into the spot, so i-- checks that spot again."),
+  exam:tr("기출: 2021 FRQ 3번 ClubMembers (b), 2016 FRQ 2번 SystemLog (c). 지우기만: 2023 FRQ 3번 WeatherData (a)","Exam: 2021 FRQ 3 ClubMembers (b), 2016 FRQ 2 SystemLog (c). Remove only: 2023 FRQ 3 WeatherData (a)")},
+ merge:{label:tr("이웃한 값 합치기 (새 리스트)","Merge neighbors (new list)"),
+  rule:tr("가장 쉬운 방법: 지우지 말고 새 리스트 result에 담아요. 옆 값과 같으면 합을 담고 i += 2, 다르면 그 값을 담고 i++.","Easiest way: don't remove; build a new list. If the next value is equal, add the sum and i += 2; otherwise add the value and i++."),
+  exam:tr("FRQ 기출에 똑같은 문제는 없어요. 이웃 비교는 2017 FRQ 1번 (b), 2024 FRQ 3번 (a)","No identical FRQ. Comparing neighbors: 2017 FRQ 1 (b), 2024 FRQ 3 (a)")},
+ sorted:{label:tr("제자리에 끼워 넣기","Insert into sorted order"),
+  rule:tr("x보다 작은 값을 지나가며 들어갈 자리 i를 찾고 add(i, x). i < list.size()를 먼저 검사해야 x가 가장 클 때 오류가 안 나요.","Walk past values smaller than x to find spot i, then add(i, x). Check i < list.size() first so a largest x causes no error."),
+  exam:tr("FRQ 기출에 똑같은 문제는 없어요. 4.15 삽입 정렬과 같은 생각이에요.","No identical FRQ. Same idea as insertion sort (4.15).")},
+ insert:{label:tr("돌면서 넣기 (i++로 건너뛰기)","Insert while looping (skip with i++)"),
+  rule:tr("add(i, 0)으로 넣으면 보던 10이 i + 1로 밀려요. i++를 한 번 더 해서 그 10을 건너뛰어야 반복이 끝나요.","add(i, 0) pushes the 10 you were on to i + 1. One more i++ skips that 10, so the loop ends."),
+  exam:tr("FRQ 기출에 똑같은 문제는 없어요. i++가 없으면 끝나지 않는 모습은 ArrayList index 밀림 자료의 '앞에서부터 돌며 넣기'에서 볼 수 있어요.","No identical FRQ. Without the extra i++ the loop never ends (see 'Add going forward' in the index-shift page).")},
+ dup:{label:tr("중복 모두 지우기","Remove all duplicates"),
+  rule:tr("바깥 i는 앞에서부터, 안쪽 j는 뒤에서부터 i 앞까지. 뒤에서부터 지우면 당겨지는 값은 이미 본 값이라 j--를 따로 안 해도 돼요.","Outer i goes forward, inner j from the back down to i + 1. Values that slide after a removal were already checked, so no extra j--."),
+  exam:tr("FRQ 기출에 똑같은 문제는 없어요. 이중 반복 안에서 remove하는 연습이에요.","No identical FRQ. Practice for remove inside a nested loop.")},
+ ends:{label:tr("양 끝에서 짝짓기","Pair from both ends"),
+  rule:tr("lo는 맨 앞, hi는 맨 뒤. lo < hi인 동안 get(lo)와 get(hi)를 짝지어 더하고 lo++, hi--. 둘이 가운데에서 만나면 끝.","lo at the front, hi at the back. While lo < hi, add get(lo) + get(hi), then lo++, hi--. Stop when they meet in the middle."),
+  exam:tr("기출: 2025 FRQ 3번 Round (b)의 짝짓는 부분만 숫자로","Exam: just the pairing step of 2025 FRQ 3 Round (b), with numbers")},
+ streak:{label:tr("가장 긴 연속 구간","Longest run"),
+  rule:tr("조건이 맞으면 count++, 아니면 count = 0. count가 best보다 커질 때마다 best = count. (Math.max 대신 if)","If the condition holds, count++; otherwise count = 0. Whenever count beats best, best = count (an if, not Math.max)."),
+  exam:tr("기출: 2023 FRQ 3번 WeatherData longestHeatWave (b)","Exam: 2023 FRQ 3 WeatherData, longestHeatWave (b)")},
+ msort:{label:tr("정렬된 두 리스트 합치기","Merge two sorted lists"),
+  rule:tr("i는 a, j는 b. 더 작은 값을 담고 그쪽 index만 올려요. 한쪽이 끝나면 남은 쪽을 그대로 다 담아요.","i for a, j for b. Add the smaller value and move only that index. When one runs out, add the rest of the other."),
+  exam:tr("FRQ 기출에 똑같은 문제는 없어요. 4.17 병합 정렬의 합치기 단계예요.","No identical FRQ. It is the merge step of merge sort (4.17).")}
+};}
+const CATS=()=>[["f","0",tr("앞에 넣기","Insert at the front"),["back","front","both"]],["r","−",tr("빼거나 새로 담기","Remove or rebuild"),["move","merge"]],["a","+",tr("중간에 넣기","Insert in the middle"),["sorted","insert"]],["h","★",tr("더 어려운 유형","Harder patterns"),["dup","ends","streak","msort"]]];
+const adds=(name,a)=>a.map(v=>`${name}.add(${v});`);
+const decl=name=>`ArrayList<Integer> ${name} = new ArrayList<Integer>();`;
+const declS=name=>`ArrayList<String> ${name} = new ArrayList<String>();`;
+const ts=c=>"["+c.filter(x=>x).map(x=>x.v).join(", ")+"]";
+const cmpH=(s,r)=>`${s} → <span class="${r?"t":"f"}">${r}</span>`;
+
+/* frame: rows {m:[cells], s:[cells]}, cls {id:cls}, tags {id:text}, ghost {id,v,slot,k}, ptrs [{at,label,bad}],
+   lines [], part, chk, msg, vars [[k,v]], out [] */
+function Sim(){
+  const S={F:[],m:[],s:[],t:[],out:[],nid:0,vars:[]};
+  S.mk=v=>({id:S.nid++,v});
+  S.snap=o=>{S.F.push(Object.assign({cls:{},tags:{},ptrs:[]},o,{m:S.m.slice(),s:S.s.slice(),t:S.t.slice(),vars:(o.vars||S.vars).map(x=>x.slice()),out:S.out.map(x=>Object.assign({},x))}));
+    S.out.forEach(x=>x.c="");};
+  S.print=t=>S.out.push({t,c:"new"});
+  return S;
+}
+
+/* ---------- 앞에 넣기 ---------- */
+function framesDigits(kind){
+  const N=157,both=kind==="both",fr=kind==="front";
+  const code=both?["int num = 157;",decl("back"),decl("front"),"while (num > 0) {","    int d = num % 10;","    back.add(d);","    front.add(0, d);","    num = num / 10;","}","System.out.println(back);","System.out.println(front);"]
+    :["int num = 157;",decl("digits"),"while (num > 0) {","    int d = num % 10;",fr?"    digits.add(0, d);":"    digits.add(d);","    num = num / 10;","}","System.out.println(digits);"];
+  const L=both?{w:3,d:4,b:5,f:6,n:7,p1:9,p2:10}:{w:2,d:3,a:4,n:5,p1:7};
+  const S=Sim();let num=N,d="-";
+  const V=()=>both?[["num",num],["d",d],["back",ts(S.s)],["front",ts(S.m)]]:[["num",num],["d",d],["digits",ts(S.m)],["size()",S.m.length]];
+  S.vars=V();
+  S.snap({lines:[0],msg:tr("num = 157. 이 숫자를 한 자리씩 떼어 ArrayList에 넣을 거예요.","num = 157. We'll split it into digits and put them in an ArrayList.")});
+  S.snap({lines:both?[1,2]:[1],msg:both?tr("빈 리스트 두 개: back은 뒤에 붙이고, front는 앞에 넣어요.","Two empty lists: back appends, front inserts at the front."):tr("빈 ArrayList를 만들어요.","Make an empty ArrayList.")});
+  const order=[];
+  while(true){
+    const ok=num>0;
+    S.snap({lines:[L.w],chk:cmpH(`${num} &gt; 0`,ok),msg:ok?tr(`${num} > 0 → true, 안으로.`,`${num} > 0 → true, go inside.`):tr(`${num} > 0 → <em>false</em>, 반복 끝.`,`${num} > 0 → <em>false</em>, the loop ends.`)});
+    if(!ok)break;
+    d=num%10;S.vars=V();order.push(d);
+    S.snap({lines:[L.d],part:"num % 10",chk:`${num} % 10 → <span class="t">${d}</span>`,
+      msg:order.length===1?tr(`${num} % 10 = <b>${d}</b>. <em>맨 뒷자리</em>부터 나와요!`,`${num} % 10 = <b>${d}</b>. The <em>last digit</em> comes out first!`):tr(`${num} % 10 = <b>${d}</b>. 다음 뒷자리예요.`,`${num} % 10 = <b>${d}</b>. The next last digit.`)});
+    if(!fr||both){ // append to end
+      const c=S.mk(d);
+      if(both){S.s.push(c);S.vars=V();
+        S.snap({lines:[L.b],part:"back.add(d)",cls:{[c.id]:"new"},msg:tr(`back.add(${d}): back의 <b>맨 뒤</b>에 붙여요.`,`back.add(${d}): goes to the <b>end</b> of back.`)});}
+      else{S.m.push(c);S.vars=V();
+        S.snap({lines:[L.a],part:"digits.add(d)",cls:{[c.id]:"new"},msg:order.length===1?tr(`add(${d}): 맨 뒤에 붙여요. 지금은 칸이 하나뿐이라 괜찮아 보여요.`,`add(${d}): goes to the end. With one spot it looks fine.`):tr(`${d}를 <b>맨 뒤</b>에. 앞자리 숫자가 뒤로 가요.`,`add(${d}): goes to the <b>end</b>. But ${d} was a <em>front</em> digit of the number.`)});}
+    }
+    if(fr||both){ // insert at front
+      const c=S.mk(d),ln=both?L.f:L.a,nm=both?"front":"digits";
+      const g={id:c.id,v:d,slot:0,k:"in"};
+      if(S.m.length){
+        const tags={},cls={};S.m.forEach((x,k)=>{tags[x.id]=`[${k}]→[${k+1}]`;cls[x.id]="mv";});
+        S.snap({lines:[ln],part:`${nm}.add(0, d)`,ghost:g,msg:tr(`add(0, ${d}): 0번 자리, <b>맨 앞</b>에 넣고 싶어요.`,`add(0, ${d}): we want it at spot 0, the <b>front</b>.`)});
+        const keep=S.m.slice();S.m=[null,...keep];
+        S.snap({lines:[ln],part:`${nm}.add(0, d)`,ghost:g,tags,cls,msg:tr(`그래서 먼저 넣은 값이 모두 <b>한 칸씩 뒤로</b> 밀려요.`,`So every earlier value moves <b>one spot back</b>.`)});
+        S.m=[c,...keep];S.vars=V();cls[c.id]="new";
+        S.snap({lines:[ln],part:`${nm}.add(0, d)`,tags,cls,msg:tr(`빈 0번 자리에 ${d}가 들어가요. 나중에 뗀 숫자가 <b>앞</b>으로!`,`${d} goes into spot 0. The digit split later is now in <b>front</b>!`)});
+      }else{
+        S.m=[c];S.vars=V();
+        S.snap({lines:[ln],part:`${nm}.add(0, d)`,cls:{[c.id]:"new"},msg:tr(`add(0, ${d}): 비어 있으니 그냥 0번에 들어가요.`,`add(0, ${d}): the list is empty, so it goes to spot 0.`)});
+      }
+    }
+    const old=num;num=Math.floor(num/10);S.vars=V();
+    S.snap({lines:[L.n],part:"num / 10",chk:`${old} / 10 → <span class="t">${num}</span>`,msg:tr(`${old} / 10 = ${num}. 뒷자리 ${d}를 떼어 냈어요.`,`${old} / 10 = ${num}. The last digit ${d} is cut off.`)});
+  }
+  if(both){
+    S.print(ts(S.s));S.snap({lines:[L.p1],msg:tr(`back = <em>${ts(S.s)}</em>: 뒤에 붙였더니 거꾸로예요.`,`back = <em>${ts(S.s)}</em>: appending reversed it.`)});
+    S.print(ts(S.m));S.snap({lines:[L.p2],msg:tr(`front = <b>${ts(S.m)}</b>: 원래 순서!`,`front = <b>${ts(S.m)}</b>: same order as 157! The reversed digits were flipped back.`)});
+  }else{
+    S.print(ts(S.m));
+    S.snap({lines:[L.p1],msg:fr?tr(`<b>${ts(S.m)}</b>: 157과 같은 순서!`,`Result <b>${ts(S.m)}</b>: same order as 157! add(0, d) flipped the reversed digits back.`)
+      :tr(`<em>${ts(S.m)}</em>: 157이 거꾸로 됐어요!`,`Result <em>${ts(S.m)}</em>: 157 came out reversed! % 10 gives the last digit first, so appending reverses.`)});
+  }
+  return {code,F:S.F,side:both?"back":null,main:both?"front":null};
+}
+
+/* ---------- 지우면서 옮기기 ---------- */
+function framesMove(){
+  const vals=[72,45,30,88,51,90];
+  const code=[decl("scores"),...adds("scores",vals),decl("low"),"for (int i = 0; i < scores.size(); i++) {","    if (scores.get(i) < 60) {","        low.add(scores.remove(i));",tr("        i--;   // 그 자리 다시 보기","        i--;   // check this spot again"),"    }","}","System.out.println(scores);","System.out.println(low);"];
+  const B=vals.length+1,L={low:B,f:B+1,iff:B+2,mv:B+3,dec:B+4,p1:B+7,p2:B+8};
+  const S=Sim();let i=0;
+  const V=()=>[["scores",ts(S.m)],["low",ts(S.s)],["size()",S.m.length],["i",i]];
+  S.m=vals.map(S.mk);S.vars=[["scores",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("점수 6개를 넣었어요. 60점 미만을 <b>빼서</b> low로 옮길 거예요.","Six scores. We'll <b>take out</b> scores under 60 and move them to low.")});
+  S.vars=V();S.snap({lines:[L.low],msg:tr("옮겨 담을 빈 리스트 low.","An empty list low to move them into.")});
+  const pt=()=>[{at:Math.max(i,0),label:`i = ${i}`}];
+  for(let g=0;g<30;g++){
+    const n=S.m.length,ok=i<n;S.vars=V();
+    S.snap({lines:[L.f],ptrs:ok?pt():[],chk:cmpH(`${i} &lt; ${n}`,ok)+` <small>(size() = ${n})</small>`,msg:ok?tr(`${i} < ${n} → true, 안으로.`,`${i} < ${n} → true, go inside.`):tr(`${i} < ${n} → <em>false</em>, 반복 끝.`,`${i} < ${n} → <em>false</em>, the loop ends.`)});
+    if(!ok)break;
+    const c=S.m[i],hit=c.v<60;
+    S.snap({lines:[L.iff],part:"scores.get(i) < 60",ptrs:pt(),cls:{[c.id]:"chk"},chk:cmpH(`${c.v} &lt; 60`,hit),msg:hit?tr(`get(${i}) = <b>${c.v}</b> → 60 미만, 옮겨요!`,`get(${i}) = <b>${c.v}</b> → under 60, move it!`):tr(`get(${i}) = ${c.v} → 그대로 둬요.`,`get(${i}) = ${c.v} → keep it.`)});
+    if(hit){
+      const after=S.m.slice(i+1);S.m.splice(i,1);S.s.push(c);
+      const tags={},cls={[c.id]:"new"};after.forEach((x,k)=>{tags[x.id]=`[${i+1+k}]→[${i+k}]`;cls[x.id]="mv";});S.vars=V();
+      S.snap({lines:[L.mv],part:"scores.remove(i)",ptrs:pt(),tags,cls,msg:tr(`remove(${i})가 <b>${c.v}</b>을 빼서 <b>돌려주고</b>, low.add가 그 값을 받아요.`+(after.length?` 뒤 값은 한 칸씩 당겨져요: ${after[0].v}이 <em>[${i+1}] → [${i}]</em>.`:""),`remove(${i}) takes out <b>${c.v}</b> and <b>returns</b> it; low.add receives it.`+(after.length?` Later values slide left: ${after[0].v} goes <em>[${i+1}] → [${i}]</em>.`:""))});
+      i--;S.vars=V();
+      S.snap({lines:[L.dec],ptrs:pt(),tags,cls:{[c.id]:"new"},msg:tr(`i-- → i = ${i}. 곧 i++가 되면 다시 ${i+1}번, <b>당겨진 값</b>을 검사해요.`,`i-- → i = ${i}. After i++ we're back at ${i+1}, checking the <b>value that slid in</b>.`)});
+    }
+    i++;
+  }
+  S.print(ts(S.m));S.snap({lines:[L.p1],msg:tr(`scores = <b>${ts(S.m)}</b>: 60 이상만 남았어요.`,`scores = <b>${ts(S.m)}</b>: only 60 and up remain.`)});
+  S.print(ts(S.s));S.snap({lines:[L.p2],msg:tr(`low = <b>${ts(S.s)}</b>: 뺀 순서 그대로. 45 바로 뒤 30도 건너뛰지 않았어요.`,`low = <b>${ts(S.s)}</b>: in the original order. 30 right after 45 wasn't skipped.`)});
+  return {code,F:S.F,side:"low",main:"scores"};
+}
+
+/* ---------- 이웃한 값 합치기 (새 리스트에 담기) ---------- */
+function framesMerge(){
+  const vals=[2,2,3,3,3,1];
+  const code=[decl("list"),...adds("list",vals),decl("result"),"int i = 0;","while (i < list.size()) {","    int a = list.get(i);","    if (i + 1 < list.size() && list.get(i + 1) == a) {",tr("        result.add(a + a);   // 둘을 합쳐서","        result.add(a + a);   // the two, merged"),tr("        i += 2;   // 두 칸 건너가기","        i += 2;   // move two spots"),"    } else {","        result.add(a);","        i++;","    }","}","System.out.println(result);"];
+  const B=vals.length+1,L={r:B,i:B+1,w:B+2,a:B+3,iff:B+4,sum:B+5,i2:B+6,one:B+8,i1:B+9,p:B+12};
+  const S=Sim();let i="-",a="-";const used={};
+  const V=()=>[["list",ts(S.m)],["result",ts(S.s)],["i",i],["a",a]];
+  S.m=vals.map(S.mk);S.vars=[["list",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("옆 값과 같으면 둘을 더해서 <b>새 리스트</b>에 담아요.","If a value equals the next one, put their sum in a <b>new list</b>.")});
+  i=0;S.vars=V();
+  S.snap({lines:[L.r,L.i],msg:tr("빈 result, i = 0.","Empty result, i = 0.")});
+  const n=S.m.length;
+  for(let g=0;g<20;g++){
+    const ok=i<n;S.vars=V();
+    S.snap({lines:[L.w],ptrs:ok?[{at:i,label:"i"}]:[],cls:Object.assign({},used),chk:cmpH(`${i} &lt; ${n}`,ok),msg:ok?tr(`i = ${i}, 아직 남았어요.`,`i = ${i}, values left.`):tr(`다 봤어요.`,`All done.`)});
+    if(!ok)break;
+    const x=S.m[i],y=S.m[i+1];a=x.v;S.vars=V();
+    const has=i+1<n,hit=has&&y.v===a;
+    const cls=Object.assign({},used,{[x.id]:"chk"});if(has)cls[y.id]="chk";
+    S.snap({lines:[L.a,L.iff],ptrs:has?[{at:i,label:"i"},{at:i+1,label:"i + 1"}]:[{at:i,label:"i"}],cls,
+      chk:has?`${i+1} &lt; ${n} <span class="t">true</span> &amp;&amp; ${y.v} == ${a} → <span class="${hit?"t":"f"}">${hit}</span>`:`${i+1} &lt; ${n} → <span class="f">false</span> <small>${tr("(뒤는 검사 안 함)","(right side not checked)")}</small>`,
+      msg:hit?tr(`${a}, ${a} → <b>같아요</b>.`,`${a}, ${a} → <b>equal</b>.`):has?tr(`${a}, ${y.v} → 달라요.`,`${a}, ${y.v} → different.`):tr(`옆 값이 없어요.`,`No next value.`)});
+    if(hit){
+      const z=S.mk(a+a);S.s.push(z);used[x.id]="used";used[y.id]="used";S.vars=V();
+      S.snap({lines:[L.sum],part:"result.add(a + a)",ptrs:[{at:i,label:"i"},{at:i+1,label:"i + 1"}],cls:Object.assign({},used,{[z.id]:"new"}),msg:tr(`${a} + ${a} = <b>${a+a}</b> 담기.`,`${a} + ${a} = <b>${a+a}</b> added.`)});
+      i+=2;S.vars=V();
+      S.snap({lines:[L.i2],part:"i += 2",ptrs:i<n?[{at:i,label:"i"}]:[],cls:Object.assign({},used),msg:tr(`두 칸 건너가요 (i = ${i}).`,`Jump two spots (i = ${i}).`)});
+    }else{
+      const z=S.mk(a);S.s.push(z);used[x.id]="used";S.vars=V();
+      S.snap({lines:[L.one],part:"result.add(a)",ptrs:[{at:i,label:"i"}],cls:Object.assign({},used,{[z.id]:"new"}),msg:tr(`${a} 그대로 담기.`,`${a} copied.`)});
+      i++;S.vars=V();
+      S.snap({lines:[L.i1],part:"i++",ptrs:i<n?[{at:i,label:"i"}]:[],cls:Object.assign({},used),msg:tr(`한 칸 (i = ${i}).`,`One spot (i = ${i}).`)});
+    }
+  }
+  S.print(ts(S.s));
+  S.snap({lines:[L.p],cls:Object.assign({},used),msg:tr(`<b>${ts(S.s)}</b>. 세 번째 3은 짝이 없어서 그대로예요.`,`<b>${ts(S.s)}</b>. The third 3 has no partner, so it stays.`)});
+  return {code,F:S.F,main:"list",side:"result"};
+}
+
+/* ---------- 제자리에 끼워 넣기 ---------- */
+function framesSorted(){
+  const vals=[3,8,12,20],x=EX.sorted;
+  const code=[decl("list"),...adds("list",vals),`int x = ${x};`,"int i = 0;","while (i < list.size() && list.get(i) < x) {","    i++;","}","list.add(i, x);","System.out.println(list);"];
+  const B=vals.length+1,L={x:B,i:B+1,w:B+2,inc:B+3,add:B+5,p:B+6};
+  const S=Sim();let i="-";
+  const V=()=>[["list",ts(S.m)],["size()",S.m.length],["x",x],["i",i]];
+  S.m=vals.map(S.mk);S.vars=[["list",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("list는 작은 수부터 <b>정렬</b>돼 있어요.","list is <b>sorted</b> from smallest.")});
+  const nx=S.mk(x);
+  const gh=()=>({id:nx.id,v:x,slot:i,k:"in"});
+  S.vars=V();S.snap({lines:[L.x],msg:tr(`x = ${x}을 정렬이 깨지지 않게 넣을 거예요. 어디에 들어가야 할까요?`,`We'll add x = ${x} so the list stays sorted. Where does it go?`)});
+  i=0;S.vars=V();
+  S.snap({lines:[L.i],ghost:gh(),ptrs:[{at:0,label:"i = 0"}],msg:tr("i = 0부터 들어갈 자리를 찾아요. x는 i 칸 위에서 따라다녀요.","Search for the spot from i = 0. x hovers over spot i.")});
+  for(let g=0;g<20;g++){
+    const n=S.m.length,c1=i<n,c2=c1&&S.m[i].v<x;
+    const chk=c1?`${i} &lt; ${n} <span class="t">true</span> &amp;&amp; ${S.m[i].v} &lt; ${x} → <span class="${c2?"t":"f"}">${c2}</span>`
+      :`${i} &lt; ${n} → <span class="f">false</span> <small>${tr("(뒤는 검사 안 함)","(right side not checked)")}</small>`;
+    const cls=c1?{[S.m[i].id]:"chk"}:{};
+    S.snap({lines:[L.w],ghost:gh(),ptrs:[{at:i,label:`i = ${i}`}],cls,chk,
+      msg:c2?tr(`${S.m[i].v} < ${x} → x는 더 뒤로 가야 해요.`,`${S.m[i].v} < ${x} → x goes further back.`)
+        :c1?tr(`${S.m[i].v} < ${x}는 <em>false</em> → 여기! x는 ${S.m[i].v} 앞, ${i}번 자리예요.`,`${S.m[i].v} < ${x} is <em>false</em> → here! x goes before ${S.m[i].v}, at spot ${i}.`)
+        :tr(`i == size() → 맨 뒤가 자리예요. && 뒤는 검사 안 해서 오류 없음.`,`i == size() → <em>false</em>. x is larger than all. get(${i}) after && is never run, so no error.`)});
+    if(!c2)break;
+    i++;S.vars=V();
+    S.snap({lines:[L.inc],part:"i++",ghost:gh(),ptrs:[{at:i,label:`i = ${i}`}],msg:tr(`i++ → i = ${i}.`,`i++ → i = ${i}.`)});
+  }
+  const after=S.m.slice(i);
+  if(after.length){
+    const tags={},cls={};after.forEach((q,k)=>{tags[q.id]=`[${i+k}]→[${i+k+1}]`;cls[q.id]="mv";});
+    S.m=[...S.m.slice(0,i),null,...after];
+    S.snap({lines:[L.add],part:"list.add(i, x)",ghost:gh(),tags,cls,ptrs:[{at:i,label:`i = ${i}`}],msg:tr(`add(${i}, ${x}): ${i}번부터 뒤 값이 한 칸씩 밀려 자리가 생겨요.`,`add(${i}, ${x}): values from spot ${i} shift right to make room.`)});
+    S.m[i]=nx;cls[nx.id]="new";S.vars=V();
+    S.snap({lines:[L.add],part:"list.add(i, x)",tags,cls,msg:tr(`빈 ${i}번에 ${x}가 들어가요.`,`${x} goes into spot ${i}.`)});
+  }else{
+    S.m.push(nx);S.vars=V();
+    S.snap({lines:[L.add],part:"list.add(i, x)",cls:{[nx.id]:"new"},msg:tr(`add(${i}, ${x}): i == size()여도 괜찮아요. 맨 뒤에 붙어요.`,`add(${i}, ${x}): i == size() is allowed. It goes at the end.`)});
+  }
+  S.print(ts(S.m));
+  S.snap({lines:[L.p],msg:tr(`결과 <b>${ts(S.m)}</b>: 여전히 정렬돼 있어요. 아래에서 x를 바꿔 보세요.`,`Result <b>${ts(S.m)}</b>: still sorted. Try another x below.`)});
+  return {code,F:S.F};
+}
+
+/* ---------- 돌면서 넣기 ---------- */
+function framesInsert(){
+  const vals=[3,10,7,10];
+  const code=[decl("list"),...adds("list",vals),"for (int i = 0; i < list.size(); i++) {","    if (list.get(i) == 10) {",tr("        list.add(i, 0);   // 10 앞에 0","        list.add(i, 0);   // 0 before 10"),tr("        i++;   // 밀려난 10 건너뛰기","        i++;   // skip the pushed 10"),"    }","}","System.out.println(list);"];
+  const B=vals.length+1,L={f:B,iff:B+1,add:B+2,sk:B+3,p:B+6};
+  const S=Sim();let i=0;
+  const V=()=>[["list",ts(S.m)],["size()",S.m.length],["i",i]];
+  S.m=vals.map(S.mk);S.vars=[["list",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("10이 나올 때마다 그 <b>앞</b>에 0을 넣을 거예요.","Every time we see 10, put a 0 right <b>before</b> it.")});
+  const pt=()=>[{at:i,label:`i = ${i}`}];
+  for(let g=0;g<30;g++){
+    const n=S.m.length,ok=i<n;S.vars=V();
+    S.snap({lines:[L.f],ptrs:ok?pt():[],chk:cmpH(`${i} &lt; ${n}`,ok)+` <small>(size() = ${n})</small>`,msg:ok?tr(`${i} < ${n} → true.`,`${i} < ${n} → true.`):tr(`${i} < ${n} → <em>false</em>, 반복 끝.`,`${i} < ${n} → <em>false</em>, the loop ends.`)});
+    if(!ok)break;
+    const c=S.m[i],hit=c.v===10;
+    S.snap({lines:[L.iff],ptrs:pt(),cls:{[c.id]:"chk"},chk:cmpH(`${c.v} == 10`,hit),msg:hit?tr(`get(${i}) = 10 → 앞에 0을 넣어요.`,`get(${i}) = 10 → put a 0 before it.`):tr(`get(${i}) = ${c.v} → 그냥 넘어가요.`,`get(${i}) = ${c.v} → move on.`)});
+    if(hit){
+      const z=S.mk(0),after=S.m.slice(i);const tags={},cls={};after.forEach((q,k)=>{tags[q.id]=`[${i+k}]→[${i+k+1}]`;cls[q.id]="mv";});
+      const g0={id:z.id,v:0,slot:i,k:"in"};
+      S.m=[...S.m.slice(0,i),null,...after];
+      S.snap({lines:[L.add],part:"list.add(i, 0)",ghost:g0,ptrs:pt(),tags,cls,msg:tr(`add(${i}, 0): 보던 10이 <em>[${i}] → [${i+1}]</em>로 밀려요.`,`add(${i}, 0): the 10 we were on is pushed <em>[${i}] → [${i+1}]</em>.`)});
+      S.m[i]=z;cls[z.id]="new";S.vars=V();
+      S.snap({lines:[L.add],part:"list.add(i, 0)",ptrs:pt(),tags,cls,msg:tr(`0이 들어가고, 10은 한 칸 뒤로 밀렸어요.`,`0 is at spot ${i}. i now points to the <b>0</b>; the 10 is right after it.`)});
+      i++;S.vars=V();
+      S.snap({lines:[L.sk],part:"i++",ptrs:pt(),cls:{[z.id]:"new",[c.id]:"chk"},msg:tr(`i++ 한 번 더 → 밀려난 10 위로. 다음 i++로 <b>건너뛰어요</b>.`,`i++ inside the if → i = ${i}: on the pushed 10. The for loop's i++ will now <b>skip</b> it.`)});
+    }
+    i++;
+  }
+  S.print(ts(S.m));
+  S.snap({lines:[L.p],msg:tr(`<b>${ts(S.m)}</b>. 10마다 앞에 0이 하나씩.`,`Result <b>${ts(S.m)}</b>: one 0 before each 10. Without that i++ we'd meet the same 10 forever.`)});
+  return {code,F:S.F};
+}
+
+/* ---------- 중복 모두 지우기 ---------- */
+function framesDup(){
+  const vals=[4,7,4,4,2,7];
+  const code=[decl("list"),...adds("list",vals),"for (int i = 0; i < list.size(); i++) {","    int a = list.get(i);",tr("    for (int j = list.size() - 1; j > i; j--) {   // 뒤에서부터","    for (int j = list.size() - 1; j > i; j--) {   // from the back"),"        if (list.get(j) == a) {","            list.remove(j);","        }","    }","}","System.out.println(list);"];
+  const B=vals.length+1,L={fi:B,a:B+1,fj:B+2,iff:B+3,rm:B+4,p:B+8};
+  const S=Sim();let i=0,j="-",a="-";
+  const V=()=>[["list",ts(S.m)],["size()",S.m.length],["i",i],["j",j],["a",a]];
+  S.m=vals.map(S.mk);S.vars=[["list",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("같은 값이 여러 번 나오면 <b>처음 것만</b> 남기고 모두 지울 거예요.","Keep only the <b>first</b> of each value and remove every repeat.")});
+  for(let g=0;g<20;g++){
+    const n=S.m.length,ok=i<n;S.vars=V();
+    S.snap({lines:[L.fi],ptrs:ok?[{at:i,label:"i"}]:[],chk:cmpH(`${i} &lt; ${n}`,ok),msg:ok?tr(`바깥 for: ${i} < ${n} → true.`,`Outer for: ${i} < ${n} → true.`):tr(`${i} < ${n} → <em>false</em>, 끝.`,`${i} < ${n} → <em>false</em>, done.`)});
+    if(!ok)break;
+    a=S.m[i].v;j=S.m.length-1;S.vars=V();
+    S.snap({lines:[L.a,L.fj],ptrs:[{at:i,label:"i"},...(j>i?[{at:j,label:"j"}]:[])],cls:{[S.m[i].id]:"chk"},msg:tr(`a = ${a}. 뒤에 같은 ${a}가 있나 <b>맨 뒤(j = ${j})부터</b> 찾아요.`,`a = ${a}. Look for another ${a} <b>from the back (j = ${j})</b>.`)});
+    for(let h=0;h<20;h++){
+      const okj=j>i;
+      if(!okj){S.vars=V();S.snap({lines:[L.fj],ptrs:[{at:i,label:"i"}],cls:{[S.m[i].id]:"chk"},chk:cmpH(`${j} &gt; ${i}`,false),msg:tr(`j > i → false. 안쪽 for 끝, ${a}의 중복은 이제 없어요.`,`j > i → false. Inner loop done; no more repeats of ${a}.`)});break;}
+      const c=S.m[j],hit=c.v===a;S.vars=V();
+      S.snap({lines:[L.iff],ptrs:[{at:i,label:"i"},{at:j,label:"j"}],cls:{[S.m[i].id]:"chk",[c.id]:hit?"out":"chk"},chk:cmpH(`${c.v} == ${a}`,hit),msg:hit?tr(`get(${j}) = ${a} → 중복! 지워요.`,`get(${j}) = ${a} → a repeat! Remove it.`):tr(`get(${j}) = ${c.v} → 달라요.`,`get(${j}) = ${c.v} → different.`)});
+      if(hit){
+        const n2=S.m.length,after=S.m.slice(j+1);S.m.splice(j,1);
+        const tags={},cls={[S.m[i].id]:"chk"};after.forEach((x,k)=>{tags[x.id]=`[${j+1+k}]→[${j+k}]`;cls[x.id]="mv";});S.vars=V();
+        S.snap({lines:[L.rm],part:"list.remove(j)",ptrs:[{at:i,label:"i"},{at:j,label:"j"}],ghost:{id:c.id,v:c.v,slot:j,k:"out"},tags,cls,dead:n2-1,
+          msg:after.length?tr(`지워요. 당겨진 값은 <b>이미 본 값</b>이라 괜찮아요.`,`remove(${j}). Later values slide, but they were <b>already checked</b>. Next, j-- goes left.`):tr(`remove(${j}). 맨 뒤라 당겨지는 값이 없어요.`,`remove(${j}). It was last, so nothing slides.`)});
+      }
+      j--;
+    }
+    i++;j="-";
+  }
+  S.print(ts(S.m));
+  S.snap({lines:[L.p],msg:tr(`결과 <b>${ts(S.m)}</b>. 뒤에서부터 지워서 j--를 따로 할 필요가 없었어요.`,`Result <b>${ts(S.m)}</b>. Removing from the back needed no extra j--.`)});
+  return {code,F:S.F};
+}
+
+/* ---------- 양 끝에서 짝짓기 ---------- */
+function framesEnds(){
+  const vals=[3,8,1,4,6,5];
+  const code=[decl("nums"),...adds("nums",vals),decl("sums"),"int lo = 0;","int hi = nums.size() - 1;","while (lo < hi) {","    sums.add(nums.get(lo) + nums.get(hi));","    lo++;","    hi--;","}","System.out.println(sums);"];
+  const B=vals.length+1,L={d:B,lo:B+1,hi:B+2,w:B+3,add:B+4,inc:B+5,dec:B+6,p:B+8};
+  const S=Sim();let lo="-",hi="-";const keep={};
+  const V=()=>[["sums",ts(S.s)],["lo",lo],["hi",hi]];
+  S.m=vals.map(S.mk);S.vars=[["nums",ts(S.m)],["size()",S.m.length]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("맨 앞과 맨 뒤, 두 번째와 끝에서 두 번째… 양 끝끼리 짝지어 더할 거예요.","Pair the first with the last, the second with the second-to-last, and so on, and add each pair.")});
+  lo=0;hi=S.m.length-1;S.vars=V();
+  const P=()=>[{at:Math.min(lo,S.m.length-1),label:"lo"},{at:Math.max(hi,0),label:"hi"}];
+  S.snap({lines:[L.d,L.lo,L.hi],ptrs:P(),msg:tr(`lo = 0(맨 앞), hi = size() - 1 = ${hi}(맨 뒤).`,`lo = 0 (front), hi = size() - 1 = ${hi} (back).`)});
+  for(let g=0;g<10;g++){
+    const ok=lo<hi;S.vars=V();
+    S.snap({lines:[L.w],ptrs:P(),cls:Object.assign({},keep),chk:cmpH(`${lo} &lt; ${hi}`,ok),msg:ok?tr(`${lo} < ${hi} → true. 아직 짝이 남았어요.`,`${lo} < ${hi} → true. Pairs remain.`):tr(`${lo} < ${hi} → <em>false</em>. 가운데에서 만났어요, 끝.`,`${lo} < ${hi} → <em>false</em>. They met in the middle; done.`)});
+    if(!ok)break;
+    const x=S.m[lo],y=S.m[hi],z=S.mk(x.v+y.v);S.s.push(z);keep[x.id]="used";keep[y.id]="used";S.vars=V();
+    S.snap({lines:[L.add],part:"sums.add",ptrs:P(),cls:Object.assign({},keep,{[x.id]:"chk",[y.id]:"chk",[z.id]:"new"}),msg:tr(`get(${lo}) + get(${hi}) = ${x.v} + ${y.v} = <b>${x.v+y.v}</b>를 담아요.`,`get(${lo}) + get(${hi}) = ${x.v} + ${y.v} = <b>${x.v+y.v}</b>. Add it.`)});
+    lo++;hi--;S.vars=V();
+    S.snap({lines:[L.inc,L.dec],ptrs:P(),cls:Object.assign({},keep),msg:tr(`lo++, hi-- → 둘 다 가운데로 한 칸씩 (lo = ${lo}, hi = ${hi}).`,`lo++, hi-- → both move one spot inward (lo = ${lo}, hi = ${hi}).`)});
+  }
+  S.print(ts(S.s));
+  S.snap({lines:[L.p],cls:Object.assign({},keep),msg:tr(`sums = <b>${ts(S.s)}</b>. 홀수 개였다면 가운데 값은 lo == hi가 되어 짝 없이 남아요.`,`sums = <b>${ts(S.s)}</b>. With an odd count, the middle value is left unpaired (lo == hi).`)});
+  return {code,F:S.F,main:"nums",side:"sums"};
+}
+
+/* ---------- 가장 긴 연속 구간 ---------- */
+function framesStreak(){
+  const vals=[91,95,88,92,93,97,85];
+  const code=[decl("temps"),...adds("temps",vals),"int count = 0;","int best = 0;","for (int i = 0; i < temps.size(); i++) {","    if (temps.get(i) > 90) {","        count++;","        if (count > best) {","            best = count;","        }","    } else {","        count = 0;","    }","}","System.out.println(best);"];
+  const B=vals.length+1,L={c:B,b:B+1,f:B+2,iff:B+3,inc:B+4,ib:B+5,set:B+6,z:B+9,p:B+12};
+  const S=Sim();let i="-",count=0,best=0,run=[],bestRun=[];
+  const V=()=>[["i",i],["count",count],["best",best]];
+  const cl=extra=>{const c={};run.forEach(id=>c[id]="mv");bestRun.forEach(id=>c[id]="new");return Object.assign(c,extra||{});};
+  S.m=vals.map(S.mk);S.vars=[["temps",ts(S.m)]];
+  S.snap({lines:[0,...vals.map((_,k)=>k+1)],msg:tr("90보다 큰 값이 <b>가장 길게 이어진</b> 길이를 구해요.","Daily highs. Find the <b>longest streak</b> of days above 90.")});
+  S.vars=V();S.snap({lines:[L.c,L.b],msg:tr("count = 지금 이어지는 날 수, best = 지금까지 최고 기록. 둘 다 0.","count = the current streak, best = the record so far. Both 0.")});
+  for(let k=0;k<vals.length;k++){
+    i=k;const c=S.m[k],hot=c.v>90;S.vars=V();
+    S.snap({lines:[L.f,L.iff],ptrs:[{at:k,label:`i = ${k}`}],cls:cl({[c.id]:"chk"}),chk:cmpH(`${c.v} &gt; 90`,hot),msg:hot?tr(`${c.v} > 90 → 더운 날!`,`${c.v} > 90 → a hot day!`):tr(`${c.v} > 90 → <em>false</em>. 연속이 끊겼어요.`,`${c.v} > 90 → <em>false</em>. The streak breaks.`)});
+    if(hot){
+      count++;run.push(c.id);
+      if(count>best){best=count;bestRun=run.slice();S.vars=V();
+        S.snap({lines:[L.inc,L.ib,L.set],ptrs:[{at:k,label:`i = ${k}`}],cls:cl(),chk:cmpH(`${count} &gt; ${best===count?best-1:best}`,true),msg:tr(`count++ → ${count}. 최고 기록보다 커요 → best = <b>${best}</b>.`,`count++ → ${count}. Beats the record → best = <b>${best}</b>.`)});}
+      else{S.vars=V();
+        S.snap({lines:[L.inc,L.ib],ptrs:[{at:k,label:`i = ${k}`}],cls:cl(),chk:cmpH(`${count} &gt; ${best}`,false),msg:tr(`count++ → ${count}. 아직 best(${best})보다 크지 않아요.`,`count++ → ${count}. Not above best (${best}) yet.`)});}
+    }else{
+      count=0;run=[];S.vars=V();
+      S.snap({lines:[L.z],part:"count = 0",ptrs:[{at:k,label:`i = ${k}`}],cls:cl(),msg:tr(`count = 0. 다시 처음부터 세요. best(${best})는 그대로 기억해요.`,`count = 0. Start counting again. best (${best}) is remembered.`)});
+    }
+  }
+  i=vals.length;S.vars=V();
+  S.snap({lines:[L.f],cls:cl(),chk:cmpH(`${i} &lt; ${vals.length}`,false),msg:tr("반복 끝.","The loop ends.")});
+  S.print(String(best));
+  S.snap({lines:[L.p],cls:cl(),msg:tr(`best = <b>${best}</b>: 92, 93, 97 (분홍)이 가장 길어요.`,`best = <b>${best}</b>: 92, 93, 97 is the longest streak (pink). Using only count would keep just the last streak.`)});
+  return {code,F:S.F};
+}
+
+/* ---------- 정렬된 두 리스트 합치기 ---------- */
+function framesMsort(){
+  const A=[1,4,9],Bv=[2,3,10];
+  const code=["// a = [1, 4, 9]   b = [2, 3, 10]",decl("result"),"int i = 0;","int j = 0;","while (i < a.size() && j < b.size()) {","    if (a.get(i) < b.get(j)) {","        result.add(a.get(i));","        i++;","    } else {","        result.add(b.get(j));","        j++;","    }","}",tr("while (i < a.size()) {   // a에 남은 값","while (i < a.size()) {   // rest of a"),"    result.add(a.get(i));","    i++;","}",tr("while (j < b.size()) {   // b에 남은 값","while (j < b.size()) {   // rest of b"),"    result.add(b.get(j));","    j++;","}","System.out.println(result);"];
+  const L={r:1,i:2,j:3,w:4,iff:5,ai:6,ii:7,bj:9,jj:10,wa:13,ra:14,ia:15,wb:17,rb:18,jb:19,p:21};
+  const S=Sim();let i=0,j=0;const used={};
+  S.m=A.map(S.mk);S.s=Bv.map(S.mk);
+  const V=()=>[["i",i],["j",j],["result",ts(S.t)]];
+  const P=()=>[{at:i,label:`i = ${i}`},{at:j,label:`j = ${j}`,row:"s"}];
+  S.vars=V();
+  S.snap({lines:[0],msg:tr("a와 b는 이미 작은 수부터 순서대로 있어요. 둘을 합쳐 순서대로 된 result를 만들어요.","a and b are already in order from smallest. Combine them into one result in order.")});
+  S.snap({lines:[L.r,L.i,L.j],ptrs:P(),msg:tr("i는 a에서, j는 b에서 아직 안 담은 첫 값을 가리켜요.","i and j point to the first value not taken yet in a and in b.")});
+  const take=(fromA)=>{const c=fromA?S.m[i]:S.s[j],z=S.mk(c.v);S.t.push(z);used[c.id]="used";
+    if(fromA)i++;else j++;S.vars=V();return [c,z];};
+  for(let g=0;g<20;g++){
+    const ok=i<A.length&&j<Bv.length;S.vars=V();
+    const c1=i<A.length;
+    S.snap({lines:[L.w],ptrs:P(),cls:Object.assign({},used),chk:c1?`${i} &lt; ${A.length} <span class="t">true</span> &amp;&amp; ${j} &lt; ${Bv.length} → <span class="${ok?"t":"f"}">${ok}</span>`:cmpH(`${i} &lt; ${A.length}`,false),
+      msg:ok?tr("a와 b 둘 다 값이 남았어요.","Both a and b still have values."):tr(`<em>${c1?"b":"a"}를 다 썼어요</em>. 첫 while 끝.`,`<em>${c1?"b":"a"} is used up</em>. First while ends.`)});
+    if(!ok)break;
+    const av=S.m[i].v,bv=S.s[j].v,lt=av<bv;
+    S.snap({lines:[L.iff],ptrs:P(),cls:Object.assign({},used,{[S.m[i].id]:"chk",[S.s[j].id]:"chk"}),chk:cmpH(`${av} &lt; ${bv}`,lt),msg:lt?tr(`${av} < ${bv} → a 쪽이 작아요.`,`${av} < ${bv} → a's value is smaller.`):tr(`${av} < ${bv} → false → b 쪽(${bv})을 담아요.`,`${av} < ${bv} → false → take b's ${bv}.`)});
+    const [c,z]=take(lt);
+    S.snap({lines:lt?[L.ai,L.ii]:[L.bj,L.jj],ptrs:P(),cls:Object.assign({},used,{[z.id]:"new"}),msg:lt?tr(`result에 ${c.v}를 담고 <b>i만</b> 한 칸 (i = ${i}). j는 그대로.`,`Add ${c.v} to result and move <b>only i</b> (i = ${i}). j stays.`):tr(`result에 ${c.v}를 담고 <b>j만</b> 한 칸 (j = ${j}). i는 그대로.`,`Add ${c.v} to result and move <b>only j</b> (j = ${j}). i stays.`)});
+  }
+  for(const fromA of [true,false]){
+    const n=fromA?A.length:Bv.length;
+    for(let g=0;g<10;g++){
+      const k=fromA?i:j,ok=k<n;S.vars=V();
+      S.snap({lines:[fromA?L.wa:L.wb],ptrs:P(),cls:Object.assign({},used),chk:cmpH(`${k} &lt; ${n}`,ok),msg:ok?tr(`${fromA?"a":"b"}에 값이 남았어요. 비교 없이 그대로 담아요.`,`${fromA?"a":"b"} still has values. Add them without comparing.`):tr(`${fromA?"a":"b"}에 남은 값이 없어요.`,`Nothing left in ${fromA?"a":"b"}.`)});
+      if(!ok)break;
+      const [c,z]=take(fromA);
+      S.snap({lines:fromA?[L.ra,L.ia]:[L.rb,L.jb],ptrs:P(),cls:Object.assign({},used,{[z.id]:"new"}),msg:tr(`${c.v}를 담아요.`,`Add ${c.v}.`)});
+    }
+  }
+  S.print(ts(S.t));
+  S.snap({lines:[L.p],cls:Object.assign({},used),msg:tr(`<b>${ts(S.t)}</b>. 작은 수부터 순서대로!`,`<b>${ts(S.t)}</b>. In order from smallest!`)});
+  return {code,F:S.F,main:"a",side:"b",third:"result"};
+}
+
+function frames(k){
+  if(k==="back"||k==="front"||k==="both")return framesDigits(k);
+  if(k==="move")return framesMove();
+  if(k==="merge")return framesMerge();
+  if(k==="sorted")return framesSorted();
+  if(k==="dup")return framesDup();
+  if(k==="ends")return framesEnds();
+  if(k==="streak")return framesStreak();
+  if(k==="msort")return framesMsort();
+  return framesInsert();
+}
+
+function setUI(){
+  document.title=tr(PAGE.ko.title,PAGE.en.title);$("h1").textContent=tr(PAGE.ko.h1,PAGE.en.h1);$("sub").textContent=tr(PAGE.ko.sub,PAGE.en.sub);
+  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LANG));
+  $("first").textContent="⏮";$("first").title=$("first").ariaLabel=tr("처음으로","First");
+  $("prev").textContent=tr("◀ 이전","◀ Prev");$("next").textContent=tr("다음 ▶","Next ▶");
+  $("skip").textContent=tr("끝까지 ⏭","End ⏭");
+  const sp=$("speed").value||"1500";
+  $("speed").innerHTML=`<option value="2300">${tr("느리게","Slow")}</option><option value="1500">${tr("보통","Normal")}</option><option value="900">${tr("빠르게","Fast")}</option>`;
+  $("speed").value=sp;$("speed").ariaLabel=tr("자동 재생 속도","Autoplay speed");
+  $("play").textContent=timer?tr("⏸ 멈춤","⏸ Pause"):tr("▶ 자동","▶ Auto");
+  $("tabs").innerHTML=CATS().map(([c,mk,t,ks])=>`<section class="cat ${c}"><h3><span class="mk">${mk}</span>${t}</h3><div>${ks.map(k=>`<button type="button" data-k="${k}">${esc(M[k].label)}</button>`).join("")}</div></section>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>{b.onclick=()=>setMode(b.dataset.k);b.setAttribute("aria-pressed",b.dataset.k===mode);});
+  $("pickT").textContent=tr("보고 싶은 유형 고르기","Pick a pattern");
+  $("pick").innerHTML=CATS().map(([c,mk,t,ks])=>`<optgroup label="${esc(t)}">${ks.map(k=>`<option value="${k}">${esc(M[k].label)}</option>`).join("")}</optgroup>`).join("");
+  if(mode)$("pick").value=mode;
+  $("outT").textContent=tr("출력","Output");
+  $("legend").innerHTML=[["var(--g)",tr("지금 보는 칸","Spot being read"),""],["var(--y)",tr("밀리거나 당겨진 칸","Shifted value"),""],["#ffc9de",tr("새로 넣거나 바꾼 값","New or changed value"),""],["",tr("빠진 값","Removed value"),"ot"],["",tr("다 쓴 값","Used up"),"us"]]
+    .map(x=>`<span class="${x[2]}" style="--c:${x[0]}">${x[1]}</span>`).join("");
+}
+
+function setMode(k,keep){mode=k;$("pick").value=k;$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));build(keep);}
+let CODE,SLOTS,IDS,R,LAY,MAXL=2;
+function build(keep){
+  stop();R=frames(mode);F=R.F;CODE=R.code;
+  {const g=GOALS[mode],io=(LANG==="en"?g[3]:g[2]).replace("IO_SORTED",(()=>{const a=[3,8,12,20],x=EX.sorted,b=a.filter(v=>v<x).concat([x],a.filter(v=>v>=x));return `[3, 8, 12, 20] + ${x} → [${b.join(", ")}]`;})());
+   const note=LANG==="en"?g[5]:g[4];
+   $("rule").innerHTML=`<span class="gl">${esc(LANG==="en"?g[1]:g[0])}</span><span class="io">${esc(io)}</span>`+(note?`<small>${esc(note)}</small>`:"");}
+  if(mode==="sorted"){$("exs").style.display="";$("exs").innerHTML=`<span>${tr("x 바꾸기","Change x")}</span>`+[10,25,1].map(v=>`<button type="button" data-v="${v}" aria-pressed="${EX.sorted===v}">x = ${v}</button>`).join("");
+    $("exs").querySelectorAll("button").forEach(b=>b.onclick=()=>{EX.sorted=+b.dataset.v;build();});}
+  else{$("exs").style.display="none";$("exs").innerHTML="";}
+  SLOTS=1;IDS={};MAXL=2;
+  const hasIn=F.some(f=>f.ghost&&f.ghost.k==="in"),hasOut=F.some(f=>f.ghost&&f.ghost.k==="out");
+  const rowsUsed=["m"].concat(R.side?["s"]:[],R.third?["t"]:[]);
+  const ptrRow=r=>F.some(f=>f.ptrs.some(p=>(p.row||"m")===r));
+  F.forEach(f=>{SLOTS=Math.max(SLOTS,f.m.length,f.s.length,f.t.length,f.dead!=null?f.dead+1:0,...f.ptrs.map(p=>p.at+1));
+    ["m","s","t"].forEach(r=>f[r].forEach((c,k)=>{if(c&&!IDS[c.id])IDS[c.id]={v:c.v,slot:k,row:r};}));
+    if(f.ghost&&!IDS[f.ghost.id])IDS[f.ghost.id]={v:f.ghost.v,slot:f.ghost.slot,row:f.ghost.k};});
+  Object.values(IDS).forEach(o=>MAXL=Math.max(MAXL,String(o.v).length));
+  SLOTS=Math.max(SLOTS,4);
+  /* vertical layout */
+  const multi=rowsUsed.length>1;
+  let y=hasIn?88:(multi?34:30);
+  LAY={rows:{},in:0};
+  LAY.rows.m={cell:y,ix:y+74,ptr:y+98,lab:0};
+  y+=98+(ptrRow("m")?44:0);
+  if(hasOut){LAY.out=y+2;LAY.olab=y+68;y+=92;}
+  ["s","t"].forEach(r=>{if(!rowsUsed.includes(r))return;const c=y+28;LAY.rows[r]={lab:y+2,cell:c,ix:c+74,ptr:c+98};y=c+98+(ptrRow(r)?44:0);});
+  const t=$("track");t.style.setProperty("--dy","0px");t.style.setProperty("--th",(y+2)+"px");
+  let h="";
+  rowsUsed.forEach(r=>{for(let s=0;s<SLOTS;s++)h+=`<div class="ix" id="ix${r}${s}">[${s}]</div>`;});
+  Object.keys(IDS).forEach(id=>{h+=`<div class="cell gone" id="ce${id}">${esc(IDS[id].v)}</div><div class="tg" id="tg${id}"></div>`;});
+  for(let k=0;k<2;k++)h+=`<div class="ptr" id="ptr${k}"><b>▲</b><span></span></div>`;
+  h+=`<div class="olab" id="olab"></div>`;
+  if(multi){const both=mode==="both",names={m:R.main,s:R.side,t:R.third};
+    rowsUsed.forEach(r=>{const cls=both?(r==="m"?"good":"bad"):"";const extra=both?(r==="m"?tr(" · 앞에 넣기"," · insert at front"):tr(" · 뒤에 붙이기"," · append")):"";
+      const pos=r==="m"?`top:0;${hasIn?"right":"left"}:4px`:`top:${LAY.rows[r].lab}px;left:4px`;
+      h+=`<div class="rlab ${cls}" style="${pos}">${esc(names[r])}${extra}</div>`;});}
+  t.innerHTML=h;
+  cur=keep!=null?Math.min(keep,F.length-1):0;show(true);fit();
+  if(document.fonts)document.fonts.ready.then(()=>{fit();show(true);});
+}
+function geom(){const W=$("track").clientWidth;const P=Math.min(110,Math.floor((W-8)/SLOTS));const w=P-14;
+  const tk=$("track").style;const cf=Math.min(26,Math.round(P*.42));tk.setProperty("--cf",cf+"px");tk.setProperty("--cr",Math.min(20,Math.round(P/3.2))+"px");tk.setProperty("--tf",Math.min(14,Math.max(10,Math.floor(P/4.4)))+"px");
+  const x0=Math.floor((W-P*SLOTS)/2);return{P,w,cf,x:s=>x0+s*P+7};}
+function show(nojump){
+  const f=F[cur],g=geom(),t=$("track");
+  if(nojump)t.querySelectorAll(".cell,.ptr").forEach(e=>e.style.transition="none");
+  const pos={};["m","s","t"].forEach(r=>f[r].forEach((c,k)=>{if(c)pos[c.id]=[r,k];}));
+  const RM=LAY.rows.m;
+  Object.keys(IDS).forEach(id=>{
+    const e=$("ce"+id),tg=$("tg"+id);e.style.width=g.w+"px";tg.style.width=g.w+"px";
+    e.style.setProperty("font-size",Math.max(11,Math.min(g.cf,Math.floor((g.w-8)/(String(IDS[id].v).length*0.62))))+"px","important");
+    let cls="cell",slot,top;
+    if(pos[id]){slot=pos[id][1];top=LAY.rows[pos[id][0]].cell;if(f.cls[id])cls+=" "+f.cls[id];}
+    else if(f.ghost&&f.ghost.id==id){slot=f.ghost.slot;top=f.ghost.k==="in"?0:LAY.out;cls+=" "+f.ghost.k;}
+    else{cls+=" gone";if(e.dataset.s==null){slot=IDS[id].slot;const r=IDS[id].row;top=LAY.rows[r]?LAY.rows[r].cell:(r==="in"?0:LAY.out);}}
+    e.className=cls;
+    if(slot!=null){e.style.left=g.x(slot)+"px";e.style.top=top+"px";e.dataset.s=slot;}
+    const tx=pos[id]&&pos[id][0]==="m"&&f.tags&&f.tags[id];
+    tg.textContent=tx||"";tg.style.top=(RM.cell-25)+"px";tg.style.left=g.x(pos[id]?pos[id][1]:0)+"px";tg.style.opacity=tx?1:0;
+  });
+  Object.keys(LAY.rows).forEach(r=>{for(let s=0;s<SLOTS;s++){const e=$(`ix${r}${s}`);if(!e)continue;e.style.left=g.x(s)+"px";e.style.width=g.w+"px";e.style.top=LAY.rows[r].ix+"px";
+    e.className="ix"+(r==="m"&&f.dead===s?" dead":(s<f[r].length?"":" hide"));}});
+  const ol=$("olab");
+  if(f.ghost&&f.ghost.k==="out"){ol.style.display="";ol.style.top=LAY.olab+"px";ol.textContent=tr("빠짐 (remove)","removed");ol.style.left=g.x(f.ghost.slot)+"px";ol.style.width=g.w+"px";}else ol.style.display="none";
+  [0,1].forEach(k=>{const p=$("ptr"+k),q=f.ptrs[k];
+    if(q){p.style.display="";p.style.top=LAY.rows[q.row||"m"].ptr+"px";p.style.left=g.x(q.at)+"px";p.style.width=g.w+"px";p.className="ptr"+(q.bad?" bad":"");p.querySelector("span").textContent=q.label;}
+    else p.style.display="none";});
+  if(nojump){t.offsetWidth;t.querySelectorAll(".cell,.ptr").forEach(e=>e.style.transition="");}
+  $("out").innerHTML=outH(f);
+  $("chk").innerHTML=chkH(f);
+  $("code").innerHTML=CODE.map((l,x)=>{let s=esc(l);const ci=s.indexOf("//");let cm="";if(ci>=0){cm=`<span class="cm">${s.slice(ci)}</span>`;s=s.slice(0,ci);}
+    if(f.lines.includes(x)&&f.part){const q=esc(f.part),k=s.indexOf(q);if(k>=0)s=s.slice(0,k)+`<span class="pt">${q}</span>`+s.slice(k+q.length);}
+    return `<div class="${f.lines.includes(x)?"on":""}">${s||(cm?"":" ")}${cm}</div>`;}).join("");
+  $("vars").innerHTML=varsH(f);
+  $("msg").innerHTML=msgH(f);
+  $("pbar").style.width=(100*cur/(F.length-1))+"%";
+  $("prog").textContent=tr(`${cur} / ${F.length-1} 단계`,`step ${cur} / ${F.length-1}`);
+  $("prev").disabled=$("first").disabled=cur===0;
+  $("next").disabled=$("skip").disabled=cur===F.length-1;
+  if(cur===F.length-1)stop();
+}
+const chkH=f=>f.chk||`<small>${tr("조건 검사가 여기에 나와요","Checks show up here")}</small>`;
+const outH=f=>f.out.length?f.out.slice(-3).map(o=>`<div class="${o.c}">${esc(o.t)}</div>`).join(""):`<div class="none">${tr("(아직 출력 없음)","(no output yet)")}</div>`;
+const msgH=f=>`<span>${f.msg}</span>`;
+const varsH=f=>f.vars.map(r=>`<span class="vi"><span>${r[0]}</span><b>${r[1]}</b></span>`).join("");
+function fit(){
+  [["msg",msgH],["chk",chkH],["vars",varsH],["out",outH]].forEach(([id,fn])=>{
+    const el=$(id),keep=el.innerHTML;el.style.minHeight="";let m=0;
+    F.forEach(f=>{el.innerHTML=fn(f);m=Math.max(m,el.getBoundingClientRect().height);});
+    el.innerHTML=keep;el.style.minHeight=Math.ceil(m)+"px";});
+}
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(F){show(true);fit();}},80);});
+function go(k,jump){cur=Math.max(0,Math.min(F.length-1,k));show(jump);}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=tr("▶ 자동","▶ Auto");}
+function play(){if(timer){stop();return;}if(cur===F.length-1)go(0,true);$("play").textContent=tr("⏸ 멈춤","⏸ Pause");timer=setInterval(()=>go(cur+1),+$("speed").value);}
+$("next").onclick=()=>{stop();go(cur+1);};
+$("prev").onclick=()=>{stop();go(cur-1);};
+$("first").onclick=()=>{stop();go(0,true);};
+$("skip").onclick=()=>{stop();go(F.length-1,true);};
+$("play").onclick=play;
+$("speed").onchange=()=>{if(timer){stop();play();}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowRight"){e.preventDefault();stop();go(cur+1);}
+  else if(e.key==="ArrowLeft"){e.preventDefault();stop();go(cur-1);}
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();play();}});
+$("pick").onchange=e=>setMode(e.target.value);
+$("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.l===LANG)return;LANG=b.dataset.l;document.documentElement.lang=LANG;
+  stop();M=MODES();setUI();setMode(mode,cur);});
+window.__demo={modes:PAGE.modes,set:k=>setMode(k),count:()=>F.length,go:k=>{cur=k;show(true);},frame:()=>F[cur],ex:v=>{EX.sorted=v;build();}};
+M=MODES();setUI();
+const q=new URLSearchParams(location.search).get("mode");
+setMode(PAGE.modes.includes(q)?q:PAGE.modes[0]);
+}
+</script>
+</body>
+</html>
